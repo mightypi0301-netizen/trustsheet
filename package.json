@@ -1,0 +1,25 @@
+{
+  "name": "trustsheet",
+  "version": "1.0.0",
+  "description": "Local-first enterprise security questionnaire automation CLI & provenance engine (SIG Lite, SOC 2, ISO 27001, CAIQ, GDPR, EU AI Act).",
+  "type": "module",
+  "bin": {
+    "trustsheet": "./bin/trustsheet.mjs"
+  },
+  "scripts": {
+    "test": "node test/run-tests.mjs",
+    "demo": "node bin/trustsheet.mjs fill --input samples/sig-lite-sample.csv --kb kb/controls.json --company \"Acme Cloud Inc.\" --out-prefix ./demo-result"
+  },
+  "keywords": [
+    "security-questionnaire",
+    "sig-lite",
+    "soc2",
+    "iso27001",
+    "caiq",
+    "infosec",
+    "compliance",
+    "local-first"
+  ],
+  "license": "PROPRIETARY",
+  "repository": "https://github.com/mightypi0301-netizen/trustsheet"
+}

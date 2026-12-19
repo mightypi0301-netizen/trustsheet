@@ -1,0 +1,5 @@
+TrustSheet Open-Core Sample License
+Copyright (c) 2026 TrustSheet.
+
+Free to evaluate and test locally with the included 10-control sample library.
+Upgrade to Solo Pro ($79) or Team & Agency ($249) for the full 60-control provenance library across 10 security domains.

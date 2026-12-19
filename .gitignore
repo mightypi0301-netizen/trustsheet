@@ -1,0 +1,5 @@
+node_modules/
+demo-result.*
+samples/.test-cli-out*
+*.zip
+.env
