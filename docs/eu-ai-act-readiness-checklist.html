@@ -214,6 +214,8 @@
   footer { border-top:1px solid var(--border); padding:28px 0; text-align:center; color:var(--muted); font-size:13px; margin-top:40px; }
   footer a { color:var(--muted); }
   @media print { .copy, nav, .progress { display:none; } body { background:#fff; color:#000; } }
+  .early-cta { background:var(--card); border:1px solid var(--accent); border-radius:12px; padding:18px 22px; margin:24px 0; }
+  .early-cta p { margin:0 0 12px; }
 </style>
 <!-- PostHog analytics + TrustSheet funnel tracking (public project token) -->
 <script>
@@ -270,6 +272,13 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
   </section>
 
   <div class="disclaimer"><strong>Important:</strong> The EU AI Act Compliance Starter Kit is an operational readiness template and checklist toolkit. It is not legal advice and does not determine your legal obligations. Consult qualified legal counsel for advice on your specific situation.</div>
+
+  <div class="early-cta" id="classifier-cta">
+    <p><strong>Not sure which EU AI Act tier applies to your AI system?</strong> Try the free <a href="eu-ai-act-risk-classifier.html">EU AI Act Risk Tier Classifier</a>: 12 quick Yes / Unsure / No questions give an indicative tier (Prohibited, High-Risk, Limited Risk or Minimal Risk), a GPAI flag, related article obligations and key dates. Runs in your browser. An operational template, not legal advice.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="eu-ai-act-risk-classifier.html">Open the free EU AI Act Risk Tier Classifier</a>
+    </div>
+  </div>
 
   <h2>How to use this checklist</h2>
   <p>Work through each section for every AI system in your organisation, and keep a short record of the evidence noted under each item. Your ticks are saved only in this browser. Treat the results as a starting point for review with qualified counsel.</p>
@@ -382,6 +391,7 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
     <a href="soc2-security-questionnaire-answers.html">SOC 2 Security Questionnaire Answers &rarr;</a>
     <a href="cyber-insurance-readiness-checklist.html">Cyber Insurance Readiness Checklist &rarr;</a>
     <a href="conveyor-alternative.html">Conveyor Alternative &rarr;</a>
+    <a href="eu-ai-act-risk-classifier.html">EU AI Act Risk Tier Classifier &rarr;</a>
     <a href="workbench.html">Free 10-Control Online Workbench &rarr;</a>
   </div>
   <footer>

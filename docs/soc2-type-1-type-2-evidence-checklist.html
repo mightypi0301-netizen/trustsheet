@@ -271,6 +271,15 @@
   .mid-cta { background:#0f172a; border:1px solid var(--accent); border-radius:12px; padding:20px 22px; margin:32px 0; }
   .mid-cta h3 { margin-top:0; }
   .checklist li.done label { color:var(--muted); text-decoration:line-through; }
+  .shot-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin:24px 0; }
+  .shot-grid.two { grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+  .shot { background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; display:flex; flex-direction:column; }
+  .shot .shot-img { display:block; border-bottom:1px solid var(--border); background:#0b1120; }
+  .shot img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; object-position:top left; }
+  .shot .shot-body { padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }
+  .shot h3 { margin:0 0 6px; font-size:16px; }
+  .shot p { margin:0 0 14px; color:var(--muted); font-size:14px; }
+  .shot .cta-row { margin-top:auto; }
 </style>
 <!-- PostHog analytics + TrustSheet funnel tracking (public project token) -->
 <script>
@@ -340,6 +349,36 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
   </div>
 
   <div class="disclaimer"><strong>Important:</strong> This guide and checklist are operational readiness templates. They are not a CPA audit opinion, a SOC 2 attestation or report, or legal advice. SOC 2 examinations are performed by independent licensed CPA firms, which determine scope, evidence requests, testing and the examination outcome.</div>
+
+  <section id="see-whats-inside">
+    <h2>See What's Inside</h2>
+    <p class="muted">Screenshots of the free TrustSheet browser tools, captured from the live site. Use them to gauge your readiness and see how drafted questionnaire answers look before you start collecting evidence. Both run 100% in your browser.</p>
+    <div class="shot-grid two">
+      <figure class="shot" style="margin:0;">
+        <a class="shot-img" href="soc2-readiness-score-calculator.html" aria-label="Open the SOC 2 Readiness Score Calculator"><img src="assets/soc2-calculator-preview.png" width="1280" height="720" loading="lazy" decoding="async" alt="SOC 2 Readiness Score Calculator result showing a score of 84 out of 100, an Audit-Ready tier, separate Type I and Type II readiness readouts, and prioritized gap cards with remediation notes." /></a>
+        <figcaption class="shot-body">
+          <h3>SOC 2 Readiness Score Calculator</h3>
+          <p>15 weighted Trust Services Criteria questions turn into a 0&ndash;100 score, Type I and Type II readouts and a prioritized gap list you can map to the evidence checklist below.</p>
+          <div class="cta-row"><a class="btn btn-primary btn-small" href="soc2-readiness-score-calculator.html">Try the SOC 2 calculator</a></div>
+        </figcaption>
+      </figure>
+      <figure class="shot" style="margin:0;">
+        <a class="shot-img" href="workbench.html" aria-label="Open the free TrustSheet Workbench"><img src="assets/workbench-preview.png" width="1280" height="720" loading="lazy" decoding="async" alt="TrustSheet Workbench after loading the SIG Lite demo: KPI bar, sample drafted answers with TS-AC-01 and TS-DP-02 provenance citations, and the Solo Pro and Team upgrade banner." /></a>
+        <figcaption class="shot-body">
+          <h3>Free 10-Control Workbench</h3>
+          <p>Customers often send security questionnaires alongside SOC 2 requests. The workbench drafts answers locally from the free sample library, with a control citation on every answer.</p>
+          <div class="cta-row"><a class="btn btn-primary btn-small" href="workbench.html">Try the free workbench</a></div>
+        </figcaption>
+      </figure>
+    </div>
+    <div class="early-cta">
+      <p><strong>Ready to build the evidence room?</strong> The SOC 2 Fast-Track Evidence &amp; Policy Pack adds 62 editable operational templates, a master gap assessment workbook and an offline readiness workbench. One-time purchase, runs offline. Operational templates, not an attestation.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/soc2-fast-track-solo">SOC 2 Fast-Track, Solo &amp; Startup &mdash; $149</a>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/soc2-fast-track-team">SOC 2 Fast-Track, Team, vCISO &amp; Agency &mdash; $349</a>
+      </div>
+    </div>
+  </section>
 
   <h2 id="type1-vs-type2">SOC 2 Type I vs Type II: what changes for evidence</h2>
   <p>Both report types are based on the AICPA Trust Services Criteria. The Security category (the common criteria CC1&ndash;CC9) is required, and an organization can also include Availability, Confidentiality, Processing Integrity or Privacy. The main difference is what the auditor examines and over what time span.</p>

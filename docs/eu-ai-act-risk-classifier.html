@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EU AI Act Risk Tier Classifier (Free, In-Browser) — TrustSheet</title>
+<meta name="description" content="Free EU AI Act risk tier classifier: 12 questions sort an AI system into Prohibited, High-Risk, Limited Risk or Minimal Risk, with article obligations." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://mightypi0301-netizen.github.io/trustsheet/eu-ai-act-risk-classifier.html" />
+<meta property="og:title" content="EU AI Act Risk Tier Classifier (Free, In-Browser)" />
+<meta property="og:description" content="Free EU AI Act risk tier classifier: 12 questions sort an AI system into Prohibited, High-Risk, Limited Risk or Minimal Risk, with article obligations." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mightypi0301-netizen.github.io/trustsheet/eu-ai-act-risk-classifier.html" />
+<meta property="og:site_name" content="TrustSheet" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="EU AI Act Risk Tier Classifier (Free, In-Browser)" />
+<meta name="twitter:description" content="Free EU AI Act risk tier classifier: 12 questions sort an AI system into Prohibited, High-Risk, Limited Risk or Minimal Risk, with article obligations." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "EU AI Act Risk Tier Classifier",
+  "url": "https://mightypi0301-netizen.github.io/trustsheet/eu-ai-act-risk-classifier.html",
+  "description": "Free EU AI Act risk tier classifier: 12 questions sort an AI system into Prohibited, High-Risk, Limited Risk or Minimal Risk, with article obligations.",
+  "applicationCategory": "BusinessApplication",
+  "browserRequirements": "Requires JavaScript",
+  "operatingSystem": "Any modern browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TrustSheet",
+    "url": "https://mightypi0301-netizen.github.io/trustsheet/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How does the EU AI Act risk tier classifier decide the tier?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It checks your answers in order of severity. A Yes to any Article 5 prohibited-practice question gives Prohibited. Otherwise, a Yes to any Article 6 or Annex III high-risk question gives High-Risk. Otherwise, a Yes to the Article 50 transparency question gives Limited Risk. If none apply, the result is Minimal Risk. General-purpose AI model obligations under Articles 51 to 55 are shown as a separate flag."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if I answer Unsure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Unsure answers never change the tier by themselves. They are listed as items to review, and if an Unsure answer relates to a more severe tier than the one shown, the result tells you that the tier could change once that question is clarified."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can a high-risk Annex III system be treated as not high-risk?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Article 6(3) allows an Annex III system not to be considered high-risk in specific cases, for example where it performs a narrow procedural task and does not pose a significant risk of harm. A provider that relies on this must document the assessment before placing the system on the market. This classifier does not apply that exception."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "When do the EU AI Act obligations apply?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The regulation entered into force on 1 August 2024. Prohibited practices and AI literacy applied from 2 February 2025, general-purpose AI model obligations from 2 August 2025, and most remaining obligations, including transparency and high-risk Annex III systems, from 2 August 2026. High-risk AI that is a safety component of Annex I regulated products applies from 2 August 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my answers sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Classification happens in your browser and answers are stored only in your browser's local storage. The tool never asks for a company or system name. When you classify, an anonymous analytics event records only the resulting tier, the number of Yes answers and whether the GPAI flag applies, never your individual answers."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this a formal conformity assessment or legal advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is a free operational self-assessment template. It is not legal advice and not a formal EU AI Act conformity assessment. Classification depends on facts and legal interpretation, so confirm results with qualified counsel."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TrustSheet",
+      "item": "https://mightypi0301-netizen.github.io/trustsheet/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "EU AI Act Risk Tier Classifier",
+      "item": "https://mightypi0301-netizen.github.io/trustsheet/eu-ai-act-risk-classifier.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f9fafb; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  a { color:var(--accent); }
+  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); gap:16px; flex-wrap:wrap; }
+  .nav-links { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .nav-links a { color:#d1d5db; text-decoration:none; font-size:14px; font-weight:600; }
+  .logo { font-weight:800; font-size:20px; letter-spacing:-0.02em; text-decoration:none; color:var(--text); }
+  .logo span { color:var(--accent); }
+  .crumbs { font-size:13px; color:var(--muted); margin:22px 0 0; }
+  .crumbs a { color:var(--muted); }
+  .hero { padding:28px 0 24px; }
+  .eyebrow { display:inline-block; background:#082f49; color:#7dd3fc; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; margin-bottom:18px; }
+  h1 { font-size:clamp(28px,4.6vw,40px); line-height:1.15; margin:0 0 18px; letter-spacing:-0.03em; }
+  h2 { font-size:clamp(22px,3.4vw,28px); letter-spacing:-0.01em; margin:44px 0 14px; }
+  h3 { font-size:17px; }
+  .lead { font-size:18px; color:var(--muted); margin:0 0 28px; }
+  p, li { color:#e5e7eb; }
+  .muted { color:var(--muted); }
+  .cta-row { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:8px; font-weight:700; text-decoration:none; font-size:15px; text-align:center; border:0; cursor:pointer; font-family:inherit; }
+  .btn-primary { background:var(--accent); color:#0b1120; }
+  .btn-ghost { border:1px solid #374151; color:var(--text); background:transparent; }
+  .btn-small { padding:7px 12px; font-size:13px; border-radius:6px; }
+  .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin:24px 0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; display:flex; flex-direction:column; }
+  .card h3 { margin:0 0 8px; }
+  .card p { margin:0 0 14px; color:var(--muted); font-size:14px; }
+  .card .btn { margin-top:auto; }
+  .box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; margin:28px 0; }
+  .box h3 { margin-top:0; }
+  .disclaimer { background:#1c1407; border:1px solid #78350f; border-radius:12px; padding:18px 22px; margin:24px 0; color:#fde68a; font-size:15px; }
+  .disclaimer strong { color:#fcd34d; }
+  .table-scroll { overflow-x:auto; }
+  table.data { width:100%; border-collapse:collapse; margin:18px 0 24px; font-size:14px; min-width:560px; }
+  table.data th, table.data td { padding:12px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  table.data th { color:var(--muted); }
+  ol.steps li, ul.bul li { margin:8px 0; }
+  .steps { padding-left:22px; }
+  .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin:24px 0 20px; }
+  .price-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; flex-direction:column; }
+  .price-card.featured { border-color:var(--accent); }
+  .price-card h3 { margin:0; font-size:17px; }
+  .edition { color:var(--muted); font-size:13px; margin:2px 0 0; }
+  .price { font-size:34px; font-weight:800; margin:10px 0 6px; }
+  .price span { font-size:14px; color:var(--muted); font-weight:400; }
+  ul.feats { list-style:none; padding:0; margin:8px 0 20px; }
+  ul.feats li { margin:6px 0; font-size:14px; color:#d1d5db; }
+  ul.feats li::before { content:"✓ "; color:var(--ok); font-weight:700; }
+  .price-card .btn { margin-top:auto; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#052e16; color:#86efac; margin-bottom:8px; align-self:flex-start; }
+  .note { color:var(--muted); font-size:13px; }
+  code { background:#0f172a; border:1px solid #1e293b; border-radius:4px; padding:1px 5px; font-size:0.92em; }
+  pre { background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.5; }
+  pre code { background:none; border:0; padding:0; }
+  .preview { background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:24px; margin:24px 0; }
+  .prow { background:#111827; border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin:14px 0; }
+  .prow .lbl { display:block; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; margin-bottom:4px; }
+  .prow p { margin:0 0 10px; font-size:14px; }
+  .pill { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; margin-left:6px; }
+  .pill-ok { background:#052e16; color:#86efac; }
+  .pill-manual { background:#3b2a05; color:#fcd34d; }
+  .copy { float:right; }
+  .copy-status { color:var(--ok); font-size:12px; margin-left:8px; }
+  .checklist { list-style:none; padding:0; margin:12px 0; }
+  .checklist li { display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  .checklist input { margin-top:6px; width:18px; height:18px; accent-color:var(--accent); flex:none; }
+  .checklist label { cursor:pointer; }
+  .checklist .ev { display:block; color:var(--muted); font-size:13px; margin-top:4px; }
+  .progress { height:10px; background:#1f2937; border-radius:999px; overflow:hidden; margin:10px 0 4px; }
+  .progress > div { height:100%; width:0; background:var(--ok); transition:width .2s; }
+  .score { font-weight:700; }
+  .related { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:16px 0 40px; }
+  .related a { display:block; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; text-decoration:none; font-weight:600; font-size:14px; }
+  .faq { margin:40px 0 40px; }
+  .faq-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 22px; margin-bottom:12px; }
+  .faq-item h3 { margin:0 0 6px; font-size:15px; }
+  .faq-item p { margin:0; font-size:14px; color:var(--muted); }
+  footer { border-top:1px solid var(--border); padding:28px 0; text-align:center; color:var(--muted); font-size:13px; margin-top:40px; }
+  footer a { color:var(--muted); }
+  @media print { .copy, nav, .progress { display:none; } body { background:#fff; color:#000; } }
+
+  .calc { margin: 24px 0; }
+  .q { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:0 0 14px; border-left:4px solid var(--border); }
+  .q.answered { border-left-color:var(--accent); }
+  .q .meta { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px; }
+  .q .num { color:var(--accent); font-weight:800; font-size:13px; }
+  .q .area { font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#082f49; color:#7dd3fc; }
+  .q .wt { font-size:12px; color:var(--muted); }
+  .q legend, .q .qt { font-weight:600; margin:0 0 4px; }
+  .q .qh { color:var(--muted); font-size:13px; margin:0 0 10px; }
+  .opts { display:flex; gap:10px; flex-wrap:wrap; }
+  .opts label { display:inline-flex; align-items:center; gap:7px; border:1px solid #374151; border-radius:8px; padding:7px 14px; cursor:pointer; font-size:14px; font-weight:600; }
+  .opts input { accent-color:var(--accent); width:16px; height:16px; margin:0; }
+  .opts label:has(input:checked) { border-color:var(--accent); background:#082f49; }
+  fieldset.q { min-width:0; }
+  .result { background:var(--card); border:1px solid var(--accent); border-radius:14px; padding:26px; margin:28px 0; }
+  .result[hidden] { display:none; }
+  .scorebox { display:flex; gap:26px; align-items:center; flex-wrap:wrap; }
+  .bignum { font-size:64px; font-weight:800; line-height:1; letter-spacing:-0.03em; }
+  .bignum small { font-size:22px; color:var(--muted); font-weight:600; }
+  .tier { display:inline-block; font-size:14px; font-weight:800; padding:6px 14px; border-radius:999px; }
+  .tier-ok { background:#052e16; color:#86efac; }
+  .tier-warn { background:#3b2a05; color:#fcd34d; }
+  .tier-bad { background:#3f0d0d; color:#fca5a5; }
+  .bar { height:12px; background:#1f2937; border-radius:999px; overflow:hidden; margin:18px 0 6px; }
+  .bar > div { height:100%; width:0; background:var(--accent); transition:width .3s; }
+  .gap { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:14px 18px; margin:12px 0; }
+  .gap h4 { margin:0 0 6px; font-size:15px; }
+  .gap p { margin:0; font-size:14px; color:#d1d5db; }
+  .prio { display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px; margin-right:8px; }
+  .prio-h { background:#3f0d0d; color:#fca5a5; }
+  .prio-m { background:#3b2a05; color:#fcd34d; }
+  .prio-l { background:#082f49; color:#7dd3fc; }
+  textarea.summary { width:100%; min-height:260px; background:#0f172a; color:#e5e7eb; border:1px solid #1e293b; border-radius:8px; padding:14px; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .warnbox { color:#fcd34d; font-size:14px; }
+  @media print { .calc, .cta-row, .related, .pricing, .faq, #calc-actions, .opts { } body { background:#fff !important; color:#000 !important; } .result { border-color:#999; } textarea.summary { color:#000; background:#fff; } }
+  .scope { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin:0 0 18px; }
+  .scope p { margin:0 0 10px; font-weight:600; }
+  .dual { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:18px 0 6px; }
+  .dual .dc { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:14px 18px; }
+  .dual .dc.sel { border-color:var(--accent); }
+  .dual .dl { display:block; color:var(--muted); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
+  .dual .dv { font-size:30px; font-weight:800; }
+  .dual .dv small { font-size:15px; color:var(--muted); font-weight:600; }
+  .gap .tn { display:block; margin-top:6px; font-size:13px; color:#7dd3fc; }
+  .early-cta { background:var(--card); border:1px solid var(--accent); border-radius:12px; padding:18px 22px; margin:24px 0; }
+  .early-cta p { margin:0 0 12px; }
+  .tier-big { font-size:22px; padding:8px 18px; }
+  .tier-info { background:#082f49; color:#7dd3fc; }
+  .gpai { margin-left:auto; }
+  @media (max-width:640px) { .gpai { margin-left:0; } .tier-big { font-size:18px; } }
+</style>
+<!-- PostHog analytics + TrustSheet funnel tracking (public project token) -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
+    api_host: 'https://us.i.posthog.com',
+    defaults: '2026-08-30',
+    person_profiles: 'identified_only',
+    capture_pageview: true,
+    capture_pageleave: true
+});
+</script>
+<script>
+/* TrustSheet funnel events. Privacy-first: only link href, product SKU, button label and page path are sent. */
+(function () {
+  function track(name, props) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props); } catch (e) {} }
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (el && el.nodeType !== 1) el = el.parentElement;
+    var a = el && el.closest ? el.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.href || a.getAttribute('href') || '';
+    var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return; }
+    if (u.hostname === 'mightybyte.gumroad.com') {
+      var m = u.pathname.match(/^\/l\/([^\/?#]+)/);
+      track('gumroad_cta_clicked', { href: u.href, sku: m ? m[1] : 'storefront', label: label, page: location.pathname });
+    } else if (u.origin === location.origin && /(^|\/)workbench\.html$/.test(u.pathname)) {
+      track('workbench_opened', { href: u.pathname, label: label, page: location.pathname });
+    }
+  }, true);
+})();
+</script>
+<!-- End PostHog -->
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./">Trust<span>Sheet</span></a>
+    <div class="nav-links">
+      <a href="workbench.html">Free Workbench</a>
+      <a href="eu-ai-act-readiness-checklist.html">EU AI Act Checklist</a>
+      <a href="./#guides">Free Guides</a>
+      <a href="./#trustsheet">Pricing</a>
+      <a href="./#suite">Full Suite</a>
+      <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a>
+    </div>
+  </nav>
+  <p class="crumbs"><a href="./">TrustSheet</a> &rsaquo; <a href="./#guides">Free Guides &amp; Checklists</a> &rsaquo; EU AI Act Risk Tier Classifier</p>
+  <section class="hero">
+    <div class="eyebrow">Free Browser Tool &bull; EU AI Act &bull; Regulation (EU) 2024/1689 &bull; 12 Questions</div>
+    <h1>EU AI Act Risk Tier Classifier</h1>
+    <p class="lead">Answer 12 quick Yes / Unsure / No questions about one AI system. Get an indicative risk tier under the EU AI Act: Prohibited (Article 5), High-Risk (Article 6 and Annex III), Limited Risk (Article 50 transparency) or Minimal Risk, plus a separate flag for general-purpose AI model obligations (Articles 51&ndash;55). See the related article obligations, key application dates and next steps. Everything runs in your browser.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#classifier">Start the classifier</a>
+      <a class="btn btn-ghost" href="eu-ai-act-readiness-checklist.html">Open the EU AI Act readiness checklist</a>
+      <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/eu-ai-act-starter-solo">EU AI Act Starter Kit, Solo &mdash; $99</a>
+    </div>
+  </section>
+
+  <div class="disclaimer"><strong>Important:</strong> This classifier is an operational readiness self-assessment template. It is not legal advice and not a formal EU AI Act conformity assessment, and it does not determine your legal obligations or your role (provider, deployer, importer or distributor). Risk classification depends on the intended purpose, context and legal interpretation. Consult qualified legal counsel before relying on any result.</div>
+
+  <section id="classifier" class="calc">
+    <h2 style="margin-top:8px;">Answer the 12 questions for one AI system</h2>
+    <p class="muted">Choose <strong>Yes</strong> only if the description clearly applies to the system's intended purpose. Choose <strong>Unsure</strong> if you need to check. Your answers are saved only in this browser.</p>
+    <form id="calc-form" class="ph-no-capture" novalidate>
+    <div class="progress" aria-hidden="true"><div id="answered-bar"></div></div>
+    <p class="score" id="answered-text" aria-live="polite">0 of 12 questions answered</p>
+    <fieldset class="q ph-no-capture" data-id="manip">
+      <div class="meta"><span class="num">Q1</span><span class="area">Prohibited practices</span><span class="wt">Art. 5(1)(a)</span></div>
+      <p class="qt" id="qt-manip">Does the AI system use subliminal techniques beyond a person&#x27;s consciousness, or purposefully manipulative or deceptive techniques, with the aim or effect of materially distorting someone&#x27;s behaviour in a way that causes, or is reasonably likely to cause, significant harm?</p>
+      <p class="qh">Example: an interface that covertly steers vulnerable users into harmful decisions.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-manip">
+        <label><input class="ph-no-capture" type="radio" name="manip" value="yes" /> Yes</label>
+        <label><input class="ph-no-capture" type="radio" name="manip" value="unsure" /> Unsure</label>
+        <label><input class="ph-no-capture" type="radio" name="manip" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q ph-no-capture" data-id="exploit">
+      <div class="meta"><span class="num">Q2</span><span class="area">Prohibited practices</span><span class="wt">Art. 5(1)(b)</span></div>
+      <p class="qt" id="qt-exploit">Does the system exploit vulnerabilities of a person or group due to their age, disability, or a specific social or economic situation, to distort their behaviour in a way that causes, or is reasonably likely to cause, significant harm?</p>
+      <p class="qh">Example: a toy that encourages dangerous behaviour in children.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-exploit">
+        <label><input class="ph-no-capture" type="radio" name="exploit" value="yes" /> Yes</label>
+        <label><input class="ph-no-capture" type="radio" name="exploit" value="unsure" /> Unsure</label>
+        <label><input class="ph-no-capture" type="radio" name="exploit" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q ph-no-capture" data-id="social">
+      <div class="meta"><span class="num">Q3</span><span class="area">Prohibited practices</span><span class="wt">Art. 5(1)(c)</span></div>
+      <p class="qt" id="qt-social">Does the system evaluate or classify people or groups over time based on their social behaviour or personal characteristics, leading to detrimental or unfair treatment in unrelated contexts, or treatment that is unjustified or disproportionate?</p>
+      <p class="qh">Covers social scoring by public or private actors.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-social">
+        <label><input class="ph-no-capture" type="radio" name="social" value="yes" /> Yes</label>
+        <label><input class="ph-no-capture" type="radio" name="social" value="unsure" /> Unsure</label>
+        <label><input class="ph-no-capture" type="radio" name="social" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q ph-no-capture" data-id="biometric_prohib">
+      <div class="meta"><span class="num">Q4</span><span class="area">Prohibited practices</span><span class="wt">Art. 5(1)(d)-(h)</span></div>
+      <p class="qt" id="qt-biometric_prohib">Does the system do any of these: predict a person&#x27;s risk of committing a crime based only on profiling or personality traits; build or expand facial recognition databases by untargeted scraping of facial images from the internet or CCTV; infer emotions in the workplace or education (except for medical or safety reasons); categorise people biometrically to infer sensitive traits such as race or political or religious beliefs; or use real-time remote biometric identification in public spaces for law enforcement?</p>
+      <p class="qh">Each of these is listed in Article 5, some with narrow exceptions. Answer Yes if any one applies.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-biometric_prohib">
+        <label><input class="ph-no-capture" type="radio" name="biometric_prohib" value="yes" /> Yes</label>
+        <label><input class="ph-no-capture" type="radio" name="biometric_prohib" value="unsure" /> Unsure</label>
+        <label><input class="ph-no-capture" type="radio" name="biometric_prohib" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q ph-no-capture" data-id="annex1">
+      <div class="meta"><span class="num">Q5</span><span class="area">High-risk AI</span><span class="wt">Art. 6(1), Annex I</span></div>
+      <p class="qt" id="qt-annex1">Is the AI system a safety component of a product, or itself a product, covered by the EU harmonisation laws listed in Annex I (for example machinery, toys, medical devices, vehicles or lifts), and required to undergo a third-party conformity assessment?</p>
+      <p class="qh">Annex I high-risk obligations apply from 2 August 2027.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-annex1">
+        <label><input class="ph-no-capture" type="radio" name="annex1" value="yes" /> Yes</label>
+        <label><input class="ph-no-capture" type="radio" name="annex1" value="unsure" /> Unsure</label>
+        <label><input class="ph-no-capture" type="radio" name="annex1" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q ph-no-capture" data-id="hr">
+      <div class="meta"><span class="num">Q6</span><span class="area">High-risk AI</span><span class="wt">Annex III(4)</span></div>
+      <p class="qt" id="qt-hr">Is the system used for recruitment or selection, such as placing targeted job ads, screening or filtering applications, evaluating candidates, or for decisions on promotion, termination, task allocation or monitoring and evaluating workers?</p>
+      <p class="qh">Employment, workers management and access to self-employment.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-hr">
+        <label><input class="ph-no-capture" type="radio" name="hr" value="yes" /> Yes</label>
+        <label><input class="ph-no-capture" type="radio" name="hr" value="unsure" /> Unsure</label>
+        <label><input class="ph-no-capture" type="radio" name="hr" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q ph-no-capture" data-id="credit">
+      <div class="meta"><span class="num">Q7</span><span class="area">High-risk AI</span><span class="wt">Annex III(5)</span></div>
+      <p class="qt" id="qt-credit">Is the system used to evaluate the creditworthiness of people or set their credit score (except to detect financial fraud), to assess eligibility for essential public assistance or services, for emergency dispatch, or for risk assessment and pricing for life or health insurance?</p>
+      <p class="qh">Access to essential private and public services and benefits.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-credit">
+        <label><input class="ph-no-capture" type="radio" name="credit" value="yes" /> Yes</label>
+        <label><input class="ph-no-capture" type="radio" name="credit" value="unsure" /> Unsure</label>
+        <label><input class="ph-no-capture" type="radio" name="credit" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q ph-no-capture" data-id="edu">
+      <div class="meta"><span class="num">Q8</span><span class="area">High-risk AI</span><span class="wt">Annex III(3)</span></div>
+      <p class="qt" id="qt-edu">Is the system used in education or vocational training to decide access or admission, to assign people to institutions, to evaluate learning outcomes (including when used to guide the learning process), or to monitor prohibited behaviour during tests?</p>
+      <p class="qh">Education and vocational training.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-edu">
+        <label><input class="ph-no-capture" type="radio" name="edu" value="yes" /> Yes</label>
+        <label><input class="ph-no-capture" type="radio" name="edu" value="unsure" /> Unsure</label>
+        <label><input class="ph-no-capture" type="radio" name="edu" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q ph-no-capture" data-id="bio">
+      <div class="meta"><span class="num">Q9</span><span class="area">High-risk AI</span><span class="wt">Annex III(1)</span></div>
+      <p class="qt" id="qt-bio">Is the system used for remote biometric identification (other than simple verification that a person is who they claim to be), for biometric categorisation by sensitive or protected attributes, or for emotion recognition?</p>
+      <p class="qh">Biometrics. Emotion recognition and biometric categorisation also carry Article 50(3) transparency duties.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-bio">
+        <label><input class="ph-no-capture" type="radio" name="bio" value="yes" /> Yes</label>
+        <label><input class="ph-no-capture" type="radio" name="bio" value="unsure" /> Unsure</label>
+        <label><input class="ph-no-capture" type="radio" name="bio" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q ph-no-capture" data-id="public">
+      <div class="meta"><span class="num">Q10</span><span class="area">High-risk AI</span><span class="wt">Annex III(2), (6)-(8)</span></div>
+      <p class="qt" id="qt-public">Is the system used as a safety component in managing critical infrastructure (such as road traffic or the supply of water, gas, heating or electricity), by law enforcement, in migration, asylum or border control, or in the administration of justice or democratic processes?</p>
+      <p class="qh">Some law-enforcement and migration uses are separately prohibited under Article 5; answer the Article 5 question too.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-public">
+        <label><input class="ph-no-capture" type="radio" name="public" value="yes" /> Yes</label>
+        <label><input class="ph-no-capture" type="radio" name="public" value="unsure" /> Unsure</label>
+        <label><input class="ph-no-capture" type="radio" name="public" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q ph-no-capture" data-id="transp">
+      <div class="meta"><span class="num">Q11</span><span class="area">Transparency obligations</span><span class="wt">Art. 50</span></div>
+      <p class="qt" id="qt-transp">Does the system interact directly with people (for example a chatbot or conversational AI), generate or manipulate synthetic audio, images, video or text (including deepfakes), or is it an emotion recognition or biometric categorisation system used on people?</p>
+      <p class="qh">Transparency obligations apply in addition to any high-risk obligations.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-transp">
+        <label><input class="ph-no-capture" type="radio" name="transp" value="yes" /> Yes</label>
+        <label><input class="ph-no-capture" type="radio" name="transp" value="unsure" /> Unsure</label>
+        <label><input class="ph-no-capture" type="radio" name="transp" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q ph-no-capture" data-id="gpai">
+      <div class="meta"><span class="num">Q12</span><span class="area">General-purpose AI</span><span class="wt">Arts. 51-55</span></div>
+      <p class="qt" id="qt-gpai">Are you providing a general-purpose AI model, or does the system integrate a general-purpose AI model (such as a large language model) from another provider?</p>
+      <p class="qh">GPAI obligations apply to model providers; downstream providers should obtain the model documentation.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-gpai">
+        <label><input class="ph-no-capture" type="radio" name="gpai" value="yes" /> Yes</label>
+        <label><input class="ph-no-capture" type="radio" name="gpai" value="unsure" /> Unsure</label>
+        <label><input class="ph-no-capture" type="radio" name="gpai" value="no" /> No</label>
+      </div>
+    </fieldset>
+
+      <div class="cta-row" id="calc-actions" style="margin-top:20px;">
+        <button class="btn btn-primary" type="submit">Classify my AI system</button>
+        <button class="btn btn-ghost" type="button" id="reset-btn">Reset answers</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="result ph-no-capture" id="result" hidden aria-live="polite">
+    <h2 style="margin-top:0;">Your indicative EU AI Act risk tier</h2>
+    <div class="scorebox">
+      <div><span class="muted" style="font-size:13px;">Indicative tier</span><br /><span class="tier tier-big" id="tier"></span><br /><span class="muted" style="font-size:13px;" id="tier-basis"></span></div>
+      <div id="gpai-flag" class="gpai" hidden><span class="muted" style="font-size:13px;">Additional flag</span><br /><span class="tier tier-warn" id="gpai-flag-text">GPAI obligations may apply (Articles 51&ndash;55)</span></div>
+    </div>
+    <p class="warnbox" id="result-notes"></p>
+    <h3>Why this tier</h3>
+    <ul class="bul" id="trigger-list"></ul>
+    <div id="review-wrap" hidden>
+      <h3>Answers to review</h3>
+      <ul class="bul" id="review-list"></ul>
+    </div>
+    <h3>Key obligations to review</h3>
+    <ul class="bul" id="obligation-list"></ul>
+    <div id="gpai-obligations" hidden>
+      <h3>General-purpose AI model obligations (Chapter V, Articles 51&ndash;55)</h3>
+      <ul class="bul" id="gpai-list"></ul>
+    </div>
+    <h3>Key application dates</h3>
+    <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>Date</th><th>What applies</th><th>Relevant to this result?</th></tr></thead>
+      <tbody id="timeline-body"></tbody>
+    </table>
+    </div>
+    <h3>Suggested next steps</h3>
+    <ol class="steps" id="next-steps"></ol>
+    <h3>Copyable / printable summary</h3>
+    <textarea class="summary ph-no-capture" id="summary-text" readonly aria-label="EU AI Act risk tier summary"></textarea>
+    <div class="cta-row" style="margin-top:12px;">
+      <button class="btn btn-ghost" type="button" id="copy-summary">Copy summary</button><span class="copy-status" id="copy-summary-status" aria-live="polite"></span>
+      <button class="btn btn-ghost" type="button" id="print-btn">Print / save as PDF</button>
+    </div>
+    <div class="early-cta">
+      <p><strong>Turn this indicative tier into a documented readiness file.</strong> The EU AI Act Compliance Starter Kit is a one-time, offline toolkit with a local risk-tier classifier, a batch inventory audit from CSV, an obligations library mapped to the regulation and Annex IV starter exports.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/eu-ai-act-starter-solo">Get the Solo &amp; Startup Kit &mdash; $99</a>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/eu-ai-act-starter-team">Get the Team &amp; Consultancy Kit &mdash; $249</a>
+      </div>
+    </div>
+    <p class="note">Next step: work through the <a href="eu-ai-act-readiness-checklist.html">EU AI Act readiness checklist</a> to build your AI inventory, Article 5 screen and documentation records.</p>
+  </section>
+
+  <h2>How the four risk tiers work</h2>
+  <div class="table-scroll">
+  <table class="data">
+    <thead><tr><th>Tier</th><th>Basis in the EU AI Act</th><th>What it usually means</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Prohibited</strong></td><td>Article 5 prohibited AI practices</td><td>The practice may not be placed on the market, put into service or used in the EU, subject to the narrow exceptions written into Article 5.</td></tr>
+      <tr><td><strong>High-Risk</strong></td><td>Article 6(1) with Annex I, or Article 6(2) with Annex III</td><td>Providers face requirements such as risk management, data governance, technical documentation, logging, transparency, human oversight, accuracy and cybersecurity, and conformity assessment. Deployers have their own duties under Article 26.</td></tr>
+      <tr><td><strong>Limited Risk</strong></td><td>Article 50 transparency obligations</td><td>The system is allowed, but people must be informed when they interact with AI or are exposed to certain AI-generated or manipulated content, unless an exception applies.</td></tr>
+      <tr><td><strong>Minimal Risk</strong></td><td>No specific tier obligations</td><td>Most AI systems. AI literacy (Article 4) and voluntary codes of conduct (Article 95) can still be relevant.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">General-purpose AI models are handled separately in Chapter V. A model, or a system that integrates one, can also fall into one of the four tiers above, so the classifier shows GPAI obligations as an additional flag rather than a tier. If a system matches more than one tier, the most severe tier is shown.</p>
+
+  <h2>EU AI Act application timeline</h2>
+  <div class="table-scroll">
+  <table class="data">
+    <thead><tr><th>Date</th><th>Milestone</th></tr></thead>
+    <tbody>
+      <tr><td>1 August 2024</td><td>Regulation (EU) 2024/1689 enters into force.</td></tr>
+      <tr><td>2 February 2025</td><td>Prohibited practices (Article 5) and AI literacy (Article 4) apply.</td></tr>
+      <tr><td>2 August 2025</td><td>Obligations for general-purpose AI models (Chapter V), governance and penalties provisions apply.</td></tr>
+      <tr><td>2 August 2026</td><td>Most remaining obligations apply, including Article 50 transparency and high-risk systems listed in Annex III.</td></tr>
+      <tr><td>2 August 2027</td><td>High-risk AI systems that are products or safety components covered by Annex I legislation apply.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">Dates are those set in the regulation as published. Check the current official text and guidance for any later amendments before planning.</p>
+
+  <h2>Privacy</h2>
+  <p>The classifier is 100% client-side: classification happens in your browser, and answers are stored only in your browser's local storage. It never asks for a company or system name. When you press classify, an anonymous <code>calculator_completed</code> analytics event records only the resulting tier, the number of Yes answers and whether the GPAI flag applies, never your individual answers. The form and results are excluded from analytics autocapture.</p>
+
+  <h2 id="kit">Document your EU AI Act readiness</h2>
+  <p class="muted">The EU AI Act Compliance Starter Kit is a local-first readiness toolkit for startups, teams and consultancies preparing for the EU AI Act. One-time purchase, instant download, runs offline.</p>
+  <div class="pricing">
+      <div class="price-card featured">
+        <h3>EU AI Act Compliance Starter Kit</h3>
+        <p class="edition">Solo &amp; Startup edition</p>
+        <div class="price">$99 <span>one-time</span></div>
+        <ul class="feats"><li>Local risk-tier classifier and batch inventory audit from CSV</li><li>Offline workbench</li><li>Obligations library mapped to the regulation</li><li>Annex IV starter exports</li></ul>
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/eu-ai-act-starter-solo">Buy Solo &amp; Startup &mdash; $99</a>
+      </div>
+      <div class="price-card">
+        <h3>EU AI Act Compliance Starter Kit</h3>
+        <p class="edition">Team &amp; Consultancy edition</p>
+        <div class="price">$249 <span>one-time</span></div>
+        <ul class="feats"><li>Everything in the Solo &amp; Startup edition</li><li>For consultancies working across multiple clients</li><li>Team license</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/eu-ai-act-starter-team">Buy Team &amp; Consultancy &mdash; $249</a>
+      </div>
+  </div>
+  <h3>Also answering customer security questionnaires?</h3>
+  <div class="pricing">
+      <div class="price-card">
+        <span class="tag">BUNDLE</span>
+        <h3>Complete Compliance Suite, Solo Bundle</h3>
+        <p class="edition">TrustSheet Solo Pro + Cyber Insurance Solo Kit + EU AI Act Solo Kit</p>
+        <div class="price">$199 <span>one-time</span></div>
+        <ul class="feats"><li>$199 vs $277 bought separately</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/compliance-suite-solo">Buy for $199</a>
+      </div>
+      <div class="price-card">
+        <span class="tag">BUNDLE</span>
+        <h3>Complete Compliance Suite, Team Bundle</h3>
+        <p class="edition">TrustSheet Team + Cyber Insurance Team Kit + EU AI Act Team Kit</p>
+        <div class="price">$499 <span>one-time</span></div>
+        <ul class="feats"><li>$499 vs $747 bought separately</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/compliance-suite-team">Buy for $499</a>
+      </div>
+      <div class="price-card">
+        <h3>TrustSheet Solo Pro</h3>
+        <p class="edition">Draft questionnaire answers locally with control citations</p>
+        <div class="price">$79 <span>one-time</span></div>
+        <ul class="feats"><li>Full 60-control provenance library</li><li>CLI + offline browser workbench</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/trustsheet-solo-pro">Buy for $79</a>
+      </div>
+  </div>
+  <p class="note">Full storefront and catalog: <a href="https://mightybyte.gumroad.com">mightybyte.gumroad.com</a></p>
+
+  <div class="disclaimer"><strong>Reminder:</strong> This classifier and the EU AI Act Compliance Starter Kit are operational readiness templates and tools. They are not legal advice, not a formal EU AI Act conformity assessment, and do not certify compliance. Consult qualified legal counsel for advice on your specific systems.</div>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>How does the EU AI Act risk tier classifier decide the tier?</h3>
+      <p>It checks your answers in order of severity. A Yes to any Article 5 prohibited-practice question gives Prohibited. Otherwise, a Yes to any Article 6 or Annex III high-risk question gives High-Risk. Otherwise, a Yes to the Article 50 transparency question gives Limited Risk. If none apply, the result is Minimal Risk. General-purpose AI model obligations under Articles 51 to 55 are shown as a separate flag.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What happens if I answer Unsure?</h3>
+      <p>Unsure answers never change the tier by themselves. They are listed as items to review, and if an Unsure answer relates to a more severe tier than the one shown, the result tells you that the tier could change once that question is clarified.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Can a high-risk Annex III system be treated as not high-risk?</h3>
+      <p>Article 6(3) allows an Annex III system not to be considered high-risk in specific cases, for example where it performs a narrow procedural task and does not pose a significant risk of harm. A provider that relies on this must document the assessment before placing the system on the market. This classifier does not apply that exception.</p>
+    </div>
+    <div class="faq-item">
+      <h3>When do the EU AI Act obligations apply?</h3>
+      <p>The regulation entered into force on 1 August 2024. Prohibited practices and AI literacy applied from 2 February 2025, general-purpose AI model obligations from 2 August 2025, and most remaining obligations, including transparency and high-risk Annex III systems, from 2 August 2026. High-risk AI that is a safety component of Annex I regulated products applies from 2 August 2027.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are my answers sent anywhere?</h3>
+      <p>No. Classification happens in your browser and answers are stored only in your browser's local storage. The tool never asks for a company or system name. When you classify, an anonymous analytics event records only the resulting tier, the number of Yes answers and whether the GPAI flag applies, never your individual answers.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is this a formal conformity assessment or legal advice?</h3>
+      <p>No. It is a free operational self-assessment template. It is not legal advice and not a formal EU AI Act conformity assessment. Classification depends on facts and legal interpretation, so confirm results with qualified counsel.</p>
+    </div>
+  </section>
+
+  <h2>More Free Guides &amp; Tools</h2>
+  <div class="related">
+    <a href="eu-ai-act-readiness-checklist.html">EU AI Act Readiness Checklist &rarr;</a>
+    <a href="soc2-readiness-score-calculator.html">SOC 2 Readiness Score Calculator &rarr;</a>
+    <a href="cyber-insurance-score-calculator.html">Cyber Insurance Readiness Score Calculator &rarr;</a>
+    <a href="soc2-type-1-type-2-evidence-checklist.html">SOC 2 Type I &amp; Type II Evidence Checklist &rarr;</a>
+    <a href="iso-27001-vendor-security-questionnaire-answers.html">ISO 27001 Vendor Questionnaire Answers &rarr;</a>
+    <a href="hipaa-vendor-security-questionnaire-checklist.html">HIPAA Vendor Questionnaire Checklist &rarr;</a>
+    <a href="sig-lite-questionnaire-template.html">SIG Lite Questionnaire Template &amp; Answers &rarr;</a>
+    <a href="workbench.html">Free 10-Control Online Workbench &rarr;</a>
+  </div>
+  <footer>
+    &copy; 2026 TrustSheet. Local-first security questionnaire automation.
+    <br />TrustSheet drafts answers; a human must review them before submission. Not a certification, audit, or legal advice.<br />The EU AI Act risk tier classifier and EU AI Act Compliance Starter Kit are operational templates, not legal advice or a formal EU AI Act conformity assessment.
+    <br /><a href="./">Home</a> &bull; <a href="workbench.html">Free Workbench</a> &bull; <a href="eu-ai-act-readiness-checklist.html">EU AI Act Checklist</a> &bull; <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a> &bull; <a href="https://mightybyte.gumroad.com">Gumroad Store</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var QUESTIONS = [{"id": "manip", "group": "prohibited", "ref": "Art. 5(1)(a)", "short": "subliminal, manipulative or deceptive techniques"}, {"id": "exploit", "group": "prohibited", "ref": "Art. 5(1)(b)", "short": "exploiting vulnerabilities of age, disability or situation"}, {"id": "social", "group": "prohibited", "ref": "Art. 5(1)(c)", "short": "social scoring"}, {"id": "biometric_prohib", "group": "prohibited", "ref": "Art. 5(1)(d)-(h)", "short": "predictive policing, facial scraping, emotion inference at work/school, sensitive biometric categorisation, real-time remote biometric ID"}, {"id": "annex1", "group": "high", "ref": "Art. 6(1), Annex I", "short": "safety component of a regulated product", "annex1": true}, {"id": "hr", "group": "high", "ref": "Annex III(4)", "short": "recruitment, HR screening, promotion or work decisions"}, {"id": "credit", "group": "high", "ref": "Annex III(5)", "short": "creditworthiness, essential services or insurance risk and pricing"}, {"id": "edu", "group": "high", "ref": "Annex III(3)", "short": "education admissions, grading or exam monitoring"}, {"id": "bio", "group": "high", "ref": "Annex III(1)", "short": "biometric identification, categorisation or emotion recognition"}, {"id": "public", "group": "high", "ref": "Annex III(2), (6)-(8)", "short": "critical infrastructure, law enforcement, migration or justice"}, {"id": "transp", "group": "limited", "ref": "Art. 50", "short": "chatbot, synthetic media or deepfakes"}, {"id": "gpai", "group": "gpai", "ref": "Arts. 51-55", "short": "general-purpose AI model or integration"}];
+  var KEY = "ts-calc:eu-ai-act-risk-classifier";
+  var form = document.getElementById("calc-form");
+  var result = document.getElementById("result");
+  var lastSummary = "";
+  var VALUES = { yes: 1, unsure: 1, no: 1 };
+  var TIERS = {
+    prohibited: { name: "Prohibited", cls: "tier-bad", basis: "Article 5 prohibited AI practices" },
+    high: { name: "High-Risk", cls: "tier-warn", basis: "Article 6 / Annex III high-risk AI systems" },
+    limited: { name: "Limited Risk", cls: "tier-info", basis: "Article 50 transparency obligations" },
+    minimal: { name: "Minimal Risk", cls: "tier-ok", basis: "No specific risk-tier obligations identified" }
+  };
+  var RANK = { prohibited: 3, high: 2, limited: 1, minimal: 0 };
+  var OBLIGATIONS = {
+    prohibited: [
+      "Article 5: the listed practices may not be placed on the market, put into service or used in the EU, subject only to the narrow exceptions written into Article 5.",
+      "Article 5 has applied since 2 February 2025. Stop or redesign any matching use and escalate it for legal review before any further deployment.",
+      "Article 4: providers and deployers must take measures to support the AI literacy of staff and others who operate AI systems on their behalf.",
+      "Article 99(3): non-compliance with the Article 5 prohibitions is subject to the highest tier of administrative fines under the regulation."
+    ],
+    high: [
+      "Article 9: establish, implement, document and maintain a risk management system across the system lifecycle.",
+      "Article 10: apply data and data governance practices to training, validation and testing data.",
+      "Article 11 and Annex IV: draw up technical documentation before the system is placed on the market or put into service, and keep it up to date.",
+      "Article 12: design the system so that it automatically records events (logs) over its lifetime.",
+      "Article 13: design the system to be sufficiently transparent and provide instructions for use to deployers.",
+      "Article 14: design the system so that it can be effectively overseen by natural persons (human oversight).",
+      "Article 15: achieve an appropriate level of accuracy, robustness and cybersecurity.",
+      "Articles 16 to 21: provider obligations, including a quality management system (Article 17) and keeping documentation and logs.",
+      "Article 43 with Annex VI or VII: complete the applicable conformity assessment; Articles 47 and 48: draw up the EU declaration of conformity and affix the CE marking; Article 49: register the system.",
+      "Article 26: deployers must use the system in line with the instructions for use, assign human oversight, monitor operation and keep logs.",
+      "Article 27: certain deployers must carry out a fundamental rights impact assessment before first use.",
+      "Article 6(3): an Annex III system may not be considered high-risk in specific cases, but a provider relying on this must document the assessment before placing it on the market."
+    ],
+    limited: [
+      "Article 50(1): providers must ensure that AI systems intended to interact directly with natural persons are designed so that people are informed they are interacting with an AI system, unless this is obvious.",
+      "Article 50(2): providers of systems generating synthetic audio, image, video or text must mark outputs in a machine-readable format and make them detectable as artificially generated or manipulated.",
+      "Article 50(3): deployers of an emotion recognition system or a biometric categorisation system must inform the natural persons exposed to it.",
+      "Article 50(4): deployers of systems that generate or manipulate image, audio or video content constituting a deep fake, or certain text published to inform the public on matters of public interest, must disclose that the content has been artificially generated or manipulated.",
+      "Article 4: AI literacy measures for staff and others who operate AI systems."
+    ],
+    minimal: [
+      "No specific risk-tier obligations were identified from your answers.",
+      "Article 4: providers and deployers must take measures to support the AI literacy of staff and others who operate AI systems on their behalf.",
+      "Article 95: voluntary codes of conduct are encouraged for AI systems other than high-risk systems.",
+      "Run this check again if the system's intended purpose, users or features change, and keep other applicable laws (for example data protection) in view."
+    ]
+  };
+  var GPAI = [
+    "Article 53(1)(a) and Annex XI: providers of general-purpose AI models must draw up and keep up to date technical documentation of the model.",
+    "Article 53(1)(b) and Annex XII: draw up and make available information and documentation to providers of AI systems who intend to integrate the model.",
+    "Article 53(1)(c): put in place a policy to comply with EU copyright and related rights law.",
+    "Article 53(1)(d): draw up and make publicly available a sufficiently detailed summary of the content used for training the model.",
+    "Article 54: providers of general-purpose AI models established outside the EU must appoint an authorised representative, with limited exceptions.",
+    "Article 55: providers of general-purpose AI models with systemic risk have additional obligations, such as model evaluation, adversarial testing, tracking and reporting serious incidents, and cybersecurity protection.",
+    "Downstream providers: if you integrate a general-purpose AI model into your AI system, obtain the Article 53 documentation from the model provider and keep records of how the model is used in your system."
+  ];
+  var TIMELINE = [
+    { date: "1 August 2024", what: "Regulation (EU) 2024/1689 enters into force.", kind: "general" },
+    { date: "2 February 2025", what: "Prohibited practices (Article 5) and AI literacy (Article 4) apply.", kind: "feb2025" },
+    { date: "2 August 2025", what: "General-purpose AI model obligations (Chapter V) apply.", kind: "gpai" },
+    { date: "2 August 2026", what: "Most remaining obligations apply, including Article 50 transparency and high-risk systems listed in Annex III.", kind: "aug2026" },
+    { date: "2 August 2027", what: "High-risk AI that is a product or safety component under Annex I legislation applies.", kind: "annex1" }
+  ];
+  var NEXT = {
+    prohibited: ["Pause any matching use and escalate the system for qualified legal review.", "Record the Article 5 screening questions, answers and decision.", "Check with legal advice whether a narrow exception written into Article 5 could apply."],
+    high: ["Confirm your role (provider, deployer, importer or distributor) for this system.", "For an Annex III use, check whether the Article 6(3) exception could apply and document the reasoning.", "Start the Annex IV technical documentation and risk management records.", "Plan conformity assessment, registration and deployer duties before the applicable date."],
+    limited: ["Draft disclosure text for users or people exposed to the system, and decide where it appears.", "If you generate synthetic content, plan machine-readable marking of outputs.", "Record the transparency measures you put in place."],
+    minimal: ["Record the classification, the answers and the date in your AI inventory.", "Consider AI literacy measures and voluntary codes of conduct.", "Re-check the tier when the system's purpose, users or features change."]
+  };
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function answers() {
+    var a = {};
+    QUESTIONS.forEach(function (q) {
+      var el = form.querySelector('input[name="' + q.id + '"]:checked');
+      if (el && VALUES[el.value]) a[q.id] = el.value;
+    });
+    return a;
+  }
+  function save(shown) {
+    try { var s = answers(); s.__shown = !!shown; localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function restore() {
+    var shown = false;
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || "{}");
+      QUESTIONS.forEach(function (q) {
+        if (s[q.id] && VALUES[s[q.id]]) { var el = form.querySelector('input[name="' + q.id + '"][value="' + s[q.id] + '"]'); if (el) el.checked = true; }
+      });
+      shown = s.__shown === true;
+    } catch (e) {}
+    return shown;
+  }
+  function markAnswered() {
+    var n = 0;
+    QUESTIONS.forEach(function (q) {
+      var fs = form.querySelector('fieldset[data-id="' + q.id + '"]');
+      var done = !!form.querySelector('input[name="' + q.id + '"]:checked');
+      if (done) n++;
+      if (fs) fs.classList.toggle("answered", done);
+    });
+    $("answered-text").textContent = n + " of " + QUESTIONS.length + " questions answered";
+    $("answered-bar").style.width = Math.round(100 * n / QUESTIONS.length) + "%";
+    return n;
+  }
+  function compute() {
+    var a = answers(), yes = { prohibited: [], high: [], limited: [] }, unsure = [], unanswered = 0, yesCount = 0, hasGpai = false, annex1 = false;
+    QUESTIONS.forEach(function (q) {
+      var v = a[q.id];
+      if (!v) { unanswered++; return; }
+      if (v === "yes") {
+        yesCount++;
+        if (q.group === "gpai") hasGpai = true; else yes[q.group].push(q);
+        if (q.annex1) annex1 = true;
+      } else if (v === "unsure") {
+        unsure.push(q);
+      }
+    });
+    var tier = yes.prohibited.length ? "prohibited" : yes.high.length ? "high" : yes.limited.length ? "limited" : "minimal";
+    var gpaiUnsure = unsure.some(function (q) { return q.group === "gpai"; });
+    var higherUnsure = unsure.filter(function (q) { return q.group !== "gpai" && RANK[q.group] > RANK[tier]; });
+    return { tier: tier, yes: yes, unsure: unsure, unanswered: unanswered, yesCount: yesCount, hasGpai: hasGpai, gpaiUnsure: gpaiUnsure, higherUnsure: higherUnsure, annex1: annex1 };
+  }
+  function li(items) { return items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); }
+  function qlabel(q) { return "Q" + (QUESTIONS.indexOf(q) + 1) + " (" + q.ref + "): " + q.short; }
+  function render(r) {
+    var t = TIERS[r.tier];
+    var tierEl = $("tier");
+    tierEl.textContent = t.name;
+    tierEl.className = "tier tier-big " + t.cls;
+    $("tier-basis").textContent = t.basis;
+    var gpaiOn = r.hasGpai || r.gpaiUnsure;
+    $("gpai-flag").hidden = !gpaiOn;
+    $("gpai-flag-text").textContent = r.hasGpai ? "GPAI obligations may apply (Articles 51\u201355)" : "GPAI obligations: review (answered Unsure)";
+    var notes = [];
+    if (r.unanswered) notes.push(r.unanswered + " question" + (r.unanswered === 1 ? " is" : "s are") + " unanswered and treated as No.");
+    if (r.higherUnsure.length) notes.push("You answered Unsure to " + r.higherUnsure.length + " question" + (r.higherUnsure.length === 1 ? "" : "s") + " linked to a more severe tier. The tier could change once " + (r.higherUnsure.length === 1 ? "it is" : "they are") + " clarified.");
+    $("result-notes").textContent = notes.join(" ");
+    var trig = [];
+    ["prohibited", "high", "limited"].forEach(function (g) { r.yes[g].forEach(function (q) { trig.push(qlabel(q)); }); });
+    QUESTIONS.forEach(function (q) { if (q.group === "gpai" && r.hasGpai) trig.push(qlabel(q)); });
+    $("trigger-list").innerHTML = trig.length ? li(trig) : "<li>No question was answered Yes, so no specific risk-tier trigger was identified.</li>";
+    $("review-wrap").hidden = !r.unsure.length;
+    $("review-list").innerHTML = li(r.unsure.map(qlabel));
+    var obs = OBLIGATIONS[r.tier].slice();
+    if (r.tier !== "limited" && r.yes.limited.length) obs.push("Article 50 transparency obligations also apply because the system interacts with people or generates or categorises content about people: inform users they interact with AI, mark synthetic outputs, inform people exposed to emotion recognition or biometric categorisation, and disclose deep fakes, unless an exception applies.");
+    if (r.tier === "prohibited" && r.yes.high.length) obs.push("High-risk indicators (Article 6 / Annex III) were also answered Yes. They would matter if the Article 5 concern were resolved.");
+    $("obligation-list").innerHTML = li(obs);
+    $("gpai-obligations").hidden = !gpaiOn;
+    $("gpai-list").innerHTML = li(GPAI);
+    $("timeline-body").innerHTML = TIMELINE.map(function (m) {
+      var rel = "General";
+      if (m.kind === "general") rel = "General";
+      else if (m.kind === "feb2025") rel = r.tier === "prohibited" ? "Yes, Article 5 prohibitions" : "AI literacy (Article 4)";
+      else if (m.kind === "gpai") rel = gpaiOn ? "Yes, GPAI flag" : "Only if you provide or integrate GPAI models";
+      else if (m.kind === "aug2026") rel = (r.tier === "limited" || (r.tier === "high" && !r.annex1) || r.yes.limited.length) ? "Yes" : (r.tier === "high" ? "Check: Annex III uses" : "Usually not, unless transparency duties apply");
+      else if (m.kind === "annex1") rel = (r.annex1 && r.tier !== "prohibited") ? "Yes, Annex I high-risk" : (r.tier === "high" ? "Only if the system is Annex I high-risk" : "Usually not");
+      return "<tr><td>" + esc(m.date) + "</td><td>" + esc(m.what) + "</td><td>" + esc(rel) + "</td></tr>";
+    }).join("");
+    var steps = NEXT[r.tier].slice();
+    if (r.unsure.length) steps.push("Clarify the questions answered Unsure and run the classifier again.");
+    steps.push("Record the result in your AI inventory and confirm it with qualified legal counsel.");
+    $("next-steps").innerHTML = li(steps);
+    var lines = ["EU AI Act Risk Tier Classifier - indicative result", "Regulation (EU) 2024/1689. Operational self-assessment template, not legal advice or a formal conformity assessment.", "",
+      "Indicative tier: " + t.name + " - " + t.basis,
+      "GPAI / downstream obligations (Articles 51-55): " + (r.hasGpai ? "flagged" : r.gpaiUnsure ? "review (answered Unsure)" : "not flagged"),
+      "Questions answered Yes: " + r.yesCount + " of " + QUESTIONS.length, "", "Why this tier:"];
+    (trig.length ? trig : ["No question was answered Yes."]).forEach(function (x) { lines.push("- " + x); });
+    if (r.unsure.length) { lines.push("", "Answered Unsure (review):"); r.unsure.forEach(function (q) { lines.push("- " + qlabel(q)); }); }
+    lines.push("", "Key obligations to review:");
+    obs.forEach(function (x) { lines.push("- " + x); });
+    if (gpaiOn) { lines.push("", "GPAI obligations:"); GPAI.forEach(function (x) { lines.push("- " + x); }); }
+    lines.push("", "Key dates: 2 Feb 2025 prohibited practices and AI literacy; 2 Aug 2025 GPAI; 2 Aug 2026 most obligations incl. transparency and Annex III high-risk; 2 Aug 2027 Annex I high-risk.", "", "Suggested next steps:");
+    steps.forEach(function (x) { lines.push("- " + x); });
+    lines.push("", "Source: https://mightypi0301-netizen.github.io/trustsheet/eu-ai-act-risk-classifier.html");
+    lastSummary = lines.join("\n");
+    $("summary-text").value = lastSummary;
+  }
+  function trackCompleted(r) {
+    // Privacy-first: send only the tier, the number of Yes answers and the GPAI flag. Never individual answers or names.
+    try { if (window.posthog && window.posthog.capture) window.posthog.capture("calculator_completed", { calculator: "eu_ai_act_classifier", tier: TIERS[r.tier].name, trigger_count: r.yesCount, has_gpai: r.hasGpai, page: location.pathname }); } catch (e) {}
+  }
+  function classify(track, scroll) {
+    var r = compute();
+    render(r);
+    result.hidden = false;
+    save(true);
+    if (track) trackCompleted(r);
+    if (scroll) result.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  form.addEventListener("change", function () { var shown = !result.hidden; save(shown); markAnswered(); if (shown) render(compute()); });
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); classify(true, true); });
+  $("reset-btn").addEventListener("click", function () {
+    form.reset();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    result.hidden = true; markAnswered();
+  });
+  $("copy-summary").addEventListener("click", function () {
+    var text = lastSummary;
+    function done() { $("copy-summary-status").textContent = "Copied"; setTimeout(function () { $("copy-summary-status").textContent = ""; }, 1800); }
+    function fallback() { var t = $("summary-text"); t.focus(); t.select(); try { document.execCommand("copy"); done(); } catch (e) {} }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  });
+  $("print-btn").addEventListener("click", function () { window.print(); });
+  var shown = restore();
+  markAnswered();
+  if (shown) classify(false, false);
+})();
+</script>
+</body>
+</html>
