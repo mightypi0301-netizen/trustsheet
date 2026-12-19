@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cyber Insurance Readiness Score Calculator (Free, In-Browser) — TrustSheet</title>
+<meta name="description" content="Free cyber insurance readiness score calculator: answer 15 common underwriter questions and get an instant 0-100 readiness score, tier and prioritized gaps. Runs in your browser; not insurance or underwriting advice." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://mightypi0301-netizen.github.io/trustsheet/cyber-insurance-score-calculator.html" />
+<meta property="og:title" content="Cyber Insurance Readiness Score Calculator (Free, In-Browser)" />
+<meta property="og:description" content="Free cyber insurance readiness score calculator: answer 15 common underwriter questions and get an instant 0-100 readiness score, tier and prioritized gaps. Runs in your browser; not insurance or underwriting advice." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mightypi0301-netizen.github.io/trustsheet/cyber-insurance-score-calculator.html" />
+<meta property="og:site_name" content="TrustSheet" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Cyber Insurance Readiness Score Calculator (Free, In-Browser)" />
+<meta name="twitter:description" content="Free cyber insurance readiness score calculator: answer 15 common underwriter questions and get an instant 0-100 readiness score, tier and prioritized gaps. Runs in your browser; not insurance or underwriting advice." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Cyber Insurance Readiness Score Calculator",
+  "url": "https://mightypi0301-netizen.github.io/trustsheet/cyber-insurance-score-calculator.html",
+  "description": "Free cyber insurance readiness score calculator: answer 15 common underwriter questions and get an instant 0-100 readiness score, tier and prioritized gaps. Runs in your browser; not insurance or underwriting advice.",
+  "applicationCategory": "BusinessApplication",
+  "browserRequirements": "Requires JavaScript",
+  "operatingSystem": "Any modern browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TrustSheet",
+    "url": "https://mightypi0301-netizen.github.io/trustsheet/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the cyber insurance readiness score calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each of the 15 questions has a weight based on how often it is a focus of cyber insurance applications. Yes earns the full weight, Partial earns half, and No earns none. The score is the earned weight divided by the total weight, scaled to 0-100. A high-impact control answered No caps the tier at Conditional even if the overall score is high."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this score predict whether I will get cyber insurance or what I will pay?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is a self-assessment to help you prepare. Each insurer uses its own application, criteria and underwriting process, and coverage and pricing decisions are made by the insurer."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my answers sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The calculator runs entirely in your browser and your answers are saved only in your browser's local storage. The only analytics event sent when you calculate is an anonymous summary of the score, tier and number of gaps; individual answers and any company details are never sent, and the calculator does not ask for a company name."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between this calculator and the free checklist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The checklist is a printable list of readiness items with evidence to gather. The calculator adds weights, an instant score, a tier and a prioritized gap list with remediation notes that you can copy or print."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this insurance, legal or underwriting advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is an operational readiness template. It is not licensed insurance, a broker or underwriting service, an audit, or legal advice."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TrustSheet",
+      "item": "https://mightypi0301-netizen.github.io/trustsheet/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Cyber Insurance Readiness Score Calculator",
+      "item": "https://mightypi0301-netizen.github.io/trustsheet/cyber-insurance-score-calculator.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f9fafb; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  a { color:var(--accent); }
+  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); gap:16px; flex-wrap:wrap; }
+  .nav-links { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .nav-links a { color:#d1d5db; text-decoration:none; font-size:14px; font-weight:600; }
+  .logo { font-weight:800; font-size:20px; letter-spacing:-0.02em; text-decoration:none; color:var(--text); }
+  .logo span { color:var(--accent); }
+  .crumbs { font-size:13px; color:var(--muted); margin:22px 0 0; }
+  .crumbs a { color:var(--muted); }
+  .hero { padding:28px 0 24px; }
+  .eyebrow { display:inline-block; background:#082f49; color:#7dd3fc; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; margin-bottom:18px; }
+  h1 { font-size:clamp(28px,4.6vw,40px); line-height:1.15; margin:0 0 18px; letter-spacing:-0.03em; }
+  h2 { font-size:clamp(22px,3.4vw,28px); letter-spacing:-0.01em; margin:44px 0 14px; }
+  h3 { font-size:17px; }
+  .lead { font-size:18px; color:var(--muted); margin:0 0 28px; }
+  p, li { color:#e5e7eb; }
+  .muted { color:var(--muted); }
+  .cta-row { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:8px; font-weight:700; text-decoration:none; font-size:15px; text-align:center; border:0; cursor:pointer; font-family:inherit; }
+  .btn-primary { background:var(--accent); color:#0b1120; }
+  .btn-ghost { border:1px solid #374151; color:var(--text); background:transparent; }
+  .btn-small { padding:7px 12px; font-size:13px; border-radius:6px; }
+  .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin:24px 0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; display:flex; flex-direction:column; }
+  .card h3 { margin:0 0 8px; }
+  .card p { margin:0 0 14px; color:var(--muted); font-size:14px; }
+  .card .btn { margin-top:auto; }
+  .box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; margin:28px 0; }
+  .box h3 { margin-top:0; }
+  .disclaimer { background:#1c1407; border:1px solid #78350f; border-radius:12px; padding:18px 22px; margin:24px 0; color:#fde68a; font-size:15px; }
+  .disclaimer strong { color:#fcd34d; }
+  .table-scroll { overflow-x:auto; }
+  table.data { width:100%; border-collapse:collapse; margin:18px 0 24px; font-size:14px; min-width:560px; }
+  table.data th, table.data td { padding:12px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  table.data th { color:var(--muted); }
+  ol.steps li, ul.bul li { margin:8px 0; }
+  .steps { padding-left:22px; }
+  .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin:24px 0 20px; }
+  .price-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; flex-direction:column; }
+  .price-card.featured { border-color:var(--accent); }
+  .price-card h3 { margin:0; font-size:17px; }
+  .edition { color:var(--muted); font-size:13px; margin:2px 0 0; }
+  .price { font-size:34px; font-weight:800; margin:10px 0 6px; }
+  .price span { font-size:14px; color:var(--muted); font-weight:400; }
+  ul.feats { list-style:none; padding:0; margin:8px 0 20px; }
+  ul.feats li { margin:6px 0; font-size:14px; color:#d1d5db; }
+  ul.feats li::before { content:"✓ "; color:var(--ok); font-weight:700; }
+  .price-card .btn { margin-top:auto; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#052e16; color:#86efac; margin-bottom:8px; align-self:flex-start; }
+  .note { color:var(--muted); font-size:13px; }
+  code { background:#0f172a; border:1px solid #1e293b; border-radius:4px; padding:1px 5px; font-size:0.92em; }
+  pre { background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.5; }
+  pre code { background:none; border:0; padding:0; }
+  .preview { background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:24px; margin:24px 0; }
+  .prow { background:#111827; border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin:14px 0; }
+  .prow .lbl { display:block; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; margin-bottom:4px; }
+  .prow p { margin:0 0 10px; font-size:14px; }
+  .pill { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; margin-left:6px; }
+  .pill-ok { background:#052e16; color:#86efac; }
+  .pill-manual { background:#3b2a05; color:#fcd34d; }
+  .copy { float:right; }
+  .copy-status { color:var(--ok); font-size:12px; margin-left:8px; }
+  .checklist { list-style:none; padding:0; margin:12px 0; }
+  .checklist li { display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  .checklist input { margin-top:6px; width:18px; height:18px; accent-color:var(--accent); flex:none; }
+  .checklist label { cursor:pointer; }
+  .checklist .ev { display:block; color:var(--muted); font-size:13px; margin-top:4px; }
+  .progress { height:10px; background:#1f2937; border-radius:999px; overflow:hidden; margin:10px 0 4px; }
+  .progress > div { height:100%; width:0; background:var(--ok); transition:width .2s; }
+  .score { font-weight:700; }
+  .related { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:16px 0 40px; }
+  .related a { display:block; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; text-decoration:none; font-weight:600; font-size:14px; }
+  .faq { margin:40px 0 40px; }
+  .faq-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 22px; margin-bottom:12px; }
+  .faq-item h3 { margin:0 0 6px; font-size:15px; }
+  .faq-item p { margin:0; font-size:14px; color:var(--muted); }
+  footer { border-top:1px solid var(--border); padding:28px 0; text-align:center; color:var(--muted); font-size:13px; margin-top:40px; }
+  footer a { color:var(--muted); }
+  @media print { .copy, nav, .progress { display:none; } body { background:#fff; color:#000; } }
+
+  .calc { margin: 24px 0; }
+  .q { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:0 0 14px; border-left:4px solid var(--border); }
+  .q.answered { border-left-color:var(--accent); }
+  .q .meta { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px; }
+  .q .num { color:var(--accent); font-weight:800; font-size:13px; }
+  .q .area { font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#082f49; color:#7dd3fc; }
+  .q .wt { font-size:12px; color:var(--muted); }
+  .q legend, .q .qt { font-weight:600; margin:0 0 4px; }
+  .q .qh { color:var(--muted); font-size:13px; margin:0 0 10px; }
+  .opts { display:flex; gap:10px; flex-wrap:wrap; }
+  .opts label { display:inline-flex; align-items:center; gap:7px; border:1px solid #374151; border-radius:8px; padding:7px 14px; cursor:pointer; font-size:14px; font-weight:600; }
+  .opts input { accent-color:var(--accent); width:16px; height:16px; margin:0; }
+  .opts label:has(input:checked) { border-color:var(--accent); background:#082f49; }
+  fieldset.q { min-width:0; }
+  .result { background:var(--card); border:1px solid var(--accent); border-radius:14px; padding:26px; margin:28px 0; }
+  .result[hidden] { display:none; }
+  .scorebox { display:flex; gap:26px; align-items:center; flex-wrap:wrap; }
+  .bignum { font-size:64px; font-weight:800; line-height:1; letter-spacing:-0.03em; }
+  .bignum small { font-size:22px; color:var(--muted); font-weight:600; }
+  .tier { display:inline-block; font-size:14px; font-weight:800; padding:6px 14px; border-radius:999px; }
+  .tier-ok { background:#052e16; color:#86efac; }
+  .tier-warn { background:#3b2a05; color:#fcd34d; }
+  .tier-bad { background:#3f0d0d; color:#fca5a5; }
+  .bar { height:12px; background:#1f2937; border-radius:999px; overflow:hidden; margin:18px 0 6px; }
+  .bar > div { height:100%; width:0; background:var(--accent); transition:width .3s; }
+  .gap { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:14px 18px; margin:12px 0; }
+  .gap h4 { margin:0 0 6px; font-size:15px; }
+  .gap p { margin:0; font-size:14px; color:#d1d5db; }
+  .prio { display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px; margin-right:8px; }
+  .prio-h { background:#3f0d0d; color:#fca5a5; }
+  .prio-m { background:#3b2a05; color:#fcd34d; }
+  .prio-l { background:#082f49; color:#7dd3fc; }
+  textarea.summary { width:100%; min-height:260px; background:#0f172a; color:#e5e7eb; border:1px solid #1e293b; border-radius:8px; padding:14px; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .warnbox { color:#fcd34d; font-size:14px; }
+  @media print { .calc, .cta-row, .related, .pricing, .faq, #calc-actions, .opts { } body { background:#fff !important; color:#000 !important; } .result { border-color:#999; } textarea.summary { color:#000; background:#fff; } }
+</style>
+<!-- PostHog analytics + TrustSheet funnel tracking (public project token) -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
+    api_host: 'https://us.i.posthog.com',
+    defaults: '2026-08-30',
+    person_profiles: 'identified_only',
+    capture_pageview: true,
+    capture_pageleave: true
+});
+</script>
+<script>
+/* TrustSheet funnel events. Privacy-first: only link href, product SKU, button label and page path are sent. */
+(function () {
+  function track(name, props) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props); } catch (e) {} }
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (el && el.nodeType !== 1) el = el.parentElement;
+    var a = el && el.closest ? el.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.href || a.getAttribute('href') || '';
+    var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return; }
+    if (u.hostname === 'mightybyte.gumroad.com') {
+      var m = u.pathname.match(/^\/l\/([^\/?#]+)/);
+      track('gumroad_cta_clicked', { href: u.href, sku: m ? m[1] : 'storefront', label: label, page: location.pathname });
+    } else if (u.origin === location.origin && /(^|\/)workbench\.html$/.test(u.pathname)) {
+      track('workbench_opened', { href: u.pathname, label: label, page: location.pathname });
+    }
+  }, true);
+})();
+</script>
+<!-- End PostHog -->
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./">Trust<span>Sheet</span></a>
+    <div class="nav-links">
+      <a href="workbench.html">Free Workbench</a>
+      <a href="cyber-insurance-score-calculator.html">Score Calculator</a>
+      <a href="./#guides">Free Guides</a>
+      <a href="./#trustsheet">Pricing</a>
+      <a href="./#suite">Full Suite</a>
+      <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a>
+    </div>
+  </nav>
+  <p class="crumbs"><a href="./">TrustSheet</a> &rsaquo; <a href="./#guides">Free Guides &amp; Checklists</a> &rsaquo; Cyber Insurance Readiness Score Calculator</p>
+  <section class="hero">
+    <div class="eyebrow">Free Browser Tool &bull; 15 Underwriter Questions &bull; Instant Score</div>
+    <h1>Cyber Insurance Readiness Score Calculator</h1>
+    <p class="lead">Answer 15 questions that commonly appear in cyber insurance applications and renewals. Get an instant weighted readiness score from 0 to 100, a readiness tier, and a prioritized list of gaps with concrete remediation notes you can copy or print. Everything runs in your browser.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#calculator">Start the calculator</a>
+      <a class="btn btn-ghost" href="cyber-insurance-readiness-checklist.html">Open the free checklist</a>
+    </div>
+  </section>
+
+  <div class="disclaimer"><strong>Important:</strong> This calculator is an operational readiness self-assessment template. It is not licensed insurance, a broker or underwriting service, an audit, or legal advice. Readiness tiers are illustrative labels, not an underwriting decision; each insurer uses its own application and criteria, and coverage and pricing decisions are made by the insurer.</div>
+
+  <section id="calculator" class="calc">
+    <h2 style="margin-top:8px;">Answer the 15 questions</h2>
+    <p class="muted">Choose <strong>Yes</strong> only if the control is fully in place today. Your answers are saved only in this browser.</p>
+    <div class="progress" aria-hidden="true"><div id="answered-bar"></div></div>
+    <p class="score" id="answered-text" aria-live="polite">0 of 15 questions answered</p>
+    <form id="calc-form" class="ph-no-capture" novalidate>
+    <fieldset class="q" data-id="mfa">
+      <div class="meta"><span class="num">Q1</span><span class="area">Identity &amp; access</span><span class="wt">Weight 10 &bull; high-impact</span></div>
+      <p class="qt" id="qt-mfa">Is multi-factor authentication (MFA) enforced for email, remote access (VPN / remote desktop) and administrator or cloud console access?</p>
+      <p class="qh">Partial = MFA on some but not all of these, or only for some users.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-mfa">
+        <label><input type="radio" name="mfa" value="yes" /> Yes</label>
+        <label><input type="radio" name="mfa" value="partial" /> Partial</label>
+        <label><input type="radio" name="mfa" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="edr">
+      <div class="meta"><span class="num">Q2</span><span class="area">Endpoint protection</span><span class="wt">Weight 9 &bull; high-impact</span></div>
+      <p class="qt" id="qt-edr">Is endpoint detection and response (EDR) or equivalent managed endpoint protection deployed on servers and employee workstations, with alerts monitored?</p>
+      <p class="qh">Partial = deployed on some devices, or deployed but alerts are not monitored.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-edr">
+        <label><input type="radio" name="edr" value="yes" /> Yes</label>
+        <label><input type="radio" name="edr" value="partial" /> Partial</label>
+        <label><input type="radio" name="edr" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="backups">
+      <div class="meta"><span class="num">Q3</span><span class="area">Backups &amp; resilience</span><span class="wt">Weight 10 &bull; high-impact</span></div>
+      <p class="qt" id="qt-backups">Are backups performed automatically, with at least one copy immutable, offline or otherwise protected from deletion, and have restores been tested?</p>
+      <p class="qh">Partial = backups exist but are not immutable/offline, or restores have never been tested.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-backups">
+        <label><input type="radio" name="backups" value="yes" /> Yes</label>
+        <label><input type="radio" name="backups" value="partial" /> Partial</label>
+        <label><input type="radio" name="backups" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="patching">
+      <div class="meta"><span class="num">Q4</span><span class="area">Vulnerability management</span><span class="wt">Weight 7</span></div>
+      <p class="qt" id="qt-patching">Are security patches for critical and internet-facing systems applied within defined timeframes (for example, critical vulnerabilities within days to weeks)?</p>
+      <p class="qh">Partial = patching happens but without written timeframes or tracking.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-patching">
+        <label><input type="radio" name="patching" value="yes" /> Yes</label>
+        <label><input type="radio" name="patching" value="partial" /> Partial</label>
+        <label><input type="radio" name="patching" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="ir">
+      <div class="meta"><span class="num">Q5</span><span class="area">Incident response</span><span class="wt">Weight 7</span></div>
+      <p class="qt" id="qt-ir">Do you have a written incident response plan with named roles and contacts, and has it been exercised (for example, a ransomware or business email compromise tabletop)?</p>
+      <p class="qh">Partial = a plan exists but has not been exercised, or roles are not assigned.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-ir">
+        <label><input type="radio" name="ir" value="yes" /> Yes</label>
+        <label><input type="radio" name="ir" value="partial" /> Partial</label>
+        <label><input type="radio" name="ir" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="pam">
+      <div class="meta"><span class="num">Q6</span><span class="area">Identity &amp; access</span><span class="wt">Weight 6</span></div>
+      <p class="qt" id="qt-pam">Is privileged access limited, with standing administrator rights removed where possible and privileged sessions approved or time-bound and logged?</p>
+      <p class="qh">Partial = admin rights are limited for some systems, or privileged activity is not logged.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-pam">
+        <label><input type="radio" name="pam" value="yes" /> Yes</label>
+        <label><input type="radio" name="pam" value="partial" /> Partial</label>
+        <label><input type="radio" name="pam" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="logging">
+      <div class="meta"><span class="num">Q7</span><span class="area">Detection &amp; monitoring</span><span class="wt">Weight 6</span></div>
+      <p class="qt" id="qt-logging">Are security logs from key systems (identity, endpoints, servers, cloud, network) collected centrally, retained, and reviewed or alerted on?</p>
+      <p class="qh">Partial = some logs are collected but not centralized, retained, or reviewed.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-logging">
+        <label><input type="radio" name="logging" value="yes" /> Yes</label>
+        <label><input type="radio" name="logging" value="partial" /> Partial</label>
+        <label><input type="radio" name="logging" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="training">
+      <div class="meta"><span class="num">Q8</span><span class="area">People</span><span class="wt">Weight 5</span></div>
+      <p class="qt" id="qt-training">Do employees receive security awareness and phishing training, with periodic phishing simulations?</p>
+      <p class="qh">Partial = training at onboarding only, or no simulations.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-training">
+        <label><input type="radio" name="training" value="yes" /> Yes</label>
+        <label><input type="radio" name="training" value="partial" /> Partial</label>
+        <label><input type="radio" name="training" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="vendor">
+      <div class="meta"><span class="num">Q9</span><span class="area">Third-party risk</span><span class="wt">Weight 5</span></div>
+      <p class="qt" id="qt-vendor">Do you inventory critical vendors and review their security, and verify payment or bank-detail change requests through a second channel?</p>
+      <p class="qh">Partial = some vendors reviewed, or payment changes are not independently verified.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-vendor">
+        <label><input type="radio" name="vendor" value="yes" /> Yes</label>
+        <label><input type="radio" name="vendor" value="partial" /> Partial</label>
+        <label><input type="radio" name="vendor" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="segmentation">
+      <div class="meta"><span class="num">Q10</span><span class="area">Network security</span><span class="wt">Weight 5</span></div>
+      <p class="qt" id="qt-segmentation">Is the network segmented so that critical systems and backups are separated from general user networks, with remote access protected?</p>
+      <p class="qh">Partial = some segmentation, or flat networks with compensating controls.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-segmentation">
+        <label><input type="radio" name="segmentation" value="yes" /> Yes</label>
+        <label><input type="radio" name="segmentation" value="partial" /> Partial</label>
+        <label><input type="radio" name="segmentation" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="encryption">
+      <div class="meta"><span class="num">Q11</span><span class="area">Data protection</span><span class="wt">Weight 5</span></div>
+      <p class="qt" id="qt-encryption">Is sensitive data encrypted at rest (including laptops and backups) and in transit?</p>
+      <p class="qh">Partial = encryption on some systems or devices only.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-encryption">
+        <label><input type="radio" name="encryption" value="yes" /> Yes</label>
+        <label><input type="radio" name="encryption" value="partial" /> Partial</label>
+        <label><input type="radio" name="encryption" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="vulnscan">
+      <div class="meta"><span class="num">Q12</span><span class="area">Vulnerability management</span><span class="wt">Weight 6</span></div>
+      <p class="qt" id="qt-vulnscan">Do you run vulnerability scans regularly (including external / internet-facing assets) and remediate findings?</p>
+      <p class="qh">Partial = scans are occasional or findings are not tracked to closure.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-vulnscan">
+        <label><input type="radio" name="vulnscan" value="yes" /> Yes</label>
+        <label><input type="radio" name="vulnscan" value="partial" /> Partial</label>
+        <label><input type="radio" name="vulnscan" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="eos">
+      <div class="meta"><span class="num">Q13</span><span class="area">Vulnerability management</span><span class="wt">Weight 5</span></div>
+      <p class="qt" id="qt-eos">Are all operating systems and software still supported by the vendor, with no end-of-life or end-of-support systems exposed?</p>
+      <p class="qh">Partial = unsupported systems exist but are isolated or have a replacement plan.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-eos">
+        <label><input type="radio" name="eos" value="yes" /> Yes</label>
+        <label><input type="radio" name="eos" value="partial" /> Partial</label>
+        <label><input type="radio" name="eos" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="email">
+      <div class="meta"><span class="num">Q14</span><span class="area">Email security</span><span class="wt">Weight 6</span></div>
+      <p class="qt" id="qt-email">Are SPF, DKIM and DMARC configured for your email domains, with DMARC enforcement (quarantine or reject) where possible?</p>
+      <p class="qh">Partial = SPF/DKIM configured but DMARC missing or set to monitor only.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-email">
+        <label><input type="radio" name="email" value="yes" /> Yes</label>
+        <label><input type="radio" name="email" value="partial" /> Partial</label>
+        <label><input type="radio" name="email" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="governance">
+      <div class="meta"><span class="num">Q15</span><span class="area">Governance</span><span class="wt">Weight 8</span></div>
+      <p class="qt" id="qt-governance">Are information security policies documented and approved by management, reviewed periodically, and is someone accountable for security?</p>
+      <p class="qh">Partial = some policies exist but are outdated, unapproved, or have no owner.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-governance">
+        <label><input type="radio" name="governance" value="yes" /> Yes</label>
+        <label><input type="radio" name="governance" value="partial" /> Partial</label>
+        <label><input type="radio" name="governance" value="no" /> No</label>
+      </div>
+    </fieldset>
+      <div class="cta-row" id="calc-actions" style="margin-top:20px;">
+        <button class="btn btn-primary" type="submit">Calculate my readiness score</button>
+        <button class="btn btn-ghost" type="button" id="reset-btn">Reset answers</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="result ph-no-capture" id="result" hidden aria-live="polite">
+    <h2 style="margin-top:0;">Your readiness result</h2>
+    <div class="scorebox">
+      <div class="bignum"><span id="score-num">0</span><small> / 100</small></div>
+      <div><span class="muted" style="font-size:13px;">Readiness tier</span><br /><span class="tier" id="tier"></span></div>
+    </div>
+    <div class="bar" aria-hidden="true"><div id="score-bar"></div></div>
+    <p class="warnbox" id="result-notes"></p>
+    <h3>Prioritized risk gaps and remediation notes</h3>
+    <div id="gap-list"></div>
+    <h3>Copyable / printable summary</h3>
+    <textarea class="summary" id="summary-text" readonly aria-label="Readiness summary"></textarea>
+    <div class="cta-row" style="margin-top:12px;">
+      <button class="btn btn-ghost" type="button" id="copy-summary">Copy summary</button><span class="copy-status" id="copy-summary-status" aria-live="polite"></span>
+      <button class="btn btn-ghost" type="button" id="print-btn">Print / save as PDF</button>
+    </div>
+    <p class="note" style="margin-top:14px;">Next step: gather evidence for each Yes and assign an owner and target date to each gap. The <a href="cyber-insurance-readiness-checklist.html">Cyber Insurance Readiness Checklist</a> lists the evidence to collect.</p>
+  </section>
+
+  <h2>How the score and tiers work</h2>
+  <div class="table-scroll">
+  <table class="data">
+    <thead><tr><th>Score</th><th>Readiness tier</th><th>What it usually means for preparation</th></tr></thead>
+    <tbody>
+      <tr><td>80&ndash;100</td><td><strong>Likely Eligible</strong></td><td>Most commonly asked controls are in place. Focus on keeping evidence current. A No on MFA, EDR or protected backups caps this tier at Conditional.</td></tr>
+      <tr><td>55&ndash;79</td><td><strong>Conditional</strong></td><td>Several controls are partial or missing. Expect follow-up questions; close high-priority gaps before applying or renewing.</td></tr>
+      <tr><td>0&ndash;54</td><td><strong>High-Risk Gaps</strong></td><td>Core controls are missing. Build a remediation plan with owners and dates before submitting an application.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">Each question carries a weight (3 high-impact questions on MFA, EDR and backups carry 9&ndash;10 points each; others carry 5&ndash;8). Yes earns the full weight, Partial earns half, No or unanswered earns none. The weights are a preparation aid chosen for this tool; insurers weight controls differently.</p>
+
+  <h2>Privacy</h2>
+  <p>The calculator is 100% client-side: scoring happens in your browser, and answers are stored only in your browser's local storage. It never asks for a company name. When you press calculate, an anonymous <code>calculator_completed</code> analytics event records only the score, tier and number of gaps, never your individual answers.</p>
+
+  <h2 id="kit">Turn gaps into an application-ready plan</h2>
+  <p class="muted">The paid Cyber Insurance Readiness &amp; Application Kit adds a larger underwriting control library, an offline workbench with a readiness score and gap alerts, a CLI that produces a remediation plan, and templates such as incident response plans and tabletop exercise scripts. One-time purchase, runs offline.</p>
+  <div class="pricing">
+      <div class="price-card featured">
+        <h3>Cyber Insurance Readiness Kit, Solo</h3>
+        <p class="edition">Solo &amp; Startup edition</p>
+        <div class="price">$99 <span>one-time</span></div>
+        <ul class="feats"><li>Underwriting control library and checklists</li><li>Offline readiness workbench</li><li>Incident response and tabletop templates</li></ul>
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/cyber-insurance-readiness-solo">Buy for $99</a>
+      </div>
+      <div class="price-card">
+        <h3>Cyber Insurance Readiness Kit, Team</h3>
+        <p class="edition">Team, vCISO &amp; Agency edition</p>
+        <div class="price">$249 <span>one-time</span></div>
+        <ul class="feats"><li>Everything in the Solo kit</li><li>For advisors preparing applications for multiple clients</li><li>Team license</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/cyber-insurance-readiness-team">Buy for $249</a>
+      </div>
+  </div>
+  <h3>Or bundle it with TrustSheet and the EU AI Act kit</h3>
+  <div class="pricing">
+      <div class="price-card">
+        <span class="tag">BUNDLE &amp; SAVE</span>
+        <h3>Complete Compliance Suite, Solo Bundle</h3>
+        <p class="edition">TrustSheet Solo Pro + Cyber Insurance Solo Kit + EU AI Act Solo Kit</p>
+        <div class="price">$199 <span>one-time</span></div>
+        <ul class="feats"><li>$199 vs $277 bought separately</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/compliance-suite-solo">Buy for $199</a>
+      </div>
+      <div class="price-card">
+        <span class="tag">BUNDLE &amp; SAVE</span>
+        <h3>Complete Compliance Suite, Team Bundle</h3>
+        <p class="edition">TrustSheet Team + Cyber Insurance Team Kit + EU AI Act Team Kit</p>
+        <div class="price">$499 <span>one-time</span></div>
+        <ul class="feats"><li>$499 vs $747 bought separately</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/compliance-suite-team">Buy for $499</a>
+      </div>
+  </div>
+  <p class="note">Full storefront and catalog: <a href="https://mightybyte.gumroad.com">mightybyte.gumroad.com</a></p>
+
+  <div class="disclaimer"><strong>Reminder:</strong> The Cyber Insurance Readiness &amp; Application Kit is a readiness and application-preparation toolkit of templates, checklists and offline tools. It is not licensed insurance, an insurance policy, a broker or underwriting service, or legal advice.</div>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>How is the cyber insurance readiness score calculated?</h3>
+      <p>Each of the 15 questions has a weight based on how often it is a focus of cyber insurance applications. Yes earns the full weight, Partial earns half, and No earns none. The score is the earned weight divided by the total weight, scaled to 0-100. A high-impact control answered No caps the tier at Conditional even if the overall score is high.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does this score predict whether I will get cyber insurance or what I will pay?</h3>
+      <p>No. It is a self-assessment to help you prepare. Each insurer uses its own application, criteria and underwriting process, and coverage and pricing decisions are made by the insurer.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are my answers sent anywhere?</h3>
+      <p>No. The calculator runs entirely in your browser and your answers are saved only in your browser's local storage. The only analytics event sent when you calculate is an anonymous summary of the score, tier and number of gaps; individual answers and any company details are never sent, and the calculator does not ask for a company name.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is the difference between this calculator and the free checklist?</h3>
+      <p>The checklist is a printable list of readiness items with evidence to gather. The calculator adds weights, an instant score, a tier and a prioritized gap list with remediation notes that you can copy or print.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is this insurance, legal or underwriting advice?</h3>
+      <p>No. It is an operational readiness template. It is not licensed insurance, a broker or underwriting service, an audit, or legal advice.</p>
+    </div>
+  </section>
+
+  <h2>More Free Guides &amp; Tools</h2>
+  <div class="related">
+    <a href="vsaq-security-questionnaire-template.html">VSAQ Security Questionnaire Guide &rarr;</a>
+    <a href="vanta-drata-security-questionnaire-alternative.html">Vanta &amp; Drata Security Questionnaire Alternative &rarr;</a>
+    <a href="iso-27001-vendor-security-questionnaire-answers.html">ISO 27001 Vendor Questionnaire Answers &rarr;</a>
+    <a href="hipaa-vendor-security-questionnaire-checklist.html">HIPAA Vendor Questionnaire Checklist &rarr;</a>
+    <a href="sig-lite-questionnaire-template.html">SIG Lite Questionnaire Template &amp; Answers &rarr;</a>
+    <a href="caiq-v4-questionnaire-answers.html">CAIQ v4 Questionnaire Answers &rarr;</a>
+    <a href="soc2-security-questionnaire-answers.html">SOC 2 Security Questionnaire Answers &rarr;</a>
+    <a href="cyber-insurance-readiness-checklist.html">Cyber Insurance Readiness Checklist &rarr;</a>
+    <a href="eu-ai-act-readiness-checklist.html">EU AI Act Readiness Checklist &rarr;</a>
+    <a href="conveyor-alternative.html">Conveyor Alternative &rarr;</a>
+    <a href="workbench.html">Free 10-Control Online Workbench &rarr;</a>
+  </div>
+  <footer>
+    &copy; 2026 TrustSheet. Local-first security questionnaire automation.
+    <br />TrustSheet drafts answers; a human must review them before submission. Not a certification, audit, or legal advice.<br />The Cyber Insurance Readiness &amp; Application Kit is a readiness toolkit, not licensed insurance or legal advice.
+    <br /><a href="./">Home</a> &bull; <a href="workbench.html">Free Workbench</a> &bull; <a href="cyber-insurance-score-calculator.html">Score Calculator</a> &bull; <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a> &bull; <a href="https://mightybyte.gumroad.com">Gumroad Store</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var QUESTIONS = [{"id": "mfa", "area": "Identity & access", "w": 10, "crit": true, "q": "Is multi-factor authentication (MFA) enforced for email, remote access (VPN / remote desktop) and administrator or cloud console access?", "fix": "Enforce MFA on email, VPN/remote desktop and all admin or cloud console logins, starting with administrators. Prefer phishing-resistant methods (security keys or passkeys) for privileged users. Keep a policy export as evidence."}, {"id": "edr", "area": "Endpoint protection", "w": 9, "crit": true, "q": "Is endpoint detection and response (EDR) or equivalent managed endpoint protection deployed on servers and employee workstations, with alerts monitored?", "fix": "Deploy EDR across servers and endpoints, confirm coverage in the console, and arrange monitoring and escalation (in-house or via a managed provider) with named contacts."}, {"id": "backups", "area": "Backups & resilience", "w": 10, "crit": true, "q": "Are backups performed automatically, with at least one copy immutable, offline or otherwise protected from deletion, and have restores been tested?", "fix": "Automate backups, keep at least one immutable or offline copy that compromised accounts cannot delete, and run and document a restore test with the date and outcome."}, {"id": "patching", "area": "Vulnerability management", "w": 7, "crit": false, "q": "Are security patches for critical and internet-facing systems applied within defined timeframes (for example, critical vulnerabilities within days to weeks)?", "fix": "Write patching timeframes by severity, track open vulnerabilities against them, and prioritize internet-facing and end-of-support systems."}, {"id": "ir", "area": "Incident response", "w": 7, "crit": false, "q": "Do you have a written incident response plan with named roles and contacts, and has it been exercised (for example, a ransomware or business email compromise tabletop)?", "fix": "Write or update an incident response plan with roles, contacts and notification steps, then run a tabletop exercise and record attendance, findings and follow-up actions."}, {"id": "pam", "area": "Identity & access", "w": 6, "crit": false, "q": "Is privileged access limited, with standing administrator rights removed where possible and privileged sessions approved or time-bound and logged?", "fix": "Inventory privileged accounts, remove standing admin rights where possible, use time-bound or approved elevation, and log privileged sessions."}, {"id": "logging", "area": "Detection & monitoring", "w": 6, "crit": false, "q": "Are security logs from key systems (identity, endpoints, servers, cloud, network) collected centrally, retained, and reviewed or alerted on?", "fix": "Centralize logs from identity, endpoint, server, cloud and network sources, set a retention period, and define who reviews alerts and how often."}, {"id": "training", "area": "People", "w": 5, "crit": false, "q": "Do employees receive security awareness and phishing training, with periodic phishing simulations?", "fix": "Run security awareness training at onboarding and at least annually, add periodic phishing simulations, and keep completion records."}, {"id": "vendor", "area": "Third-party risk", "w": 5, "crit": false, "q": "Do you inventory critical vendors and review their security, and verify payment or bank-detail change requests through a second channel?", "fix": "List critical vendors with owners, review their security posture or assurance reports, and require call-back verification for any payment or bank-detail change."}, {"id": "segmentation", "area": "Network security", "w": 5, "crit": false, "q": "Is the network segmented so that critical systems and backups are separated from general user networks, with remote access protected?", "fix": "Separate critical servers and backup infrastructure from user networks, restrict lateral movement with firewall rules, and protect remote access with MFA."}, {"id": "encryption", "area": "Data protection", "w": 5, "crit": false, "q": "Is sensitive data encrypted at rest (including laptops and backups) and in transit?", "fix": "Enable full-disk encryption on laptops, encrypt sensitive data stores and backups, and require TLS for data in transit."}, {"id": "vulnscan", "area": "Vulnerability management", "w": 6, "crit": false, "q": "Do you run vulnerability scans regularly (including external / internet-facing assets) and remediate findings?", "fix": "Schedule regular internal and external vulnerability scans, track findings to remediation, and consider periodic penetration testing for internet-facing systems."}, {"id": "eos", "area": "Vulnerability management", "w": 5, "crit": false, "q": "Are all operating systems and software still supported by the vendor, with no end-of-life or end-of-support systems exposed?", "fix": "Inventory software versions, replace or upgrade end-of-support systems, and isolate any that must remain with documented compensating controls."}, {"id": "email", "area": "Email security", "w": 6, "crit": false, "q": "Are SPF, DKIM and DMARC configured for your email domains, with DMARC enforcement (quarantine or reject) where possible?", "fix": "Publish SPF and DKIM for every sending domain, add DMARC, review reports, and move DMARC toward quarantine or reject once legitimate senders are aligned."}, {"id": "governance", "area": "Governance", "w": 8, "crit": false, "q": "Are information security policies documented and approved by management, reviewed periodically, and is someone accountable for security?", "fix": "Document core security policies, have management approve them, assign a security owner, and review policies at least annually."}];
+  var KEY = "ts-calc:cyber-insurance-score";
+  var form = document.getElementById("calc-form");
+  var result = document.getElementById("result");
+  var lastSummary = "";
+  function $(id) { return document.getElementById(id); }
+  function answers() {
+    var a = {};
+    QUESTIONS.forEach(function (q) {
+      var el = form.querySelector('input[name="' + q.id + '"]:checked');
+      if (el) a[q.id] = el.value;
+    });
+    return a;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(answers())); } catch (e) {} }
+  function restore() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || "{}");
+      QUESTIONS.forEach(function (q) {
+        if (s[q.id]) { var el = form.querySelector('input[name="' + q.id + '"][value="' + s[q.id] + '"]'); if (el) el.checked = true; }
+      });
+    } catch (e) {}
+  }
+  function markAnswered() {
+    var n = 0;
+    QUESTIONS.forEach(function (q) {
+      var fs = form.querySelector('fieldset[data-id="' + q.id + '"]');
+      var done = !!form.querySelector('input[name="' + q.id + '"]:checked');
+      if (done) n++;
+      if (fs) fs.classList.toggle("answered", done);
+    });
+    $("answered-text").textContent = n + " of " + QUESTIONS.length + " questions answered";
+    $("answered-bar").style.width = Math.round(100 * n / QUESTIONS.length) + "%";
+    return n;
+  }
+  function compute() {
+    var a = answers(), earned = 0, gaps = [], critFail = false, unanswered = 0;
+    QUESTIONS.forEach(function (q, i) {
+      var v = a[q.id];
+      if (!v) { unanswered++; v = "no"; }
+      var f = v === "yes" ? 1 : v === "partial" ? 0.5 : 0;
+      earned += q.w * f;
+      if (f < 1) {
+        var lost = q.w * (1 - f);
+        var prio = (q.crit || (v === "no" && q.w >= 7)) ? "High" : (v === "no" || q.w >= 6 ? "Medium" : "Low");
+        gaps.push({ n: i + 1, q: q, v: v, lost: lost, prio: prio, unanswered: !a[q.id] });
+      }
+      if (q.crit && v === "no") critFail = true;
+    });
+    var score = Math.round(earned);
+    var tier, cls;
+    if (score >= 80 && !critFail) { tier = "Likely Eligible"; cls = "tier-ok"; }
+    else if (score >= 55) { tier = "Conditional"; cls = "tier-warn"; }
+    else { tier = "High-Risk Gaps"; cls = "tier-bad"; }
+    var order = { High: 0, Medium: 1, Low: 2 };
+    gaps.sort(function (x, y) { return order[x.prio] - order[y.prio] || y.lost - x.lost || x.n - y.n; });
+    return { score: score, tier: tier, cls: cls, gaps: gaps, critFail: critFail, unanswered: unanswered, capped: critFail && score >= 80 };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function render(r) {
+    $("score-num").textContent = r.score;
+    var t = $("tier"); t.textContent = r.tier; t.className = "tier " + r.cls;
+    $("score-bar").style.width = r.score + "%";
+    var notes = [];
+    if (r.unanswered) notes.push(r.unanswered + " unanswered question" + (r.unanswered > 1 ? "s were" : " was") + " scored as No.");
+    if (r.capped) notes.push("Tier capped at Conditional because a high-impact control (MFA, EDR or protected backups) was answered No.");
+    $("result-notes").textContent = notes.join(" ");
+    var gl = $("gap-list");
+    if (!r.gaps.length) {
+      gl.innerHTML = '<p>No gaps recorded: every question was answered Yes. Keep evidence current and review controls before each renewal.</p>';
+    } else {
+      gl.innerHTML = r.gaps.map(function (g) {
+        var pc = g.prio === "High" ? "prio-h" : g.prio === "Medium" ? "prio-m" : "prio-l";
+        var st = g.unanswered ? "Not answered" : (g.v === "partial" ? "Partial" : "No");
+        return '<div class="gap"><h4><span class="prio ' + pc + '">' + g.prio.toUpperCase() + '</span>Q' + g.n + '. ' + esc(g.q.area) + ' <span class="muted" style="font-weight:400;">(' + st + ', up to ' + g.lost + ' points)</span></h4><p>' + esc(g.q.fix) + '</p></div>';
+      }).join("");
+    }
+    var lines = ["Cyber Insurance Readiness Score (self-assessment)", "Score: " + r.score + " / 100", "Readiness tier: " + r.tier, "Gaps: " + r.gaps.length + " of " + QUESTIONS.length];
+    if (notes.length) lines.push("Notes: " + notes.join(" "));
+    lines.push("", "Prioritized gaps and remediation notes:");
+    if (!r.gaps.length) lines.push("- None");
+    r.gaps.forEach(function (g, i) {
+      lines.push((i + 1) + ". [" + g.prio + "] Q" + g.n + " " + g.q.area + " - " + (g.unanswered ? "Not answered" : (g.v === "partial" ? "Partial" : "No")));
+      lines.push("   " + g.q.q);
+      lines.push("   Fix: " + g.q.fix);
+    });
+    lines.push("", "Readiness tiers are illustrative self-assessment labels, not an underwriting decision. Not insurance, broker, underwriting, audit or legal advice.", "Generated with the free TrustSheet calculator: https://mightypi0301-netizen.github.io/trustsheet/cyber-insurance-score-calculator.html");
+    lastSummary = lines.join("\n");
+    $("summary-text").value = lastSummary;
+  }
+  function trackCompleted(r) {
+    // Privacy-first: send only the numeric score, tier label and gap count. Never individual answers or company details.
+    try { if (window.posthog && window.posthog.capture) window.posthog.capture("calculator_completed", { calculator: "cyber_insurance_readiness_score", score: r.score, tier: r.tier, gap_count: r.gaps.length, page: location.pathname }); } catch (e) {}
+  }
+  function calculate(track) {
+    var r = compute();
+    render(r);
+    result.hidden = false;
+    if (track) trackCompleted(r);
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  form.addEventListener("change", function () { save(); markAnswered(); if (!result.hidden) render(compute()); });
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); calculate(true); });
+  $("reset-btn").addEventListener("click", function () {
+    form.reset();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    result.hidden = true; markAnswered();
+  });
+  $("copy-summary").addEventListener("click", function () {
+    var b = this, text = lastSummary;
+    function done() { $("copy-summary-status").textContent = "Copied"; setTimeout(function () { $("copy-summary-status").textContent = ""; }, 1800); }
+    function fallback() { var t = $("summary-text"); t.focus(); t.select(); try { document.execCommand("copy"); done(); } catch (e) {} }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  });
+  $("print-btn").addEventListener("click", function () { window.print(); });
+  restore(); markAnswered();
+})();
+</script>
+</body>
+</html>
