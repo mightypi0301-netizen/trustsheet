@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOC 2 Readiness Score Calculator (Free, Type I & Type II) — TrustSheet</title>
+<meta name="description" content="Free SOC 2 Type I & Type II readiness score calculator: 15 Trust Services Criteria questions, instant 0-100 score, readiness tier and prioritized gaps." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://mightypi0301-netizen.github.io/trustsheet/soc2-readiness-score-calculator.html" />
+<meta property="og:title" content="SOC 2 Readiness Score Calculator (Free, Type I & Type II)" />
+<meta property="og:description" content="Free SOC 2 Type I & Type II readiness score calculator: 15 Trust Services Criteria questions, instant 0-100 score, readiness tier and prioritized gaps." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mightypi0301-netizen.github.io/trustsheet/soc2-readiness-score-calculator.html" />
+<meta property="og:site_name" content="TrustSheet" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="SOC 2 Readiness Score Calculator (Free, Type I & Type II)" />
+<meta name="twitter:description" content="Free SOC 2 Type I & Type II readiness score calculator: 15 Trust Services Criteria questions, instant 0-100 score, readiness tier and prioritized gaps." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SOC 2 Readiness Score Calculator",
+  "url": "https://mightypi0301-netizen.github.io/trustsheet/soc2-readiness-score-calculator.html",
+  "description": "Free SOC 2 Type I & Type II readiness score calculator: 15 Trust Services Criteria questions, instant 0-100 score, readiness tier and prioritized gaps.",
+  "applicationCategory": "BusinessApplication",
+  "browserRequirements": "Requires JavaScript",
+  "operatingSystem": "Any modern browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TrustSheet",
+    "url": "https://mightypi0301-netizen.github.io/trustsheet/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the SOC 2 readiness score calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each of the 15 questions carries a weight, and the weights add up to 100. Yes earns the full weight, Partial earns half, and No or unanswered earns none. The readiness score is the sum of earned weights, rounded to 0-100. The same answers also produce separate Type I and Type II readiness readouts, because the Type II readout gives more weight to controls that depend on recurring evidence across the observation window."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between SOC 2 Type I and Type II readiness?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Type I report describes whether controls are suitably designed and implemented at a specific point in time. A Type II report also covers whether those controls operated effectively over a period, commonly called the observation window. The calculator shows both readouts and adds Type I or Type II evidence notes to each gap based on the target you select."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this score mean I will pass a SOC 2 examination?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is a self-assessment to help you prepare. A SOC 2 report is issued by an independent licensed CPA firm after its examination, and the firm decides the scope, criteria, testing and opinion. Readiness tiers are illustrative labels, not an audit opinion or attestation."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my answers sent anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The calculator runs entirely in your browser, and your answers and target type are saved only in your browser's local storage. When you press calculate, an anonymous calculator_completed analytics event records only the score, tier, number of gaps and target type. Individual answers are never sent, and the calculator does not ask for a company name."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the SOC 2 Fast-Track Evidence & Policy Pack include?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Solo & Startup edition ($149, one-time) includes 62 editable operational templates, a master gap assessment workbook with a formula-driven dashboard, an offline readiness workbench with 51 Trust Services Criteria control mappings, a 51-control library and a sample filled assessment. The Team, vCISO & Agency edition ($349, one-time) adds a multi-client license, client intake and scoping templates, a white-label readiness report, multi-client trackers and an agency delivery playbook."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this audit, attestation or legal advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is an operational readiness template. It is not a CPA audit opinion, a SOC 2 attestation or report, or legal advice."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TrustSheet",
+      "item": "https://mightypi0301-netizen.github.io/trustsheet/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SOC 2 Readiness Score Calculator",
+      "item": "https://mightypi0301-netizen.github.io/trustsheet/soc2-readiness-score-calculator.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f9fafb; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  a { color:var(--accent); }
+  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); gap:16px; flex-wrap:wrap; }
+  .nav-links { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .nav-links a { color:#d1d5db; text-decoration:none; font-size:14px; font-weight:600; }
+  .logo { font-weight:800; font-size:20px; letter-spacing:-0.02em; text-decoration:none; color:var(--text); }
+  .logo span { color:var(--accent); }
+  .crumbs { font-size:13px; color:var(--muted); margin:22px 0 0; }
+  .crumbs a { color:var(--muted); }
+  .hero { padding:28px 0 24px; }
+  .eyebrow { display:inline-block; background:#082f49; color:#7dd3fc; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; margin-bottom:18px; }
+  h1 { font-size:clamp(28px,4.6vw,40px); line-height:1.15; margin:0 0 18px; letter-spacing:-0.03em; }
+  h2 { font-size:clamp(22px,3.4vw,28px); letter-spacing:-0.01em; margin:44px 0 14px; }
+  h3 { font-size:17px; }
+  .lead { font-size:18px; color:var(--muted); margin:0 0 28px; }
+  p, li { color:#e5e7eb; }
+  .muted { color:var(--muted); }
+  .cta-row { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:8px; font-weight:700; text-decoration:none; font-size:15px; text-align:center; border:0; cursor:pointer; font-family:inherit; }
+  .btn-primary { background:var(--accent); color:#0b1120; }
+  .btn-ghost { border:1px solid #374151; color:var(--text); background:transparent; }
+  .btn-small { padding:7px 12px; font-size:13px; border-radius:6px; }
+  .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin:24px 0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; display:flex; flex-direction:column; }
+  .card h3 { margin:0 0 8px; }
+  .card p { margin:0 0 14px; color:var(--muted); font-size:14px; }
+  .card .btn { margin-top:auto; }
+  .box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; margin:28px 0; }
+  .box h3 { margin-top:0; }
+  .disclaimer { background:#1c1407; border:1px solid #78350f; border-radius:12px; padding:18px 22px; margin:24px 0; color:#fde68a; font-size:15px; }
+  .disclaimer strong { color:#fcd34d; }
+  .table-scroll { overflow-x:auto; }
+  table.data { width:100%; border-collapse:collapse; margin:18px 0 24px; font-size:14px; min-width:560px; }
+  table.data th, table.data td { padding:12px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  table.data th { color:var(--muted); }
+  ol.steps li, ul.bul li { margin:8px 0; }
+  .steps { padding-left:22px; }
+  .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin:24px 0 20px; }
+  .price-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; flex-direction:column; }
+  .price-card.featured { border-color:var(--accent); }
+  .price-card h3 { margin:0; font-size:17px; }
+  .edition { color:var(--muted); font-size:13px; margin:2px 0 0; }
+  .price { font-size:34px; font-weight:800; margin:10px 0 6px; }
+  .price span { font-size:14px; color:var(--muted); font-weight:400; }
+  ul.feats { list-style:none; padding:0; margin:8px 0 20px; }
+  ul.feats li { margin:6px 0; font-size:14px; color:#d1d5db; }
+  ul.feats li::before { content:"✓ "; color:var(--ok); font-weight:700; }
+  .price-card .btn { margin-top:auto; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#052e16; color:#86efac; margin-bottom:8px; align-self:flex-start; }
+  .note { color:var(--muted); font-size:13px; }
+  code { background:#0f172a; border:1px solid #1e293b; border-radius:4px; padding:1px 5px; font-size:0.92em; }
+  pre { background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.5; }
+  pre code { background:none; border:0; padding:0; }
+  .preview { background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:24px; margin:24px 0; }
+  .prow { background:#111827; border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin:14px 0; }
+  .prow .lbl { display:block; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; margin-bottom:4px; }
+  .prow p { margin:0 0 10px; font-size:14px; }
+  .pill { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; margin-left:6px; }
+  .pill-ok { background:#052e16; color:#86efac; }
+  .pill-manual { background:#3b2a05; color:#fcd34d; }
+  .copy { float:right; }
+  .copy-status { color:var(--ok); font-size:12px; margin-left:8px; }
+  .checklist { list-style:none; padding:0; margin:12px 0; }
+  .checklist li { display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  .checklist input { margin-top:6px; width:18px; height:18px; accent-color:var(--accent); flex:none; }
+  .checklist label { cursor:pointer; }
+  .checklist .ev { display:block; color:var(--muted); font-size:13px; margin-top:4px; }
+  .progress { height:10px; background:#1f2937; border-radius:999px; overflow:hidden; margin:10px 0 4px; }
+  .progress > div { height:100%; width:0; background:var(--ok); transition:width .2s; }
+  .score { font-weight:700; }
+  .related { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:16px 0 40px; }
+  .related a { display:block; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; text-decoration:none; font-weight:600; font-size:14px; }
+  .faq { margin:40px 0 40px; }
+  .faq-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 22px; margin-bottom:12px; }
+  .faq-item h3 { margin:0 0 6px; font-size:15px; }
+  .faq-item p { margin:0; font-size:14px; color:var(--muted); }
+  footer { border-top:1px solid var(--border); padding:28px 0; text-align:center; color:var(--muted); font-size:13px; margin-top:40px; }
+  footer a { color:var(--muted); }
+  @media print { .copy, nav, .progress { display:none; } body { background:#fff; color:#000; } }
+
+  .calc { margin: 24px 0; }
+  .q { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:0 0 14px; border-left:4px solid var(--border); }
+  .q.answered { border-left-color:var(--accent); }
+  .q .meta { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px; }
+  .q .num { color:var(--accent); font-weight:800; font-size:13px; }
+  .q .area { font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#082f49; color:#7dd3fc; }
+  .q .wt { font-size:12px; color:var(--muted); }
+  .q legend, .q .qt { font-weight:600; margin:0 0 4px; }
+  .q .qh { color:var(--muted); font-size:13px; margin:0 0 10px; }
+  .opts { display:flex; gap:10px; flex-wrap:wrap; }
+  .opts label { display:inline-flex; align-items:center; gap:7px; border:1px solid #374151; border-radius:8px; padding:7px 14px; cursor:pointer; font-size:14px; font-weight:600; }
+  .opts input { accent-color:var(--accent); width:16px; height:16px; margin:0; }
+  .opts label:has(input:checked) { border-color:var(--accent); background:#082f49; }
+  fieldset.q { min-width:0; }
+  .result { background:var(--card); border:1px solid var(--accent); border-radius:14px; padding:26px; margin:28px 0; }
+  .result[hidden] { display:none; }
+  .scorebox { display:flex; gap:26px; align-items:center; flex-wrap:wrap; }
+  .bignum { font-size:64px; font-weight:800; line-height:1; letter-spacing:-0.03em; }
+  .bignum small { font-size:22px; color:var(--muted); font-weight:600; }
+  .tier { display:inline-block; font-size:14px; font-weight:800; padding:6px 14px; border-radius:999px; }
+  .tier-ok { background:#052e16; color:#86efac; }
+  .tier-warn { background:#3b2a05; color:#fcd34d; }
+  .tier-bad { background:#3f0d0d; color:#fca5a5; }
+  .bar { height:12px; background:#1f2937; border-radius:999px; overflow:hidden; margin:18px 0 6px; }
+  .bar > div { height:100%; width:0; background:var(--accent); transition:width .3s; }
+  .gap { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:14px 18px; margin:12px 0; }
+  .gap h4 { margin:0 0 6px; font-size:15px; }
+  .gap p { margin:0; font-size:14px; color:#d1d5db; }
+  .prio { display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px; margin-right:8px; }
+  .prio-h { background:#3f0d0d; color:#fca5a5; }
+  .prio-m { background:#3b2a05; color:#fcd34d; }
+  .prio-l { background:#082f49; color:#7dd3fc; }
+  textarea.summary { width:100%; min-height:260px; background:#0f172a; color:#e5e7eb; border:1px solid #1e293b; border-radius:8px; padding:14px; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .warnbox { color:#fcd34d; font-size:14px; }
+  @media print { .calc, .cta-row, .related, .pricing, .faq, #calc-actions, .opts { } body { background:#fff !important; color:#000 !important; } .result { border-color:#999; } textarea.summary { color:#000; background:#fff; } }
+  .scope { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; margin:0 0 18px; }
+  .scope p { margin:0 0 10px; font-weight:600; }
+  .dual { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin:18px 0 6px; }
+  .dual .dc { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:14px 18px; }
+  .dual .dc.sel { border-color:var(--accent); }
+  .dual .dl { display:block; color:var(--muted); font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
+  .dual .dv { font-size:30px; font-weight:800; }
+  .dual .dv small { font-size:15px; color:var(--muted); font-weight:600; }
+  .gap .tn { display:block; margin-top:6px; font-size:13px; color:#7dd3fc; }
+  .early-cta { background:var(--card); border:1px solid var(--accent); border-radius:12px; padding:18px 22px; margin:24px 0; }
+  .early-cta p { margin:0 0 12px; }
+</style>
+<!-- PostHog analytics + TrustSheet funnel tracking (public project token) -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
+    api_host: 'https://us.i.posthog.com',
+    defaults: '2026-08-30',
+    person_profiles: 'identified_only',
+    capture_pageview: true,
+    capture_pageleave: true
+});
+</script>
+<script>
+/* TrustSheet funnel events. Privacy-first: only link href, product SKU, button label and page path are sent. */
+(function () {
+  function track(name, props) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props); } catch (e) {} }
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (el && el.nodeType !== 1) el = el.parentElement;
+    var a = el && el.closest ? el.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.href || a.getAttribute('href') || '';
+    var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return; }
+    if (u.hostname === 'mightybyte.gumroad.com') {
+      var m = u.pathname.match(/^\/l\/([^\/?#]+)/);
+      track('gumroad_cta_clicked', { href: u.href, sku: m ? m[1] : 'storefront', label: label, page: location.pathname });
+    } else if (u.origin === location.origin && /(^|\/)workbench\.html$/.test(u.pathname)) {
+      track('workbench_opened', { href: u.pathname, label: label, page: location.pathname });
+    }
+  }, true);
+})();
+</script>
+<!-- End PostHog -->
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./">Trust<span>Sheet</span></a>
+    <div class="nav-links">
+      <a href="workbench.html">Free Workbench</a>
+      <a href="soc2-type-1-type-2-evidence-checklist.html">SOC 2 Evidence Checklist</a>
+      <a href="./#guides">Free Guides</a>
+      <a href="./#trustsheet">Pricing</a>
+      <a href="./#suite">Full Suite</a>
+      <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a>
+    </div>
+  </nav>
+  <p class="crumbs"><a href="./">TrustSheet</a> &rsaquo; <a href="./#guides">Free Guides &amp; Checklists</a> &rsaquo; SOC 2 Readiness Score Calculator</p>
+  <section class="hero">
+    <div class="eyebrow">Free Browser Tool &bull; SOC 2 Type I &amp; Type II &bull; 15 TSC Questions</div>
+    <h1>SOC 2 Readiness Score Calculator</h1>
+    <p class="lead">Answer 15 weighted questions mapped to the SOC 2 Trust Services Criteria (CC1&ndash;CC9, plus availability). Get an instant readiness score from 0 to 100, a readiness tier, separate Type I and Type II readiness readouts, and a prioritized list of gaps with remediation notes and evidence tips you can copy or print. Everything runs in your browser.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#calculator">Start the calculator</a>
+      <a class="btn btn-ghost" href="soc2-type-1-type-2-evidence-checklist.html">Open the SOC 2 evidence checklist</a>
+      <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/soc2-fast-track-solo">SOC 2 Fast-Track Pack, Solo &mdash; $149</a>
+    </div>
+  </section>
+
+  <div class="disclaimer"><strong>Important:</strong> This calculator is an operational readiness self-assessment template. It is not a CPA audit opinion, a SOC 2 attestation or report, or legal advice. Readiness tiers are illustrative labels; SOC 2 reports are issued by independent licensed CPA firms, which determine scope, testing and the examination outcome.</div>
+
+  <section id="calculator" class="calc">
+    <h2 style="margin-top:8px;">Answer the 15 questions</h2>
+    <p class="muted">Choose <strong>Yes</strong> only if the control is fully in place and evidenced today. Your answers are saved only in this browser.</p>
+    <form id="calc-form" class="ph-no-capture" novalidate>
+    <div class="scope ph-no-capture">
+      <p id="scope-label">Which SOC 2 report are you preparing for?</p>
+      <div class="opts" role="radiogroup" aria-labelledby="scope-label">
+        <label><input type="radio" name="target_type" value="type1" checked /> Type I (design at a point in time)</label>
+        <label><input type="radio" name="target_type" value="type2" /> Type II (operating effectiveness over a period)</label>
+        <label><input type="radio" name="target_type" value="both" /> Both / not sure yet</label>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><div id="answered-bar"></div></div>
+    <p class="score" id="answered-text" aria-live="polite">0 of 15 questions answered</p>
+    <fieldset class="q" data-id="mfa">
+      <div class="meta"><span class="num">Q1</span><span class="area">Access control &amp; MFA</span><span class="wt">CC6 &bull; Weight 9 &bull; high-impact</span></div>
+      <p class="qt" id="qt-mfa">Is multi-factor authentication (MFA) enforced for workforce access to production systems, cloud consoles, the identity provider and source code repositories?</p>
+      <p class="qh">Partial = MFA on some but not all of these systems, or only for some users.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-mfa">
+        <label><input type="radio" name="mfa" value="yes" /> Yes</label>
+        <label><input type="radio" name="mfa" value="partial" /> Partial</label>
+        <label><input type="radio" name="mfa" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="jml">
+      <div class="meta"><span class="num">Q2</span><span class="area">Onboarding, offboarding &amp; access reviews</span><span class="wt">CC6 &bull; Weight 8</span> <span class="wt">Type II focus</span></div>
+      <p class="qt" id="qt-jml">Is access granted through documented requests and approvals, removed promptly when people leave or change roles, and reviewed on a defined schedule (for example quarterly)?</p>
+      <p class="qh">Partial = access is removed and reviewed informally, but requests, approvals or reviews are not recorded.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-jml">
+        <label><input type="radio" name="jml" value="yes" /> Yes</label>
+        <label><input type="radio" name="jml" value="partial" /> Partial</label>
+        <label><input type="radio" name="jml" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="change">
+      <div class="meta"><span class="num">Q3</span><span class="area">Change management &amp; PR approvals</span><span class="wt">CC8 &bull; Weight 7</span> <span class="wt">Type II focus</span></div>
+      <p class="qt" id="qt-change">Are production changes tracked, tested, reviewed and approved (for example through pull request approvals and branch protection) before deployment, with emergency changes documented afterwards?</p>
+      <p class="qh">Partial = changes are reviewed in practice, but approvals or branch protection are not enforced or recorded.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-change">
+        <label><input type="radio" name="change" value="yes" /> Yes</label>
+        <label><input type="radio" name="change" value="partial" /> Partial</label>
+        <label><input type="radio" name="change" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="encryption">
+      <div class="meta"><span class="num">Q4</span><span class="area">Encryption in transit &amp; at rest</span><span class="wt">CC6 &bull; Weight 6</span></div>
+      <p class="qt" id="qt-encryption">Is customer and sensitive data encrypted in transit (TLS) and at rest (databases, storage, backups and laptops), with encryption keys managed and access to them restricted?</p>
+      <p class="qh">Partial = encryption is enabled in some but not all places, or key management is undocumented.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-encryption">
+        <label><input type="radio" name="encryption" value="yes" /> Yes</label>
+        <label><input type="radio" name="encryption" value="partial" /> Partial</label>
+        <label><input type="radio" name="encryption" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="logging">
+      <div class="meta"><span class="num">Q5</span><span class="area">Logging, monitoring &amp; alerting</span><span class="wt">CC7 &bull; Weight 7</span> <span class="wt">Type II focus</span></div>
+      <p class="qt" id="qt-logging">Are security and infrastructure logs collected centrally, retained, and monitored with alerts that are reviewed and acted on?</p>
+      <p class="qh">Partial = logs exist but are not centralized, retained for a defined period, or alerted on.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-logging">
+        <label><input type="radio" name="logging" value="yes" /> Yes</label>
+        <label><input type="radio" name="logging" value="partial" /> Partial</label>
+        <label><input type="radio" name="logging" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="vuln">
+      <div class="meta"><span class="num">Q6</span><span class="area">Vulnerability scanning &amp; patch SLAs</span><span class="wt">CC7 &bull; Weight 7</span> <span class="wt">Type II focus</span></div>
+      <p class="qt" id="qt-vuln">Do you run vulnerability scans (and periodic penetration testing) and remediate findings within defined SLAs by severity?</p>
+      <p class="qh">Partial = scans run occasionally, or there are no written remediation timeframes.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-vuln">
+        <label><input type="radio" name="vuln" value="yes" /> Yes</label>
+        <label><input type="radio" name="vuln" value="partial" /> Partial</label>
+        <label><input type="radio" name="vuln" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="ir">
+      <div class="meta"><span class="num">Q7</span><span class="area">Incident response &amp; tabletop</span><span class="wt">CC7 &bull; Weight 6</span></div>
+      <p class="qt" id="qt-ir">Do you have a written incident response plan with roles, severity levels and communication steps, and has it been exercised in a tabletop or similar test?</p>
+      <p class="qh">Partial = a plan exists but has never been exercised, or roles and contacts are outdated.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-ir">
+        <label><input type="radio" name="ir" value="yes" /> Yes</label>
+        <label><input type="radio" name="ir" value="partial" /> Partial</label>
+        <label><input type="radio" name="ir" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="backup">
+      <div class="meta"><span class="num">Q8</span><span class="area">Backups &amp; disaster recovery testing</span><span class="wt">A1 / CC7 / CC9 &bull; Weight 6</span> <span class="wt">Type II focus</span></div>
+      <p class="qt" id="qt-backup">Are backups automated and protected, with restore tests performed and a disaster recovery or business continuity plan that is tested?</p>
+      <p class="qh">Partial = backups run but restores have not been tested, or the DR plan is untested.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-backup">
+        <label><input type="radio" name="backup" value="yes" /> Yes</label>
+        <label><input type="radio" name="backup" value="partial" /> Partial</label>
+        <label><input type="radio" name="backup" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="vendor">
+      <div class="meta"><span class="num">Q9</span><span class="area">Vendor risk management</span><span class="wt">CC9 &bull; Weight 6</span> <span class="wt">Type II focus</span></div>
+      <p class="qt" id="qt-vendor">Do you keep an inventory of critical vendors and subprocessors and review their security (for example SOC 2 reports or security questionnaires) before onboarding and periodically?</p>
+      <p class="qh">Partial = vendors are known but not inventoried, or reviews are informal and unrecorded.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-vendor">
+        <label><input type="radio" name="vendor" value="yes" /> Yes</label>
+        <label><input type="radio" name="vendor" value="partial" /> Partial</label>
+        <label><input type="radio" name="vendor" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="risk">
+      <div class="meta"><span class="num">Q10</span><span class="area">Risk assessment &amp; governance</span><span class="wt">CC3 &bull; Weight 6</span></div>
+      <p class="qt" id="qt-risk">Have you performed a documented risk assessment covering security, fraud and significant changes, with risks recorded in a risk register and owners assigned?</p>
+      <p class="qh">Partial = risks are discussed but not documented in a register with owners and treatment.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-risk">
+        <label><input type="radio" name="risk" value="yes" /> Yes</label>
+        <label><input type="radio" name="risk" value="partial" /> Partial</label>
+        <label><input type="radio" name="risk" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="policy">
+      <div class="meta"><span class="num">Q11</span><span class="area">Security policies &amp; annual review</span><span class="wt">CC5 / CC1 &bull; Weight 6</span></div>
+      <p class="qt" id="qt-policy">Are core information security policies documented, approved by management, communicated to staff, and reviewed at least annually?</p>
+      <p class="qh">Partial = some policies exist but are drafts, unapproved, not communicated, or overdue for review.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-policy">
+        <label><input type="radio" name="policy" value="yes" /> Yes</label>
+        <label><input type="radio" name="policy" value="partial" /> Partial</label>
+        <label><input type="radio" name="policy" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="training">
+      <div class="meta"><span class="num">Q12</span><span class="area">Security awareness training</span><span class="wt">CC1 / CC2 &bull; Weight 5</span> <span class="wt">Type II focus</span></div>
+      <p class="qt" id="qt-training">Do employees and contractors complete security awareness training at onboarding and at least annually, with completion recorded?</p>
+      <p class="qh">Partial = training happens informally or completion is not recorded.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-training">
+        <label><input type="radio" name="training" value="yes" /> Yes</label>
+        <label><input type="radio" name="training" value="partial" /> Partial</label>
+        <label><input type="radio" name="training" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="hr">
+      <div class="meta"><span class="num">Q13</span><span class="area">Background checks &amp; confidentiality</span><span class="wt">CC1 &bull; Weight 5</span></div>
+      <p class="qt" id="qt-hr">Are background checks performed for new hires where permitted, and do employees and contractors sign confidentiality or acceptable use agreements?</p>
+      <p class="qh">Partial = agreements are signed but not stored, or checks are done inconsistently.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-hr">
+        <label><input type="radio" name="hr" value="yes" /> Yes</label>
+        <label><input type="radio" name="hr" value="partial" /> Partial</label>
+        <label><input type="radio" name="hr" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="endpoint">
+      <div class="meta"><span class="num">Q14</span><span class="area">Endpoint management (MDM)</span><span class="wt">CC6 &bull; Weight 5</span></div>
+      <p class="qt" id="qt-endpoint">Are employee laptops and devices managed (for example with MDM), with disk encryption, screen lock, automatic updates and endpoint protection enforced?</p>
+      <p class="qh">Partial = some devices are managed, or encryption and endpoint protection are not enforced.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-endpoint">
+        <label><input type="radio" name="endpoint" value="yes" /> Yes</label>
+        <label><input type="radio" name="endpoint" value="partial" /> Partial</label>
+        <label><input type="radio" name="endpoint" value="no" /> No</label>
+      </div>
+    </fieldset>
+    <fieldset class="q" data-id="evidence">
+      <div class="meta"><span class="num">Q15</span><span class="area">Evidence collection &amp; observation window</span><span class="wt">CC4 / CC5 &bull; Weight 11 &bull; high-impact</span> <span class="wt">Type II focus</span></div>
+      <p class="qt" id="qt-evidence">Do you collect and store control evidence on a schedule (for example with an evidence calendar, owners and dated records), and have you defined your SOC 2 scope, system description and, for Type II, the observation window?</p>
+      <p class="qh">Partial = some evidence exists but collection is ad hoc, undated, or ownership and scope are unclear.</p>
+      <div class="opts" role="radiogroup" aria-labelledby="qt-evidence">
+        <label><input type="radio" name="evidence" value="yes" /> Yes</label>
+        <label><input type="radio" name="evidence" value="partial" /> Partial</label>
+        <label><input type="radio" name="evidence" value="no" /> No</label>
+      </div>
+    </fieldset>
+      <div class="cta-row" id="calc-actions" style="margin-top:20px;">
+        <button class="btn btn-primary" type="submit">Calculate my SOC 2 readiness score</button>
+        <button class="btn btn-ghost" type="button" id="reset-btn">Reset answers</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="result ph-no-capture" id="result" hidden aria-live="polite">
+    <h2 style="margin-top:0;">Your SOC 2 readiness result</h2>
+    <div class="scorebox">
+      <div class="bignum"><span id="score-num">0</span><small> / 100</small></div>
+      <div><span class="muted" style="font-size:13px;">Readiness tier</span><br /><span class="tier" id="tier"></span><br /><span class="muted" style="font-size:13px;" id="target-label"></span></div>
+    </div>
+    <div class="bar" aria-hidden="true"><div id="score-bar"></div></div>
+    <div class="dual">
+      <div class="dc" id="dc-type1"><span class="dl">Type I readiness (design &amp; implementation)</span><span class="dv"><span id="t1-score">0</span><small> / 100</small></span><br /><span class="tier" id="t1-tier"></span></div>
+      <div class="dc" id="dc-type2"><span class="dl">Type II readiness (operating effectiveness)</span><span class="dv"><span id="t2-score">0</span><small> / 100</small></span><br /><span class="tier" id="t2-tier"></span></div>
+    </div>
+    <p class="warnbox" id="result-notes"></p>
+    <p id="type-notes"></p>
+    <h3>Prioritized gaps and remediation notes</h3>
+    <div id="gap-list"></div>
+    <h3>Copyable / printable summary</h3>
+    <textarea class="summary ph-no-capture" id="summary-text" readonly aria-label="SOC 2 readiness summary"></textarea>
+    <div class="cta-row" style="margin-top:12px;">
+      <button class="btn btn-ghost" type="button" id="copy-summary">Copy summary</button><span class="copy-status" id="copy-summary-status" aria-live="polite"></span>
+      <button class="btn btn-ghost" type="button" id="print-btn">Print / save as PDF</button>
+    </div>
+    <div class="early-cta">
+      <p><strong>Close these gaps with ready-made policies, registers and evidence templates.</strong> The SOC 2 Fast-Track Evidence &amp; Policy Pack is a one-time, offline toolkit with 62 editable operational templates, a master gap assessment workbook and an offline readiness workbench.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/soc2-fast-track-solo">Get the Solo &amp; Startup Pack &mdash; $149</a>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/soc2-fast-track-team">Get the Team, vCISO &amp; Agency Pack &mdash; $349</a>
+      </div>
+    </div>
+    <p class="note">Next step: use the <a href="soc2-type-1-type-2-evidence-checklist.html">SOC 2 Type I &amp; Type II Evidence Checklist</a> to list the evidence artifacts to collect for each gap.</p>
+  </section>
+
+  <h2>How the score, Type I / Type II readouts and tiers work</h2>
+  <div class="table-scroll">
+  <table class="data">
+    <thead><tr><th>Score</th><th>Readiness tier</th><th>What it usually means for preparation</th></tr></thead>
+    <tbody>
+      <tr><td>80&ndash;100</td><td><strong>Audit-Ready</strong></td><td>Most readiness areas are in place. Focus on organizing dated evidence and confirming scope with your CPA firm. A No on MFA or on evidence collection caps this tier at Near Ready.</td></tr>
+      <tr><td>55&ndash;79</td><td><strong>Near Ready</strong></td><td>Several controls are partial or missing. Close high-priority gaps and start collecting evidence before the examination or observation window.</td></tr>
+      <tr><td>0&ndash;54</td><td><strong>Pre-Audit Gaps</strong></td><td>Core controls or evidence practices are missing. Build a remediation plan with owners and dates before engaging an auditor.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="muted">The main score uses the weights shown on each question (weights add up to 100). The Type I readout uses the same weights. The Type II readout doubles the weight of the questions marked <em>Type II focus</em>, which depend on recurring activity and dated evidence across the observation window, and then scales the result back to 0&ndash;100. Yes earns the full weight, Partial earns half, and No or unanswered earns none. The weights are a preparation aid chosen for this tool; CPA firms assess controls according to their own methodology.</p>
+
+  <h2>Privacy</h2>
+  <p>The calculator is 100% client-side: scoring happens in your browser, and answers and your target type are stored only in your browser's local storage. It never asks for a company name. When you press calculate, an anonymous <code>calculator_completed</code> analytics event records only the score, tier, number of gaps and target type, never your individual answers. The form and results are excluded from analytics autocapture.</p>
+
+  <h2 id="pack">Turn gaps into an auditor-ready evidence room</h2>
+  <p class="muted">The SOC 2 Fast-Track Evidence &amp; Policy Pack is a local-first readiness toolkit for startups and teams preparing for a SOC 2 Type I or Type II examination. Tailor the templates, score your readiness and organize evidence for your CPA firm. One-time purchase, instant download, runs offline.</p>
+  <div class="pricing">
+      <div class="price-card featured">
+        <h3>SOC 2 Fast-Track Evidence &amp; Policy Pack</h3>
+        <p class="edition">Solo &amp; Startup edition</p>
+        <div class="price">$149 <span>one-time</span></div>
+        <ul class="feats"><li>62 editable operational templates: policies, registers, evidence records, checklists, procedures, playbooks and audit documents</li><li>Master gap assessment workbook with a formula-driven dashboard</li><li>Offline readiness workbench with 51 Trust Services Criteria control mappings</li><li>License: one legal entity, internal use</li></ul>
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/soc2-fast-track-solo">Buy Solo &amp; Startup &mdash; $149</a>
+      </div>
+      <div class="price-card">
+        <h3>SOC 2 Fast-Track Evidence &amp; Policy Pack</h3>
+        <p class="edition">Team, vCISO &amp; Agency edition</p>
+        <div class="price">$349 <span>one-time</span></div>
+        <ul class="feats"><li>Everything in the Solo &amp; Startup edition</li><li>Multi-client license: unlimited internal seats and multiple client engagements</li><li>Client intake, scoping and white-label readiness report templates</li><li>Multi-client trackers and an agency delivery playbook</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/soc2-fast-track-team">Buy Team, vCISO &amp; Agency &mdash; $349</a>
+      </div>
+  </div>
+  <h3>Also answering customer security questionnaires?</h3>
+  <div class="pricing">
+      <div class="price-card">
+        <h3>TrustSheet Solo Pro</h3>
+        <p class="edition">Draft questionnaire answers locally with control citations</p>
+        <div class="price">$79 <span>one-time</span></div>
+        <ul class="feats"><li>Full 60-control provenance library</li><li>CLI + offline browser workbench</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/trustsheet-solo-pro">Buy for $79</a>
+      </div>
+      <div class="price-card">
+        <span class="tag">BUNDLE</span>
+        <h3>Complete Compliance Suite, Solo Bundle</h3>
+        <p class="edition">TrustSheet Solo Pro + Cyber Insurance Solo Kit + EU AI Act Solo Kit</p>
+        <div class="price">$199 <span>one-time</span></div>
+        <ul class="feats"><li>$199 vs $277 bought separately</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/compliance-suite-solo">Buy for $199</a>
+      </div>
+      <div class="price-card">
+        <span class="tag">BUNDLE</span>
+        <h3>Complete Compliance Suite, Team Bundle</h3>
+        <p class="edition">TrustSheet Team + Cyber Insurance Team Kit + EU AI Act Team Kit</p>
+        <div class="price">$499 <span>one-time</span></div>
+        <ul class="feats"><li>$499 vs $747 bought separately</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/compliance-suite-team">Buy for $499</a>
+      </div>
+  </div>
+  <p class="note">Full storefront and catalog: <a href="https://mightybyte.gumroad.com">mightybyte.gumroad.com</a></p>
+
+  <div class="disclaimer"><strong>Reminder:</strong> The SOC 2 Fast-Track Evidence &amp; Policy Pack contains operational templates and offline tools for readiness preparation. It does not include a SOC 2 examination, is not a CPA audit opinion or SOC 2 attestation, and is not legal, audit or compliance certification advice.</div>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>How is the SOC 2 readiness score calculated?</h3>
+      <p>Each of the 15 questions carries a weight, and the weights add up to 100. Yes earns the full weight, Partial earns half, and No or unanswered earns none. The readiness score is the sum of earned weights, rounded to 0-100. The same answers also produce separate Type I and Type II readiness readouts, because the Type II readout gives more weight to controls that depend on recurring evidence across the observation window.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is the difference between SOC 2 Type I and Type II readiness?</h3>
+      <p>A Type I report describes whether controls are suitably designed and implemented at a specific point in time. A Type II report also covers whether those controls operated effectively over a period, commonly called the observation window. The calculator shows both readouts and adds Type I or Type II evidence notes to each gap based on the target you select.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does this score mean I will pass a SOC 2 examination?</h3>
+      <p>No. It is a self-assessment to help you prepare. A SOC 2 report is issued by an independent licensed CPA firm after its examination, and the firm decides the scope, criteria, testing and opinion. Readiness tiers are illustrative labels, not an audit opinion or attestation.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Are my answers sent anywhere?</h3>
+      <p>No. The calculator runs entirely in your browser, and your answers and target type are saved only in your browser's local storage. When you press calculate, an anonymous calculator_completed analytics event records only the score, tier, number of gaps and target type. Individual answers are never sent, and the calculator does not ask for a company name.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What does the SOC 2 Fast-Track Evidence &amp; Policy Pack include?</h3>
+      <p>The Solo &amp; Startup edition ($149, one-time) includes 62 editable operational templates, a master gap assessment workbook with a formula-driven dashboard, an offline readiness workbench with 51 Trust Services Criteria control mappings, a 51-control library and a sample filled assessment. The Team, vCISO &amp; Agency edition ($349, one-time) adds a multi-client license, client intake and scoping templates, a white-label readiness report, multi-client trackers and an agency delivery playbook.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is this audit, attestation or legal advice?</h3>
+      <p>No. It is an operational readiness template. It is not a CPA audit opinion, a SOC 2 attestation or report, or legal advice.</p>
+    </div>
+  </section>
+
+  <h2>More Free Guides &amp; Tools</h2>
+  <div class="related">
+    <a href="soc2-type-1-type-2-evidence-checklist.html">SOC 2 Type I &amp; Type II Evidence Checklist &rarr;</a>
+    <a href="soc2-security-questionnaire-answers.html">SOC 2 Security Questionnaire Answers &rarr;</a>
+    <a href="iso-27001-vendor-security-questionnaire-answers.html">ISO 27001 Vendor Questionnaire Answers &rarr;</a>
+    <a href="cyber-insurance-score-calculator.html">Cyber Insurance Readiness Score Calculator &rarr;</a>
+    <a href="vanta-drata-security-questionnaire-alternative.html">Vanta &amp; Drata Security Questionnaire Alternative &rarr;</a>
+    <a href="hipaa-vendor-security-questionnaire-checklist.html">HIPAA Vendor Questionnaire Checklist &rarr;</a>
+    <a href="sig-lite-questionnaire-template.html">SIG Lite Questionnaire Template &amp; Answers &rarr;</a>
+    <a href="workbench.html">Free 10-Control Online Workbench &rarr;</a>
+  </div>
+  <footer>
+    &copy; 2026 TrustSheet. Local-first security questionnaire automation.
+    <br />TrustSheet drafts answers; a human must review them before submission. Not a certification, audit, or legal advice.<br />The SOC 2 readiness calculator and SOC 2 Fast-Track pack are operational templates, not a CPA audit opinion, SOC 2 attestation or legal advice.
+    <br /><a href="./">Home</a> &bull; <a href="workbench.html">Free Workbench</a> &bull; <a href="soc2-type-1-type-2-evidence-checklist.html">SOC 2 Evidence Checklist</a> &bull; <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a> &bull; <a href="https://mightybyte.gumroad.com">Gumroad Store</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var QUESTIONS = [{"id": "mfa", "area": "Access control & MFA", "tsc": "CC6", "w": 9, "t2": false, "crit": true, "q": "Is multi-factor authentication (MFA) enforced for workforce access to production systems, cloud consoles, the identity provider and source code repositories?", "fix": "Enforce MFA on the identity provider, cloud consoles, production access and code repositories, starting with administrators. Keep a configuration export or screenshot with the date as evidence.", "t1": "Show that MFA is configured and enforced as of the Type I date.", "t2n": false}, {"id": "jml", "area": "Onboarding, offboarding & access reviews", "tsc": "CC6", "w": 8, "t2": true, "crit": false, "q": "Is access granted through documented requests and approvals, removed promptly when people leave or change roles, and reviewed on a defined schedule (for example quarterly)?", "fix": "Record access requests and approvals, run an offboarding checklist that removes access promptly, and perform periodic user access reviews with reviewer sign-off and remediation of exceptions.", "t1": "Have the access control procedure and a current access listing ready at the Type I date.", "t2n": true}, {"id": "change", "area": "Change management & PR approvals", "tsc": "CC8", "w": 7, "t2": true, "crit": false, "q": "Are production changes tracked, tested, reviewed and approved (for example through pull request approvals and branch protection) before deployment, with emergency changes documented afterwards?", "fix": "Require pull request review and approval before merge, protect production branches, keep deployment records, and document emergency changes and their retrospective approval.", "t1": "Show branch protection settings and the change management procedure as designed.", "t2n": true}, {"id": "encryption", "area": "Encryption in transit & at rest", "tsc": "CC6", "w": 6, "t2": false, "crit": false, "q": "Is customer and sensitive data encrypted in transit (TLS) and at rest (databases, storage, backups and laptops), with encryption keys managed and access to them restricted?", "fix": "Enable TLS for all external and internal service traffic, encrypt data stores, backups and laptop disks, and document how keys are managed, rotated and access-controlled.", "t1": "Provide configuration evidence for TLS and encryption at rest as of the Type I date.", "t2n": false}, {"id": "logging", "area": "Logging, monitoring & alerting", "tsc": "CC7", "w": 7, "t2": true, "crit": false, "q": "Are security and infrastructure logs collected centrally, retained, and monitored with alerts that are reviewed and acted on?", "fix": "Centralize logs from identity, cloud, application and infrastructure sources, define retention, configure alerts for suspicious activity, and record how alerts were triaged.", "t1": "Show logging configuration, retention settings and alert rules as designed.", "t2n": true}, {"id": "vuln", "area": "Vulnerability scanning & patch SLAs", "tsc": "CC7", "w": 7, "t2": true, "crit": false, "q": "Do you run vulnerability scans (and periodic penetration testing) and remediate findings within defined SLAs by severity?", "fix": "Schedule regular vulnerability scans, define remediation SLAs by severity, track findings to closure, and plan periodic penetration testing with remediation of findings.", "t1": "Show the vulnerability management procedure, SLAs and a recent scan report.", "t2n": true}, {"id": "ir", "area": "Incident response & tabletop", "tsc": "CC7", "w": 6, "t2": false, "crit": false, "q": "Do you have a written incident response plan with roles, severity levels and communication steps, and has it been exercised in a tabletop or similar test?", "fix": "Write or update the incident response plan with roles, severity levels, escalation and customer communication steps, then run a tabletop exercise and record attendance, findings and follow-up actions.", "t1": "Have the approved plan and any exercise record ready at the Type I date.", "t2n": false}, {"id": "backup", "area": "Backups & disaster recovery testing", "tsc": "A1 / CC7 / CC9", "w": 6, "t2": true, "crit": false, "q": "Are backups automated and protected, with restore tests performed and a disaster recovery or business continuity plan that is tested?", "fix": "Automate backups, protect backup copies from deletion, run and document restore tests, and test the disaster recovery plan at least annually with results and lessons recorded.", "t1": "Show backup configuration and the DR plan as designed at the Type I date.", "t2n": true}, {"id": "vendor", "area": "Vendor risk management", "tsc": "CC9", "w": 6, "t2": true, "crit": false, "q": "Do you keep an inventory of critical vendors and subprocessors and review their security (for example SOC 2 reports or security questionnaires) before onboarding and periodically?", "fix": "Maintain a vendor inventory with criticality and data access, review vendor assurance reports or questionnaires before onboarding and on a schedule, and record review outcomes and follow-ups.", "t1": "Provide the vendor inventory and review procedure as of the Type I date.", "t2n": true}, {"id": "risk", "area": "Risk assessment & governance", "tsc": "CC3", "w": 6, "t2": false, "crit": false, "q": "Have you performed a documented risk assessment covering security, fraud and significant changes, with risks recorded in a risk register and owners assigned?", "fix": "Run a risk assessment, record risks with likelihood, impact, owner and treatment in a risk register, and review it at least annually and when significant changes occur.", "t1": "Have the completed risk assessment and risk register ready at the Type I date.", "t2n": false}, {"id": "policy", "area": "Security policies & annual review", "tsc": "CC5 / CC1", "w": 6, "t2": false, "crit": false, "q": "Are core information security policies documented, approved by management, communicated to staff, and reviewed at least annually?", "fix": "Document the core policies (information security, access control, change management, incident response, backup and DR, vendor risk and others), obtain management approval, communicate them to staff, and review them at least annually.", "t1": "Approved policies with version and approval dates are core Type I design evidence.", "t2n": false}, {"id": "training", "area": "Security awareness training", "tsc": "CC1 / CC2", "w": 5, "t2": true, "crit": false, "q": "Do employees and contractors complete security awareness training at onboarding and at least annually, with completion recorded?", "fix": "Assign security awareness training at onboarding and annually, track completion, and follow up with anyone overdue.", "t1": "Show the training program and materials as designed.", "t2n": true}, {"id": "hr", "area": "Background checks & confidentiality", "tsc": "CC1", "w": 5, "t2": false, "crit": false, "q": "Are background checks performed for new hires where permitted, and do employees and contractors sign confidentiality or acceptable use agreements?", "fix": "Define when background checks apply (subject to local law), store signed confidentiality and acceptable use agreements, and include them in the onboarding checklist.", "t1": "Show the HR security procedure and sample signed agreements.", "t2n": false}, {"id": "endpoint", "area": "Endpoint management (MDM)", "tsc": "CC6", "w": 5, "t2": false, "crit": false, "q": "Are employee laptops and devices managed (for example with MDM), with disk encryption, screen lock, automatic updates and endpoint protection enforced?", "fix": "Enroll devices in MDM or an equivalent management tool, enforce disk encryption, screen lock, updates and endpoint protection, and keep a device inventory showing compliance.", "t1": "Provide MDM policy configuration and a device compliance report as of the Type I date.", "t2n": false}, {"id": "evidence", "area": "Evidence collection & observation window", "tsc": "CC4 / CC5", "w": 11, "t2": true, "crit": true, "q": "Do you collect and store control evidence on a schedule (for example with an evidence calendar, owners and dated records), and have you defined your SOC 2 scope, system description and, for Type II, the observation window?", "fix": "Define scope and draft the system description, assign an owner to each control, set an evidence collection calendar with frequencies, and store dated evidence in an organized evidence room. For Type II, confirm the observation window with your CPA firm and start collecting recurring evidence from its start.", "t1": "Type I examines design and implementation at a point in time, so focus on having each control designed, implemented and documented by that date.", "t2n": true}];
+  var KEY = "ts-calc:soc2-readiness-score";
+  var form = document.getElementById("calc-form");
+  var result = document.getElementById("result");
+  var lastSummary = "";
+  var TARGETS = { type1: "Type I", type2: "Type II", both: "Both / not sure yet" };
+  function $(id) { return document.getElementById(id); }
+  function target() {
+    var el = form.querySelector('input[name="target_type"]:checked');
+    return el && TARGETS[el.value] ? el.value : "type1";
+  }
+  function answers() {
+    var a = {};
+    QUESTIONS.forEach(function (q) {
+      var el = form.querySelector('input[name="' + q.id + '"]:checked');
+      if (el) a[q.id] = el.value;
+    });
+    return a;
+  }
+  function save() {
+    try { var s = answers(); s.__target = target(); localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+  function restore() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY) || "{}");
+      QUESTIONS.forEach(function (q) {
+        if (s[q.id] === "yes" || s[q.id] === "partial" || s[q.id] === "no") { var el = form.querySelector('input[name="' + q.id + '"][value="' + s[q.id] + '"]'); if (el) el.checked = true; }
+      });
+      if (s.__target && TARGETS[s.__target]) { var t = form.querySelector('input[name="target_type"][value="' + s.__target + '"]'); if (t) t.checked = true; }
+    } catch (e) {}
+  }
+  function markAnswered() {
+    var n = 0;
+    QUESTIONS.forEach(function (q) {
+      var fs = form.querySelector('fieldset[data-id="' + q.id + '"]');
+      var done = !!form.querySelector('input[name="' + q.id + '"]:checked');
+      if (done) n++;
+      if (fs) fs.classList.toggle("answered", done);
+    });
+    $("answered-text").textContent = n + " of " + QUESTIONS.length + " questions answered";
+    $("answered-bar").style.width = Math.round(100 * n / QUESTIONS.length) + "%";
+    return n;
+  }
+  function tierOf(score, capped) {
+    if (score >= 80 && !capped) return { tier: "Audit-Ready", cls: "tier-ok" };
+    if (score >= 55) return { tier: "Near Ready", cls: "tier-warn" };
+    return { tier: "Pre-Audit Gaps", cls: "tier-bad" };
+  }
+  function compute() {
+    var a = answers(), tgt = target(), earned = 0, e1 = 0, e2 = 0, w2tot = 0, gaps = [], unanswered = 0;
+    var mfaNo = false, evNo = false;
+    QUESTIONS.forEach(function (q, i) {
+      var v = a[q.id];
+      if (!v) { unanswered++; v = "no"; }
+      var f = v === "yes" ? 1 : v === "partial" ? 0.5 : 0;
+      var w2 = q.t2 ? q.w * 2 : q.w;
+      earned += q.w * f; e1 += q.w * f; e2 += w2 * f; w2tot += w2;
+      if (q.id === "mfa" && v === "no") mfaNo = true;
+      if (q.id === "evidence" && v === "no") evNo = true;
+      if (f < 1) {
+        var lost = q.w * (1 - f);
+        var prio = (q.crit && v === "no") || (v === "no" && q.w >= 8) ? "High" : (v === "no" || q.w >= 7 ? "Medium" : "Low");
+        if (q.crit && v === "no") prio = "High";
+        gaps.push({ n: i + 1, q: q, v: v, lost: lost, prio: prio, unanswered: !a[q.id] });
+      }
+    });
+    var score = Math.round(earned);
+    var t1 = Math.round(e1);
+    var t2 = Math.round(100 * e2 / w2tot);
+    var cap1 = mfaNo, cap2 = mfaNo || evNo;
+    var mainCap = tgt === "type1" ? cap1 : cap2;
+    var main = tierOf(score, mainCap);
+    var order = { High: 0, Medium: 1, Low: 2 };
+    gaps.sort(function (x, y) { return order[x.prio] - order[y.prio] || y.lost - x.lost || x.n - y.n; });
+    return { score: score, tier: main.tier, cls: main.cls, t1: t1, t1t: tierOf(t1, cap1), t2: t2, t2t: tierOf(t2, cap2),
+      gaps: gaps, unanswered: unanswered, mfaNo: mfaNo, evNo: evNo, target: tgt, capped: mainCap && score >= 80 };
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function typeNote(r) {
+    var t2gaps = r.gaps.filter(function (g) { return g.q.t2; }).length;
+    var s = [];
+    if (r.target !== "type2") s.push("Type I: the examination looks at whether controls are suitably designed and implemented at a point in time. Prioritize getting each control designed, approved and documented by that date.");
+    if (r.target !== "type1") s.push("Type II: the examination also tests operating effectiveness over the observation window. " + (t2gaps ? t2gaps + " of your gaps are in areas that depend on recurring, dated evidence (marked Type II focus), which is where exceptions often arise." : "Your recurring-evidence areas are answered Yes; keep dated records across the whole window."));
+    if (r.t2 < r.t1) s.push("Your Type II readout (" + r.t2 + ") is below your Type I readout (" + r.t1 + "), which suggests recurring evidence practices need attention before a Type II period.");
+    return s.join(" ");
+  }
+  function render(r) {
+    $("score-num").textContent = r.score;
+    var t = $("tier"); t.textContent = r.tier; t.className = "tier " + r.cls;
+    $("target-label").textContent = "Target: " + TARGETS[r.target];
+    $("score-bar").style.width = r.score + "%";
+    $("t1-score").textContent = r.t1; var a1 = $("t1-tier"); a1.textContent = r.t1t.tier; a1.className = "tier " + r.t1t.cls;
+    $("t2-score").textContent = r.t2; var a2 = $("t2-tier"); a2.textContent = r.t2t.tier; a2.className = "tier " + r.t2t.cls;
+    $("dc-type1").classList.toggle("sel", r.target !== "type2");
+    $("dc-type2").classList.toggle("sel", r.target !== "type1");
+    var notes = [];
+    if (r.unanswered) notes.push(r.unanswered + " unanswered question" + (r.unanswered > 1 ? "s were" : " was") + " scored as No.");
+    if (r.capped && r.mfaNo) notes.push("Tier capped at Near Ready because MFA (a high-impact control) was answered No.");
+    if (r.capped && r.evNo && r.target !== "type1") notes.push("Tier capped at Near Ready for Type II because evidence collection and observation window readiness was answered No.");
+    $("result-notes").textContent = notes.join(" ");
+    $("type-notes").textContent = typeNote(r);
+    var gl = $("gap-list");
+    if (!r.gaps.length) {
+      gl.innerHTML = '<p>No gaps recorded: every question was answered Yes. Keep dated evidence organized and confirm scope and timing with your CPA firm.</p>';
+    } else {
+      gl.innerHTML = r.gaps.map(function (g) {
+        var pc = g.prio === "High" ? "prio-h" : g.prio === "Medium" ? "prio-m" : "prio-l";
+        var st = g.unanswered ? "Not answered" : (g.v === "partial" ? "Partial" : "No");
+        var tn = "";
+        if (r.target !== "type2") tn += '<span class="tn"><strong>Type I:</strong> ' + esc(g.q.t1) + '</span>';
+        if (r.target !== "type1") tn += '<span class="tn"><strong>Type II:</strong> ' + esc(g.q.t2n) + '</span>';
+        return '<div class="gap"><h4><span class="prio ' + pc + '">' + g.prio.toUpperCase() + '</span>Q' + g.n + '. ' + esc(g.q.area) + ' <span class="muted" style="font-weight:400;">(' + esc(g.q.tsc) + ', ' + st + ', up to ' + g.lost + ' points)</span></h4><p>' + esc(g.q.fix) + '</p>' + tn + '</div>';
+      }).join("");
+    }
+    var lines = ["SOC 2 Readiness Score (self-assessment)", "Target: " + TARGETS[r.target], "Score: " + r.score + " / 100", "Readiness tier: " + r.tier,
+      "Type I readiness: " + r.t1 + " / 100 (" + r.t1t.tier + ")", "Type II readiness: " + r.t2 + " / 100 (" + r.t2t.tier + ")", "Gaps: " + r.gaps.length + " of " + QUESTIONS.length];
+    if (notes.length) lines.push("Notes: " + notes.join(" "));
+    lines.push("Type notes: " + typeNote(r));
+    lines.push("", "Prioritized gaps and remediation notes:");
+    if (!r.gaps.length) lines.push("- None");
+    r.gaps.forEach(function (g, i) {
+      lines.push((i + 1) + ". [" + g.prio + "] Q" + g.n + " " + g.q.area + " (" + g.q.tsc + ") - " + (g.unanswered ? "Not answered" : (g.v === "partial" ? "Partial" : "No")));
+      lines.push("   " + g.q.q);
+      lines.push("   Fix: " + g.q.fix);
+      if (r.target !== "type2") lines.push("   Type I: " + g.q.t1);
+      if (r.target !== "type1") lines.push("   Type II: " + g.q.t2n);
+    });
+    lines.push("", "Readiness tiers are illustrative self-assessment labels. Not a CPA audit opinion, SOC 2 attestation or legal advice.", "Generated with the free TrustSheet calculator: https://mightypi0301-netizen.github.io/trustsheet/soc2-readiness-score-calculator.html");
+    lastSummary = lines.join("\n");
+    $("summary-text").value = lastSummary;
+  }
+  function trackCompleted(r) {
+    // Privacy-first: send only score, tier, gap count and target type. Never individual answers or company details.
+    try { if (window.posthog && window.posthog.capture) window.posthog.capture("calculator_completed", { calculator: "soc2_readiness", score: r.score, tier: r.tier, gap_count: r.gaps.length, target_type: r.target, page: location.pathname }); } catch (e) {}
+  }
+  function calculate(track) {
+    var r = compute();
+    render(r);
+    result.hidden = false;
+    if (track) trackCompleted(r);
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  form.addEventListener("change", function () { save(); markAnswered(); if (!result.hidden) render(compute()); });
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); calculate(true); });
+  $("reset-btn").addEventListener("click", function () {
+    form.reset();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    result.hidden = true; markAnswered();
+  });
+  $("copy-summary").addEventListener("click", function () {
+    var text = lastSummary;
+    function done() { $("copy-summary-status").textContent = "Copied"; setTimeout(function () { $("copy-summary-status").textContent = ""; }, 1800); }
+    function fallback() { var t = $("summary-text"); t.focus(); t.select(); try { document.execCommand("copy"); done(); } catch (e) {} }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, fallback); } else { fallback(); }
+  });
+  $("print-btn").addEventListener("click", function () { window.print(); });
+  restore(); markAnswered();
+})();
+</script>
+</body>
+</html>

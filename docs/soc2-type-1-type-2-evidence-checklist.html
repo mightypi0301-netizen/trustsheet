@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOC 2 Type I &amp; Type II Evidence Checklist (Free) — TrustSheet</title>
+<meta name="description" content="SOC 2 Type I vs Type II evidence checklist: auditor evidence by Trust Services Criteria, common audit delays, and how to organize an evidence room." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://mightypi0301-netizen.github.io/trustsheet/soc2-type-1-type-2-evidence-checklist.html" />
+<meta property="og:title" content="SOC 2 Type I &amp; Type II Evidence Checklist (Free)" />
+<meta property="og:description" content="SOC 2 Type I vs Type II evidence checklist: auditor evidence by Trust Services Criteria, common audit delays, and how to organize an evidence room." />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://mightypi0301-netizen.github.io/trustsheet/soc2-type-1-type-2-evidence-checklist.html" />
+<meta property="og:site_name" content="TrustSheet" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="SOC 2 Type I &amp; Type II Evidence Checklist (Free)" />
+<meta name="twitter:description" content="SOC 2 Type I vs Type II evidence checklist: auditor evidence by Trust Services Criteria, common audit delays, and how to organize an evidence room." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "SOC 2 Type I & Type II Evidence Checklist",
+  "description": "SOC 2 Type I vs Type II evidence checklist: auditor evidence by Trust Services Criteria, common audit delays, and how to organize an evidence room.",
+  "url": "https://mightypi0301-netizen.github.io/trustsheet/soc2-type-1-type-2-evidence-checklist.html",
+  "mainEntityOfPage": "https://mightypi0301-netizen.github.io/trustsheet/soc2-type-1-type-2-evidence-checklist.html",
+  "datePublished": "2026-12-19",
+  "dateModified": "2026-12-19",
+  "author": {
+    "@type": "Organization",
+    "name": "TrustSheet",
+    "url": "https://mightypi0301-netizen.github.io/trustsheet/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TrustSheet",
+    "url": "https://mightypi0301-netizen.github.io/trustsheet/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "TrustSheet",
+    "url": "https://mightypi0301-netizen.github.io/trustsheet/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "SOC 2 Fast-Track Evidence & Policy Pack",
+  "description": "A local-first SOC 2 readiness toolkit of editable operational templates, a gap assessment workbook and an offline readiness workbench for preparing for SOC 2 Type I or Type II examinations. Operational templates only; not a SOC 2 examination, CPA audit opinion, attestation or legal advice.",
+  "brand": {
+    "@type": "Brand",
+    "name": "MightyByte"
+  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "SOC 2 Fast-Track Evidence & Policy Pack - Solo & Startup",
+      "price": "149",
+      "priceCurrency": "USD",
+      "url": "https://mightybyte.gumroad.com/l/soc2-fast-track-solo"
+    },
+    {
+      "@type": "Offer",
+      "name": "SOC 2 Fast-Track Evidence & Policy Pack - Team, vCISO & Agency",
+      "price": "349",
+      "priceCurrency": "USD",
+      "url": "https://mightybyte.gumroad.com/l/soc2-fast-track-team"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between SOC 2 Type I and Type II evidence?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Type I evidence shows that controls are suitably designed and implemented at a specific point in time, such as approved policies, configuration settings and the system description. Type II evidence also shows that controls operated effectively over a period, called the observation window, so it includes recurring, dated records such as access reviews, change approvals, scan reports, alert triage, training completions and restore tests from across that period."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is a SOC 2 Type II observation window?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It varies by organization and is agreed with the CPA firm. First-time Type II examinations often use a shorter window, and later examinations commonly cover longer periods such as up to about 12 months. Confirm the window with your auditor before you start collecting recurring evidence."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What evidence do auditors typically request?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Auditors typically provide an evidence request list (often called a PBC list). Common items include policies and approvals, access listings and reviews, onboarding and offboarding records, change tickets and pull request approvals, logging and alert records, vulnerability scans, incident response and tabletop records, backup and restore tests, vendor reviews, risk assessments and training records."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a GRC platform to prepare for SOC 2?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Many teams organize evidence with ordinary documents, spreadsheets and a well-structured folder system, and use templates to keep policies and registers consistent. Automation platforms can help larger programs, but they are not a requirement for a SOC 2 examination."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this checklist mean I am SOC 2 compliant?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It is an operational readiness template to help you prepare. A SOC 2 report is issued by an independent licensed CPA firm after its examination. The checklist is not a CPA audit opinion, a SOC 2 attestation or legal advice."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is in the SOC 2 Fast-Track Evidence & Policy Pack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Solo & Startup edition ($149, one-time) includes 62 editable operational templates, including policies, registers and logs, evidence records and checklists, procedures, playbooks and audit documents, plus a master gap assessment workbook, an offline readiness workbench with 51 Trust Services Criteria control mappings, a 51-control library and a sample filled assessment. The Team, vCISO & Agency edition ($349, one-time) adds a multi-client license and client intake, scoping, tracking and white-label reporting templates."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TrustSheet",
+      "item": "https://mightypi0301-netizen.github.io/trustsheet/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "SOC 2 Type I & Type II Evidence Checklist",
+      "item": "https://mightypi0301-netizen.github.io/trustsheet/soc2-type-1-type-2-evidence-checklist.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f9fafb; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  a { color:var(--accent); }
+  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); gap:16px; flex-wrap:wrap; }
+  .nav-links { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .nav-links a { color:#d1d5db; text-decoration:none; font-size:14px; font-weight:600; }
+  .logo { font-weight:800; font-size:20px; letter-spacing:-0.02em; text-decoration:none; color:var(--text); }
+  .logo span { color:var(--accent); }
+  .crumbs { font-size:13px; color:var(--muted); margin:22px 0 0; }
+  .crumbs a { color:var(--muted); }
+  .hero { padding:28px 0 24px; }
+  .eyebrow { display:inline-block; background:#082f49; color:#7dd3fc; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; margin-bottom:18px; }
+  h1 { font-size:clamp(28px,4.6vw,40px); line-height:1.15; margin:0 0 18px; letter-spacing:-0.03em; }
+  h2 { font-size:clamp(22px,3.4vw,28px); letter-spacing:-0.01em; margin:44px 0 14px; }
+  h3 { font-size:17px; }
+  .lead { font-size:18px; color:var(--muted); margin:0 0 28px; }
+  p, li { color:#e5e7eb; }
+  .muted { color:var(--muted); }
+  .cta-row { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:8px; font-weight:700; text-decoration:none; font-size:15px; text-align:center; border:0; cursor:pointer; font-family:inherit; }
+  .btn-primary { background:var(--accent); color:#0b1120; }
+  .btn-ghost { border:1px solid #374151; color:var(--text); background:transparent; }
+  .btn-small { padding:7px 12px; font-size:13px; border-radius:6px; }
+  .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin:24px 0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; display:flex; flex-direction:column; }
+  .card h3 { margin:0 0 8px; }
+  .card p { margin:0 0 14px; color:var(--muted); font-size:14px; }
+  .card .btn { margin-top:auto; }
+  .box { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:24px; margin:28px 0; }
+  .box h3 { margin-top:0; }
+  .disclaimer { background:#1c1407; border:1px solid #78350f; border-radius:12px; padding:18px 22px; margin:24px 0; color:#fde68a; font-size:15px; }
+  .disclaimer strong { color:#fcd34d; }
+  .table-scroll { overflow-x:auto; }
+  table.data { width:100%; border-collapse:collapse; margin:18px 0 24px; font-size:14px; min-width:560px; }
+  table.data th, table.data td { padding:12px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  table.data th { color:var(--muted); }
+  ol.steps li, ul.bul li { margin:8px 0; }
+  .steps { padding-left:22px; }
+  .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin:24px 0 20px; }
+  .price-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; flex-direction:column; }
+  .price-card.featured { border-color:var(--accent); }
+  .price-card h3 { margin:0; font-size:17px; }
+  .edition { color:var(--muted); font-size:13px; margin:2px 0 0; }
+  .price { font-size:34px; font-weight:800; margin:10px 0 6px; }
+  .price span { font-size:14px; color:var(--muted); font-weight:400; }
+  ul.feats { list-style:none; padding:0; margin:8px 0 20px; }
+  ul.feats li { margin:6px 0; font-size:14px; color:#d1d5db; }
+  ul.feats li::before { content:"✓ "; color:var(--ok); font-weight:700; }
+  .price-card .btn { margin-top:auto; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#052e16; color:#86efac; margin-bottom:8px; align-self:flex-start; }
+  .note { color:var(--muted); font-size:13px; }
+  code { background:#0f172a; border:1px solid #1e293b; border-radius:4px; padding:1px 5px; font-size:0.92em; }
+  pre { background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.5; }
+  pre code { background:none; border:0; padding:0; }
+  .preview { background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:24px; margin:24px 0; }
+  .prow { background:#111827; border:1px solid var(--border); border-radius:10px; padding:16px 18px; margin:14px 0; }
+  .prow .lbl { display:block; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; font-weight:700; margin-bottom:4px; }
+  .prow p { margin:0 0 10px; font-size:14px; }
+  .pill { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; margin-left:6px; }
+  .pill-ok { background:#052e16; color:#86efac; }
+  .pill-manual { background:#3b2a05; color:#fcd34d; }
+  .copy { float:right; }
+  .copy-status { color:var(--ok); font-size:12px; margin-left:8px; }
+  .checklist { list-style:none; padding:0; margin:12px 0; }
+  .checklist li { display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; margin-bottom:10px; }
+  .checklist input { margin-top:6px; width:18px; height:18px; accent-color:var(--accent); flex:none; }
+  .checklist label { cursor:pointer; }
+  .checklist .ev { display:block; color:var(--muted); font-size:13px; margin-top:4px; }
+  .progress { height:10px; background:#1f2937; border-radius:999px; overflow:hidden; margin:10px 0 4px; }
+  .progress > div { height:100%; width:0; background:var(--ok); transition:width .2s; }
+  .score { font-weight:700; }
+  .related { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:16px 0 40px; }
+  .related a { display:block; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; text-decoration:none; font-weight:600; font-size:14px; }
+  .faq { margin:40px 0 40px; }
+  .faq-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 22px; margin-bottom:12px; }
+  .faq-item h3 { margin:0 0 6px; font-size:15px; }
+  .faq-item p { margin:0; font-size:14px; color:var(--muted); }
+  footer { border-top:1px solid var(--border); padding:28px 0; text-align:center; color:var(--muted); font-size:13px; margin-top:40px; }
+  footer a { color:var(--muted); }
+  @media print { .copy, nav, .progress { display:none; } body { background:#fff; color:#000; } }
+
+  .calc { margin: 24px 0; }
+  .q { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:0 0 14px; border-left:4px solid var(--border); }
+  .q.answered { border-left-color:var(--accent); }
+  .q .meta { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px; }
+  .q .num { color:var(--accent); font-weight:800; font-size:13px; }
+  .q .area { font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#082f49; color:#7dd3fc; }
+  .q .wt { font-size:12px; color:var(--muted); }
+  .q legend, .q .qt { font-weight:600; margin:0 0 4px; }
+  .q .qh { color:var(--muted); font-size:13px; margin:0 0 10px; }
+  .opts { display:flex; gap:10px; flex-wrap:wrap; }
+  .opts label { display:inline-flex; align-items:center; gap:7px; border:1px solid #374151; border-radius:8px; padding:7px 14px; cursor:pointer; font-size:14px; font-weight:600; }
+  .opts input { accent-color:var(--accent); width:16px; height:16px; margin:0; }
+  .opts label:has(input:checked) { border-color:var(--accent); background:#082f49; }
+  fieldset.q { min-width:0; }
+  .result { background:var(--card); border:1px solid var(--accent); border-radius:14px; padding:26px; margin:28px 0; }
+  .result[hidden] { display:none; }
+  .scorebox { display:flex; gap:26px; align-items:center; flex-wrap:wrap; }
+  .bignum { font-size:64px; font-weight:800; line-height:1; letter-spacing:-0.03em; }
+  .bignum small { font-size:22px; color:var(--muted); font-weight:600; }
+  .tier { display:inline-block; font-size:14px; font-weight:800; padding:6px 14px; border-radius:999px; }
+  .tier-ok { background:#052e16; color:#86efac; }
+  .tier-warn { background:#3b2a05; color:#fcd34d; }
+  .tier-bad { background:#3f0d0d; color:#fca5a5; }
+  .bar { height:12px; background:#1f2937; border-radius:999px; overflow:hidden; margin:18px 0 6px; }
+  .bar > div { height:100%; width:0; background:var(--accent); transition:width .3s; }
+  .gap { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:14px 18px; margin:12px 0; }
+  .gap h4 { margin:0 0 6px; font-size:15px; }
+  .gap p { margin:0; font-size:14px; color:#d1d5db; }
+  .prio { display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px; margin-right:8px; }
+  .prio-h { background:#3f0d0d; color:#fca5a5; }
+  .prio-m { background:#3b2a05; color:#fcd34d; }
+  .prio-l { background:#082f49; color:#7dd3fc; }
+  textarea.summary { width:100%; min-height:260px; background:#0f172a; color:#e5e7eb; border:1px solid #1e293b; border-radius:8px; padding:14px; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .warnbox { color:#fcd34d; font-size:14px; }
+  @media print { .calc, .cta-row, .related, .pricing, .faq, #calc-actions, .opts { } body { background:#fff !important; color:#000 !important; } .result { border-color:#999; } textarea.summary { color:#000; background:#fff; } }
+  .early-cta { background:var(--card); border:1px solid var(--accent); border-radius:12px; padding:18px 22px; margin:24px 0; }
+  .early-cta p { margin:0 0 12px; }
+  .mid-cta { background:#0f172a; border:1px solid var(--accent); border-radius:12px; padding:20px 22px; margin:32px 0; }
+  .mid-cta h3 { margin-top:0; }
+  .checklist li.done label { color:var(--muted); text-decoration:line-through; }
+</style>
+<!-- PostHog analytics + TrustSheet funnel tracking (public project token) -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
+    api_host: 'https://us.i.posthog.com',
+    defaults: '2026-08-30',
+    person_profiles: 'identified_only',
+    capture_pageview: true,
+    capture_pageleave: true
+});
+</script>
+<script>
+/* TrustSheet funnel events. Privacy-first: only link href, product SKU, button label and page path are sent. */
+(function () {
+  function track(name, props) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props); } catch (e) {} }
+  document.addEventListener('click', function (ev) {
+    var el = ev.target;
+    if (el && el.nodeType !== 1) el = el.parentElement;
+    var a = el && el.closest ? el.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.href || a.getAttribute('href') || '';
+    var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return; }
+    if (u.hostname === 'mightybyte.gumroad.com') {
+      var m = u.pathname.match(/^\/l\/([^\/?#]+)/);
+      track('gumroad_cta_clicked', { href: u.href, sku: m ? m[1] : 'storefront', label: label, page: location.pathname });
+    } else if (u.origin === location.origin && /(^|\/)workbench\.html$/.test(u.pathname)) {
+      track('workbench_opened', { href: u.pathname, label: label, page: location.pathname });
+    }
+  }, true);
+})();
+</script>
+<!-- End PostHog -->
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./">Trust<span>Sheet</span></a>
+    <div class="nav-links">
+      <a href="workbench.html">Free Workbench</a>
+      <a href="soc2-readiness-score-calculator.html">SOC 2 Score Calculator</a>
+      <a href="./#guides">Free Guides</a>
+      <a href="./#trustsheet">Pricing</a>
+      <a href="./#suite">Full Suite</a>
+      <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a>
+    </div>
+  </nav>
+  <p class="crumbs"><a href="./">TrustSheet</a> &rsaquo; <a href="./#guides">Free Guides &amp; Checklists</a> &rsaquo; SOC 2 Type I &amp; Type II Evidence Checklist</p>
+  <section class="hero">
+    <div class="eyebrow">Free Guide &bull; SOC 2 Type I &amp; Type II &bull; Evidence Checklist</div>
+    <h1>SOC 2 Type I &amp; Type II Evidence Checklist</h1>
+    <p class="lead">A customer asked for your SOC 2 report. This guide explains what differs between a Type I and a Type II examination, lists the evidence artifacts auditors commonly ask for under the Trust Services Criteria, covers the delays that slow audits down, and shows how to assemble an organized evidence room with ordinary files and templates.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#checklist">Open the evidence checklist</a>
+      <a class="btn btn-ghost" href="soc2-readiness-score-calculator.html">Get your free SOC 2 readiness score</a>
+    </div>
+  </section>
+
+  <div class="early-cta" id="top-cta">
+    <p><strong>Skip the blank page.</strong> The SOC 2 Fast-Track Evidence &amp; Policy Pack gives you 62 editable operational templates (policies, registers, evidence records, checklists, procedures, playbooks and audit documents), a master gap assessment workbook and an offline readiness workbench. One-time purchase, runs offline.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/soc2-fast-track-solo">SOC 2 Fast-Track, Solo &amp; Startup &mdash; $149</a>
+      <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/soc2-fast-track-team">SOC 2 Fast-Track, Team, vCISO &amp; Agency &mdash; $349</a>
+    </div>
+  </div>
+
+  <div class="disclaimer"><strong>Important:</strong> This guide and checklist are operational readiness templates. They are not a CPA audit opinion, a SOC 2 attestation or report, or legal advice. SOC 2 examinations are performed by independent licensed CPA firms, which determine scope, evidence requests, testing and the examination outcome.</div>
+
+  <h2 id="type1-vs-type2">SOC 2 Type I vs Type II: what changes for evidence</h2>
+  <p>Both report types are based on the AICPA Trust Services Criteria. The Security category (the common criteria CC1&ndash;CC9) is required, and an organization can also include Availability, Confidentiality, Processing Integrity or Privacy. The main difference is what the auditor examines and over what time span.</p>
+  <div class="table-scroll">
+  <table class="data">
+    <thead><tr><th></th><th>SOC 2 Type I</th><th>SOC 2 Type II</th></tr></thead>
+    <tbody>
+      <tr><td>What is examined</td><td>Whether controls are suitably <strong>designed and implemented</strong></td><td>Design and implementation <strong>plus operating effectiveness</strong> of controls</td></tr>
+      <tr><td>Time span</td><td>A specific <strong>point in time</strong> (the as-of date)</td><td>A <strong>period of time</strong>, the observation window (often a few months for a first report and up to about 12 months later; agreed with the CPA firm)</td></tr>
+      <tr><td>Typical evidence</td><td>Approved policies, procedures, configuration settings, system description, and examples showing controls exist at the as-of date</td><td>Everything for Type I, plus recurring, dated records from across the window: access reviews, change approvals, scans, alert triage, training, restore tests, vendor reviews</td></tr>
+      <tr><td>Common preparation focus</td><td>Get controls designed, approved and documented by the as-of date</td><td>Keep controls operating consistently and keep dated evidence for every recurrence in the window</td></tr>
+      <tr><td>Typical buyer expectation</td><td>Often accepted as an early milestone</td><td>Often requested by enterprise customers because it covers operation over time</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>A practical way to plan is to treat Type I as the design baseline and Type II as the proof that the design keeps working. If a Type II report is the goal, agree the observation window with your CPA firm early and start collecting recurring evidence from the first day of that window. Evidence created after the fact is usually weaker than records generated as the control operated.</p>
+
+  <h2 id="checklist">Interactive SOC 2 evidence checklist</h2>
+  <p>Tick each item that is fully in place and evidenced today. Your ticks are saved only in this browser. Each item lists typical evidence artifacts; your auditor's request list and scope decide what is actually needed.</p>
+  <div class="progress" aria-hidden="true"><div id="progress-bar"></div></div>
+  <p class="score" id="progress-text" aria-live="polite">0 of 26 items checked</p>
+  <div id="checklist-items" class="ph-no-capture">
+  <h3>Governance &amp; people (CC1, CC2)</h3>
+  <ul class="checklist ph-no-capture">
+    <li><input type="checkbox" id="g1" /><label for="g1">Security policies are documented, approved by management, communicated to staff and reviewed at least annually.<span class="ev">Evidence: Policy documents with version history, approval records and dates; staff acknowledgement records.</span></label></li>
+    <li><input type="checkbox" id="g2" /><label for="g2">An organization chart and role descriptions show who is responsible for security and oversight.<span class="ev">Evidence: Org chart, role descriptions, and records of management or board security updates.</span></label></li>
+    <li><input type="checkbox" id="g3" /><label for="g3">Background checks are performed for new hires where permitted, and confidentiality or acceptable use agreements are signed.<span class="ev">Evidence: HR security procedure, onboarding records, signed agreements.</span></label></li>
+    <li><input type="checkbox" id="g4" /><label for="g4">Security awareness training is completed at onboarding and at least annually.<span class="ev">Evidence: Training materials and completion records with dates.</span></label></li>
+    <li><input type="checkbox" id="g5" /><label for="g5">Internal communication channels share security responsibilities, policies and incident reporting steps with staff.<span class="ev">Evidence: Policy portal or intranet screenshots, onboarding materials, announcements.</span></label></li>
+  </ul>
+  <h3>Risk assessment &amp; monitoring (CC3, CC4)</h3>
+  <ul class="checklist ph-no-capture">
+    <li><input type="checkbox" id="g6" /><label for="g6">A documented risk assessment covers security, fraud and significant changes, with results in a risk register.<span class="ev">Evidence: Risk assessment document, risk register with owners, likelihood, impact and treatment.</span></label></li>
+    <li><input type="checkbox" id="g7" /><label for="g7">Risks are reviewed at least annually and when significant changes occur.<span class="ev">Evidence: Review meeting notes, updated risk register versions.</span></label></li>
+    <li><input type="checkbox" id="g8" /><label for="g8">Controls are monitored or evaluated periodically, and deficiencies are tracked to resolution.<span class="ev">Evidence: Internal review or control testing records, corrective action log.</span></label></li>
+  </ul>
+  <h3>Control activities &amp; logical access (CC5, CC6)</h3>
+  <ul class="checklist ph-no-capture">
+    <li><input type="checkbox" id="g9" /><label for="g9">Control activities are defined in procedures that put policies into practice.<span class="ev">Evidence: Procedures for access reviews, vulnerability management, incident handling, backups and vendor onboarding.</span></label></li>
+    <li><input type="checkbox" id="g10" /><label for="g10">MFA is enforced for production systems, cloud consoles, the identity provider and code repositories.<span class="ev">Evidence: MFA configuration exports or screenshots, identity provider policy settings.</span></label></li>
+    <li><input type="checkbox" id="g11" /><label for="g11">Access is granted through documented requests and approvals based on least privilege and job role.<span class="ev">Evidence: Access request tickets with approvals, role or permission matrices.</span></label></li>
+    <li><input type="checkbox" id="g12" /><label for="g12">Access is removed promptly when people leave or change roles, using an offboarding checklist.<span class="ev">Evidence: Offboarding tickets, termination lists reconciled with active accounts, removal timestamps.</span></label></li>
+    <li><input type="checkbox" id="g13" /><label for="g13">User access reviews are performed on a defined schedule, with exceptions remediated.<span class="ev">Evidence: Access review records with reviewer sign-off and remediation evidence.</span></label></li>
+    <li><input type="checkbox" id="g14" /><label for="g14">Data is encrypted in transit and at rest, and encryption keys are managed and access-controlled.<span class="ev">Evidence: TLS configuration, encryption-at-rest settings, key management documentation.</span></label></li>
+    <li><input type="checkbox" id="g15" /><label for="g15">Endpoints are managed, with disk encryption, screen lock, updates and endpoint protection enforced.<span class="ev">Evidence: MDM or device management configuration, device compliance reports, asset inventory.</span></label></li>
+    <li><input type="checkbox" id="g16" /><label for="g16">Network boundaries are protected (firewalls, security groups) and production access is restricted.<span class="ev">Evidence: Firewall or security group rules, network diagrams, remote access configuration.</span></label></li>
+  </ul>
+  <h3>Operations, incidents &amp; change (CC7, CC8)</h3>
+  <ul class="checklist ph-no-capture">
+    <li><input type="checkbox" id="g17" /><label for="g17">Logs are collected centrally, retained, and monitored with alerts that are reviewed.<span class="ev">Evidence: Logging configuration, retention settings, alert rules, alert triage records.</span></label></li>
+    <li><input type="checkbox" id="g18" /><label for="g18">Vulnerability scans run regularly and findings are remediated within defined SLAs; penetration testing is performed periodically.<span class="ev">Evidence: Scan reports, remediation tickets, SLA definitions, penetration test report and fixes.</span></label></li>
+    <li><input type="checkbox" id="g19" /><label for="g19">An incident response plan defines roles, severity and communication, and has been exercised.<span class="ev">Evidence: Approved incident response plan, tabletop exercise record, incident log and post-incident reviews.</span></label></li>
+    <li><input type="checkbox" id="g20" /><label for="g20">Backups are automated and protected, restores are tested, and disaster recovery is tested.<span class="ev">Evidence: Backup configuration, backup job records, restore test records, DR test results.</span></label></li>
+    <li><input type="checkbox" id="g21" /><label for="g21">Production changes are tracked, tested, reviewed and approved before deployment.<span class="ev">Evidence: Change management procedure, pull request approvals, branch protection settings, deployment records.</span></label></li>
+    <li><input type="checkbox" id="g22" /><label for="g22">Emergency changes are documented and reviewed afterwards.<span class="ev">Evidence: Emergency change records and retrospective approvals.</span></label></li>
+  </ul>
+  <h3>Vendor risk, availability &amp; scope (CC9 and related criteria)</h3>
+  <ul class="checklist ph-no-capture">
+    <li><input type="checkbox" id="g23" /><label for="g23">Critical vendors and subprocessors are inventoried and their security is reviewed before onboarding and periodically.<span class="ev">Evidence: Vendor inventory, vendor SOC 2 reports or questionnaires, vendor review records.</span></label></li>
+    <li><input type="checkbox" id="g24" /><label for="g24">Business disruption risks are identified and mitigated, including dependencies on key vendors.<span class="ev">Evidence: Business continuity plan, vendor dependency notes, DR plan.</span></label></li>
+    <li><input type="checkbox" id="g25" /><label for="g25">Scope is defined: the system description, infrastructure, software, people, data and boundaries are documented, along with the Trust Services Categories in scope.<span class="ev">Evidence: System description draft, architecture and data flow diagrams, subservice organization list.</span></label></li>
+    <li><input type="checkbox" id="g26" /><label for="g26">Evidence is collected on a schedule with owners, dated records and a single organized evidence location.<span class="ev">Evidence: Evidence collection calendar, evidence request (PBC) list, evidence room index.</span></label></li>
+  </ul>
+  </div>
+  <div class="cta-row">
+    <button class="btn btn-ghost" type="button" id="reset-checklist">Reset checklist</button>
+    <button class="btn btn-ghost" type="button" id="print-checklist">Print / save as PDF</button>
+  </div>
+
+  <h2>Evidence artifacts by Trust Services Criteria</h2>
+  <p>The table below summarizes what each common criteria group is about and the artifacts auditors commonly ask to see. It is a preparation aid written in plain language, not AICPA text.</p>
+  <div class="table-scroll">
+  <table class="data">
+    <thead><tr><th>Criteria</th><th>Focus</th><th>Common evidence artifacts</th><th>Type II recurring evidence</th></tr></thead>
+    <tbody>
+      <tr><td><strong>CC1</strong></td><td>Control environment: integrity, oversight, structure, competence and accountability</td><td>Code of conduct, org chart, role descriptions, background check and confidentiality records, security responsibilities</td><td>Onboarding records for new hires, signed acknowledgements, oversight meeting notes</td></tr>
+      <tr><td><strong>CC2</strong></td><td>Communication and information</td><td>Policy communication records, training materials, internal announcements, external communication of commitments</td><td>Training completion records, policy acknowledgement records</td></tr>
+      <tr><td><strong>CC3</strong></td><td>Risk assessment</td><td>Risk assessment methodology, risk register, fraud risk considerations, change analysis</td><td>Annual or periodic risk review records, updated registers</td></tr>
+      <tr><td><strong>CC4</strong></td><td>Monitoring activities</td><td>Internal reviews, control evaluations, deficiency tracking</td><td>Periodic review results, corrective action log</td></tr>
+      <tr><td><strong>CC5</strong></td><td>Control activities</td><td>Procedures that implement policies, technology controls, segregation of duties</td><td>Procedure execution records, procedure review history</td></tr>
+      <tr><td><strong>CC6</strong></td><td>Logical and physical access controls</td><td>MFA settings, access request approvals, access listings, encryption settings, endpoint management, network rules</td><td>Quarterly access reviews, onboarding and offboarding tickets, access change records</td></tr>
+      <tr><td><strong>CC7</strong></td><td>System operations: monitoring, vulnerabilities, incidents, recovery</td><td>Logging and alert configuration, vulnerability scans, incident response plan, backup configuration</td><td>Alert triage records, scan reports and remediation, incident records, tabletop and restore tests</td></tr>
+      <tr><td><strong>CC8</strong></td><td>Change management</td><td>Change management procedure, branch protection, review and approval requirements</td><td>Sampled pull requests with approvals, deployment records, emergency change records</td></tr>
+      <tr><td><strong>CC9</strong></td><td>Risk mitigation, including vendor and business disruption risk</td><td>Vendor inventory, vendor reviews, business continuity and DR plans, insurance or risk transfer decisions</td><td>Vendor reviews during the period, BC/DR test results</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="mid-cta" id="mid-cta">
+    <h3>Get the templates behind this checklist</h3>
+    <p>The SOC 2 Fast-Track Evidence &amp; Policy Pack includes 24 policies, plans and standards, 13 registers and logs (including a risk register, quarterly user access review, vendor inventory and evidence request list), evidence records and checklists, procedures, a 30-60-90 day plan, a tabletop kit, an evidence collection calendar, and draft system description, management assertion and bridge letter documents.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/soc2-fast-track-solo">Get Solo &amp; Startup &mdash; $149</a>
+      <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/soc2-fast-track-team">Get Team, vCISO &amp; Agency &mdash; $349</a>
+      <a class="btn btn-ghost" href="soc2-readiness-score-calculator.html">Score my readiness first</a>
+    </div>
+  </div>
+
+  <h2>Common causes of SOC 2 audit delays</h2>
+  <ol class="steps">
+    <li><strong>Unclear scope.</strong> If the system boundary, in-scope products, subservice organizations or Trust Services Categories are not settled, evidence requests keep changing. Draft the system description early and confirm scope with the CPA firm.</li>
+    <li><strong>Policies that exist but are not approved or current.</strong> Drafts without approval dates, or policies overdue for review, lead to follow-up questions.</li>
+    <li><strong>Missing recurring evidence for Type II.</strong> Access reviews, change approvals or scans that were skipped or not recorded during the observation window are hard to recreate later.</li>
+    <li><strong>Offboarding gaps.</strong> Accounts that remain active after someone leaves are a frequent finding. Reconcile termination lists against active accounts.</li>
+    <li><strong>Evidence without dates or context.</strong> Screenshots without visible dates, system names or scope are difficult for auditors to rely on.</li>
+    <li><strong>Slow responses to evidence requests.</strong> Without an owner for each request, the evidence request list stalls.</li>
+    <li><strong>Unreviewed vendors.</strong> Critical vendors and subprocessors without a recorded security review create extra questions.</li>
+    <li><strong>Untested recovery.</strong> Backups that have never been restored, or a DR plan that has never been tested, leave availability controls without evidence.</li>
+  </ol>
+
+  <h2>How to assemble an auditor-ready evidence room</h2>
+  <p>An evidence room is simply an organized, access-controlled place where each control's evidence lives with a clear name, date and owner. You can build one with ordinary documents, spreadsheets and folders. A subscription GRC platform is one option, but it is not required to prepare for a SOC 2 examination, and a local-first setup keeps sensitive evidence on your own systems.</p>
+  <ol class="steps">
+    <li><strong>Define scope and the report type.</strong> Decide Type I, Type II or both, list in-scope systems and categories, and agree timing and the observation window with your CPA firm.</li>
+    <li><strong>Create a control-to-evidence map.</strong> For each control, list the evidence artifact, its owner, its frequency (one-time, monthly, quarterly, annual) and where it is stored.</li>
+    <li><strong>Use a consistent folder structure.</strong> For example, one folder per criteria group (CC1 to CC9), with subfolders by period for Type II evidence.</li>
+    <li><strong>Name files so they are self-describing.</strong> Include the control or criteria reference, the artifact and the date, such as <code>CC6_access-review_2026-Q4.xlsx</code>.</li>
+    <li><strong>Run an evidence collection calendar.</strong> Schedule recurring evidence collection so nothing is missed during the observation window.</li>
+    <li><strong>Track requests.</strong> Keep an evidence request (PBC) tracker with status, owner, due date and the file provided.</li>
+    <li><strong>Review evidence quality before sharing.</strong> Check that each item is dated, complete, covers the right period and matches what the policy says.</li>
+    <li><strong>Restrict access and keep a record.</strong> Limit who can view or change evidence and record what was shared with the auditor.</li>
+  </ol>
+
+  <h2>Where TrustSheet fits</h2>
+  <p>Even with a SOC 2 report, customers often send their own security questionnaires. The free <a href="workbench.html">TrustSheet Workbench</a> drafts questionnaire answers locally from the free 10-control sample library, with a citation on every answer. The <a href="soc2-security-questionnaire-answers.html">SOC 2 security questionnaire answers guide</a> explains how to keep those answers consistent with your controls. Before you start, the <a href="soc2-readiness-score-calculator.html">SOC 2 readiness score calculator</a> turns 15 Trust Services Criteria questions into a 0&ndash;100 score and a prioritized gap list.</p>
+
+  <h2 id="pricing">SOC 2 Fast-Track Evidence &amp; Policy Pack</h2>
+  <p class="muted">A local-first readiness toolkit for startups and teams preparing for a SOC 2 Type I or Type II examination. One-time purchase, instant download, runs 100% offline on your computer.</p>
+  <div class="pricing">
+      <div class="price-card featured">
+        <h3>SOC 2 Fast-Track Evidence &amp; Policy Pack</h3>
+        <p class="edition">Solo &amp; Startup edition</p>
+        <div class="price">$149 <span>one-time</span></div>
+        <ul class="feats"><li>62 editable operational templates (DOCX + Markdown; XLSX + CSV + Markdown for registers)</li><li>Master gap assessment workbook with formula-driven dashboard and gap register</li><li>Offline readiness workbench with 51 Trust Services Criteria control mappings</li><li>51-control library and sample filled assessment</li><li>License: one legal entity, internal use</li></ul>
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/soc2-fast-track-solo">Buy Solo &amp; Startup &mdash; $149</a>
+      </div>
+      <div class="price-card">
+        <h3>SOC 2 Fast-Track Evidence &amp; Policy Pack</h3>
+        <p class="edition">Team, vCISO &amp; Agency edition</p>
+        <div class="price">$349 <span>one-time</span></div>
+        <ul class="feats"><li>Everything in the Solo &amp; Startup edition</li><li>Multi-client license: unlimited internal seats and multiple client engagements</li><li>Client intake questionnaire and engagement scoping template</li><li>White-label client readiness report template</li><li>Multi-client engagement tracker, client evidence request tracker and agency delivery playbook</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/soc2-fast-track-team">Buy Team, vCISO &amp; Agency &mdash; $349</a>
+      </div>
+  </div>
+  <p class="note">Full storefront and catalog: <a href="https://mightybyte.gumroad.com">mightybyte.gumroad.com</a></p>
+
+  <div class="disclaimer"><strong>Reminder:</strong> The SOC 2 Fast-Track Evidence &amp; Policy Pack contains operational templates and offline tools for readiness preparation. It does not include a SOC 2 examination and does not certify, attest or guarantee any examination outcome. It is not a CPA audit opinion, a SOC 2 attestation, or legal, audit or compliance certification advice.</div>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>What is the difference between SOC 2 Type I and Type II evidence?</h3>
+      <p>Type I evidence shows that controls are suitably designed and implemented at a specific point in time, such as approved policies, configuration settings and the system description. Type II evidence also shows that controls operated effectively over a period, called the observation window, so it includes recurring, dated records such as access reviews, change approvals, scan reports, alert triage, training completions and restore tests from across that period.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How long is a SOC 2 Type II observation window?</h3>
+      <p>It varies by organization and is agreed with the CPA firm. First-time Type II examinations often use a shorter window, and later examinations commonly cover longer periods such as up to about 12 months. Confirm the window with your auditor before you start collecting recurring evidence.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What evidence do auditors typically request?</h3>
+      <p>Auditors typically provide an evidence request list (often called a PBC list). Common items include policies and approvals, access listings and reviews, onboarding and offboarding records, change tickets and pull request approvals, logging and alert records, vulnerability scans, incident response and tabletop records, backup and restore tests, vendor reviews, risk assessments and training records.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Do I need a GRC platform to prepare for SOC 2?</h3>
+      <p>No. Many teams organize evidence with ordinary documents, spreadsheets and a well-structured folder system, and use templates to keep policies and registers consistent. Automation platforms can help larger programs, but they are not a requirement for a SOC 2 examination.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does this checklist mean I am SOC 2 compliant?</h3>
+      <p>No. It is an operational readiness template to help you prepare. A SOC 2 report is issued by an independent licensed CPA firm after its examination. The checklist is not a CPA audit opinion, a SOC 2 attestation or legal advice.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is in the SOC 2 Fast-Track Evidence &amp; Policy Pack?</h3>
+      <p>The Solo &amp; Startup edition ($149, one-time) includes 62 editable operational templates, including policies, registers and logs, evidence records and checklists, procedures, playbooks and audit documents, plus a master gap assessment workbook, an offline readiness workbench with 51 Trust Services Criteria control mappings, a 51-control library and a sample filled assessment. The Team, vCISO &amp; Agency edition ($349, one-time) adds a multi-client license and client intake, scoping, tracking and white-label reporting templates.</p>
+    </div>
+  </section>
+
+  <h2>More Free Guides &amp; Tools</h2>
+  <div class="related">
+    <a href="soc2-readiness-score-calculator.html">SOC 2 Readiness Score Calculator &rarr;</a>
+    <a href="soc2-security-questionnaire-answers.html">SOC 2 Security Questionnaire Answers &rarr;</a>
+    <a href="iso-27001-vendor-security-questionnaire-answers.html">ISO 27001 Vendor Questionnaire Answers &rarr;</a>
+    <a href="vanta-drata-security-questionnaire-alternative.html">Vanta &amp; Drata Security Questionnaire Alternative &rarr;</a>
+    <a href="hipaa-vendor-security-questionnaire-checklist.html">HIPAA Vendor Questionnaire Checklist &rarr;</a>
+    <a href="cyber-insurance-score-calculator.html">Cyber Insurance Readiness Score Calculator &rarr;</a>
+    <a href="workbench.html">Free 10-Control Online Workbench &rarr;</a>
+  </div>
+  <footer>
+    &copy; 2026 TrustSheet. Local-first security questionnaire automation.
+    <br />TrustSheet drafts answers; a human must review them before submission. Not a certification, audit, or legal advice.<br />The SOC 2 evidence checklist and SOC 2 Fast-Track pack are operational templates, not a CPA audit opinion, SOC 2 attestation or legal advice.
+    <br /><a href="./">Home</a> &bull; <a href="workbench.html">Free Workbench</a> &bull; <a href="soc2-readiness-score-calculator.html">SOC 2 Score Calculator</a> &bull; <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a> &bull; <a href="https://mightybyte.gumroad.com">Gumroad Store</a>
+  </footer>
+</div>
+<script>
+(function () {
+  var boxes = Array.prototype.slice.call(document.querySelectorAll(".checklist input[type=checkbox]"));
+  var key = "ts-checklist:soc2-evidence:" + location.pathname;
+  function load() {
+    try {
+      var saved = JSON.parse(localStorage.getItem(key) || "{}");
+      boxes.forEach(function (b) { b.checked = !!saved[b.id]; });
+    } catch (e) {}
+  }
+  function update(persist) {
+    var n = 0, state = {};
+    boxes.forEach(function (b) {
+      if (b.checked) n++;
+      state[b.id] = b.checked;
+      if (b.parentElement) b.parentElement.classList.toggle("done", b.checked);
+    });
+    var bar = document.getElementById("progress-bar");
+    var txt = document.getElementById("progress-text");
+    if (bar) bar.style.width = (boxes.length ? Math.round(100 * n / boxes.length) : 0) + "%";
+    if (txt) txt.textContent = n + " of " + boxes.length + " items checked";
+    if (persist) { try { localStorage.setItem(key, JSON.stringify(state)); } catch (e) {} }
+  }
+  boxes.forEach(function (b) { b.addEventListener("change", function () { update(true); }); });
+  document.getElementById("reset-checklist").addEventListener("click", function () {
+    boxes.forEach(function (b) { b.checked = false; });
+    try { localStorage.removeItem(key); } catch (e) {}
+    update(false);
+  });
+  document.getElementById("print-checklist").addEventListener("click", function () { window.print(); });
+  load(); update(false);
+})();
+</script>
+</body>
+</html>
