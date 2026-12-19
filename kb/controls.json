@@ -1,0 +1,274 @@
+{
+  "name": "TrustSheet Open-Core Sample Control Library",
+  "version": "1.0.0",
+  "updated_at": "2026-12-18",
+  "frameworks_covered": [
+    "SOC 2 TSC",
+    "ISO/IEC 27001:2022",
+    "SIG Lite",
+    "CSA CAIQ v4",
+    "GDPR",
+    "CCPA/CPRA",
+    "EU AI Act Art. 50",
+    "OWASP LLM Top 10"
+  ],
+  "controls": [
+    {
+      "id": "TS-AC-01",
+      "domain": "Access Control",
+      "title": "Multi-Factor Authentication (MFA)",
+      "status": "Yes",
+      "liability_flag": false,
+      "answer": "[COMPANY_NAME] enforces phishing-resistant Multi-Factor Authentication (MFA/2FA via WebAuthn/FIDO2 or TOTP) for 100% of workforce access to production infrastructure, cloud consoles, source code repositories, and corporate identity providers. Customer accounts also support MFA.",
+      "frameworks": [
+        "SOC 2 CC6.1",
+        "ISO 27001 A.8.5",
+        "SIG Lite A.1",
+        "CAIQ IAM-14"
+      ],
+      "source_file": "policies/access-control-policy.md#mfa",
+      "owner_role": "VP Engineering",
+      "last_verified": "2026-12-01",
+      "keywords": [
+        "mfa",
+        "2fa",
+        "multi-factor",
+        "two-factor",
+        "authentication",
+        "totp",
+        "webauthn",
+        "fido2"
+      ]
+    },
+    {
+      "id": "TS-AC-02",
+      "domain": "Access Control",
+      "title": "Single Sign-On (SSO / SAML 2.0 / OIDC)",
+      "status": "Yes",
+      "liability_flag": false,
+      "answer": "[COMPANY_NAME] supports enterprise Single Sign-On (SSO) using SAML 2.0 and OpenID Connect (OIDC), compatible with Okta, Microsoft Entra ID, and Google Workspace, enabling centralized authentication and session enforcement.",
+      "frameworks": [
+        "SOC 2 CC6.1",
+        "ISO 27001 A.5.17",
+        "SIG Lite A.2",
+        "CAIQ IAM-09"
+      ],
+      "source_file": "policies/access-control-policy.md#sso",
+      "owner_role": "VP Engineering",
+      "last_verified": "2026-12-01",
+      "keywords": [
+        "sso",
+        "saml",
+        "oidc",
+        "single sign-on",
+        "okta",
+        "entra",
+        "identity provider"
+      ]
+    },
+    {
+      "id": "TS-AC-03",
+      "domain": "Access Control",
+      "title": "Role-Based Access Control (RBAC) & Least Privilege",
+      "status": "Yes",
+      "liability_flag": false,
+      "answer": "[COMPANY_NAME] enforces Role-Based Access Control (RBAC) and the principle of least privilege across both internal production systems and customer-facing workspaces. Production access requires formal approval and is reviewed quarterly.",
+      "frameworks": [
+        "SOC 2 CC6.3",
+        "ISO 27001 A.5.15",
+        "SIG Lite A.3",
+        "CAIQ IAM-05"
+      ],
+      "source_file": "policies/access-control-policy.md#rbac",
+      "owner_role": "Security Lead",
+      "last_verified": "2026-12-01",
+      "keywords": [
+        "rbac",
+        "role-based",
+        "least privilege",
+        "access review",
+        "quarterly",
+        "authorization",
+        "permissions"
+      ]
+    },
+    {
+      "id": "TS-AC-04",
+      "domain": "Access Control",
+      "title": "Employee Offboarding & Access Revocation",
+      "status": "Yes",
+      "liability_flag": false,
+      "answer": "Upon employee or contractor termination, [COMPANY_NAME] revokes all corporate IdP, VPN, cloud, and repository access within 24 hours (and immediately for involuntary terminations) via an automated offboarding checklist.",
+      "frameworks": [
+        "SOC 2 CC6.2",
+        "ISO 27001 A.5.18",
+        "SIG Lite A.4",
+        "CAIQ IAM-10"
+      ],
+      "source_file": "policies/access-control-policy.md#offboarding",
+      "owner_role": "IT / People Ops",
+      "last_verified": "2026-12-01",
+      "keywords": [
+        "offboarding",
+        "termination",
+        "revoke",
+        "deprovisioning",
+        "former employee",
+        "access removal"
+      ]
+    },
+    {
+      "id": "TS-AC-05",
+      "domain": "Access Control",
+      "title": "Password Policy & Credential Storage",
+      "status": "Yes",
+      "liability_flag": false,
+      "answer": "[COMPANY_NAME] enforces minimum 12-character passwords aligned with NIST SP 800-63B, blocks compromised passwords, requires corporate password managers for staff, and hashes stored user credentials using salted Argon2id or bcrypt.",
+      "frameworks": [
+        "SOC 2 CC6.1",
+        "ISO 27001 A.5.17",
+        "SIG Lite A.5",
+        "CAIQ IAM-12"
+      ],
+      "source_file": "policies/access-control-policy.md#passwords",
+      "owner_role": "VP Engineering",
+      "last_verified": "2026-12-01",
+      "keywords": [
+        "password",
+        "complexity",
+        "nist",
+        "bcrypt",
+        "argon2",
+        "hashing",
+        "credential"
+      ]
+    },
+    {
+      "id": "TS-AC-06",
+      "domain": "Access Control",
+      "title": "Privileged & Just-in-Time Production Access",
+      "status": "Yes",
+      "liability_flag": false,
+      "answer": "Standing administrative access to production databases is prohibited at [COMPANY_NAME]. Privileged sessions require time-bound Just-in-Time (JIT) elevation, MFA re-verification, and full session audit logging.",
+      "frameworks": [
+        "SOC 2 CC6.2",
+        "ISO 27001 A.8.2",
+        "SIG Lite A.6",
+        "CAIQ IAM-06"
+      ],
+      "source_file": "policies/access-control-policy.md#privileged",
+      "owner_role": "Security Lead",
+      "last_verified": "2026-12-01",
+      "keywords": [
+        "privileged",
+        "admin",
+        "root",
+        "jit",
+        "just-in-time",
+        "production database",
+        "elevated"
+      ]
+    },
+    {
+      "id": "TS-DP-01",
+      "domain": "Data Protection",
+      "title": "Encryption in Transit (TLS 1.2 / TLS 1.3)",
+      "status": "Yes",
+      "liability_flag": false,
+      "answer": "All customer data transmitted over public and internal networks at [COMPANY_NAME] is encrypted in transit using TLS 1.2+ (preferring TLS 1.3) with strong cipher suites and HSTS enabled. Legacy SSL and TLS 1.0/1.1 protocols are disabled.",
+      "frameworks": [
+        "SOC 2 CC6.7",
+        "ISO 27001 A.8.24",
+        "SIG Lite D.1",
+        "CAIQ CEK-03"
+      ],
+      "source_file": "policies/cryptography-policy.md#transit",
+      "owner_role": "VP Engineering",
+      "last_verified": "2026-12-01",
+      "keywords": [
+        "tls",
+        "https",
+        "in transit",
+        "encryption in transit",
+        "ssl",
+        "hsts",
+        "cipher"
+      ]
+    },
+    {
+      "id": "TS-DP-02",
+      "domain": "Data Protection",
+      "title": "Encryption at Rest (AES-256)",
+      "status": "Yes",
+      "liability_flag": false,
+      "answer": "All customer data stored in primary databases, object storage, search indices, and backups is encrypted at rest using AES-256 encryption managed via cloud Hardware Security Module (HSM)-backed KMS.",
+      "frameworks": [
+        "SOC 2 CC6.1",
+        "ISO 27001 A.8.24",
+        "SIG Lite D.2",
+        "CAIQ CEK-03"
+      ],
+      "source_file": "policies/cryptography-policy.md#at-rest",
+      "owner_role": "VP Engineering",
+      "last_verified": "2026-12-01",
+      "keywords": [
+        "at rest",
+        "aes-256",
+        "aes",
+        "encryption at rest",
+        "database encryption",
+        "disk encryption",
+        "storage"
+      ]
+    },
+    {
+      "id": "TS-DP-03",
+      "domain": "Data Protection",
+      "title": "Cryptographic Key Management & Rotation",
+      "status": "Yes",
+      "liability_flag": false,
+      "answer": "[COMPANY_NAME] manages encryption keys through cloud KMS with strict IAM separation between key administrators and data users. Master encryption keys are rotated automatically at least annually.",
+      "frameworks": [
+        "SOC 2 CC6.1",
+        "ISO 27001 A.8.24",
+        "SIG Lite D.3",
+        "CAIQ CEK-08"
+      ],
+      "source_file": "policies/cryptography-policy.md#kms",
+      "owner_role": "Security Lead",
+      "last_verified": "2026-12-01",
+      "keywords": [
+        "kms",
+        "key management",
+        "key rotation",
+        "hsm",
+        "cryptographic keys"
+      ]
+    },
+    {
+      "id": "TS-DP-04",
+      "domain": "Data Protection",
+      "title": "Data Classification & Tenant Isolation",
+      "status": "Yes",
+      "liability_flag": false,
+      "answer": "[COMPANY_NAME] classifies data into Public, Internal, Confidential, and Restricted tiers. Customer data is classified as Confidential and strictly logically isolated per tenant using unique tenant identifiers enforced at the application and database query layers.",
+      "frameworks": [
+        "SOC 2 C1.1",
+        "ISO 27001 A.5.12",
+        "SIG Lite D.4",
+        "CAIQ DSP-04"
+      ],
+      "source_file": "policies/data-classification-policy.md",
+      "owner_role": "Security Lead",
+      "last_verified": "2026-12-01",
+      "keywords": [
+        "classification",
+        "tenant isolation",
+        "multi-tenant",
+        "segregation",
+        "customer data"
+      ]
+    }
+  ],
+  "edition": "Open-Core Sample (10 of 60 Controls)"
+}
