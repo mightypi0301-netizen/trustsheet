@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mightypi0301-netizen.github.io/trustsheet/sitemap.xml

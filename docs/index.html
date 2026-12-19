@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TrustSheet — Local-First Security Questionnaire Automation &amp; Compliance Suite</title>
+<meta name="description" content="Draft SIG Lite, CAIQ, SOC 2 and ISO 27001 security questionnaire answers 100% locally with provenance citations. Try the free 10-control open-core workbench, or get the full Compliance &amp; Cyber Readiness Suite." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://mightypi0301-netizen.github.io/trustsheet/" />
+<meta property="og:title" content="TrustSheet — Local-First Security Questionnaire Automation" />
+<meta property="og:description" content="Answer enterprise security questionnaires offline with mandatory provenance citations and review flags. Free 10-control open-core edition on GitHub." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mightypi0301-netizen.github.io/trustsheet/" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="TrustSheet — Local-First Security Questionnaire Automation" />
+<meta name="twitter:description" content="Answer enterprise security questionnaires offline with provenance citations. Free 10-control open-core edition." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TrustSheet",
+  "url": "https://mightypi0301-netizen.github.io/trustsheet/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "macOS, Windows, Linux, Any Modern Browser",
+  "description": "Local-first enterprise security questionnaire automation CLI and offline browser workbench with provenance citations, mapped to SOC 2, ISO 27001, SIG Lite, CAIQ v4, GDPR and EU AI Act Art. 50.",
+  "offers": [
+    {"@type": "Offer", "name": "Open Core (10-control sample)", "price": "0", "priceCurrency": "USD", "url": "https://github.com/mightypi0301-netizen/trustsheet"},
+    {"@type": "Offer", "name": "Solo Pro", "price": "79.00", "priceCurrency": "USD", "url": "https://mightybyte.gumroad.com/l/trustsheet-solo-pro"},
+    {"@type": "Offer", "name": "Team & Agency", "price": "249.00", "priceCurrency": "USD", "url": "https://mightybyte.gumroad.com/l/trustsheet-team-agency"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Does TrustSheet upload my buyer's questionnaire to the cloud or an LLM?", "acceptedAnswer": {"@type": "Answer", "text": "No. Both the Node.js CLI and the standalone Browser Workbench run 100% locally on your machine with zero external network calls and no API keys."}},
+    {"@type": "Question", "name": "What is free in the open-core edition?", "acceptedAnswer": {"@type": "Answer", "text": "The open-core edition on GitHub includes the full CLI, the offline browser workbench, and a 10-control sample library covering access control and data protection. The paid editions add the full 60-control provenance library across 10 security domains."}},
+    {"@type": "Question", "name": "What if my customer sends an Excel (.xlsx) questionnaire?", "acceptedAnswer": {"@type": "Answer", "text": "Export the questionnaire sheet to CSV from Excel or Google Sheets, run TrustSheet locally, and import the completed CSV back into Excel with provenance notes and a printable HTML audit report."}},
+    {"@type": "Question", "name": "Is the Cyber Insurance Readiness Kit an insurance policy?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a readiness and application-preparation toolkit of templates and checklists. It is not insurance, a broker service, or legal advice."}}
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f9fafb; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+  a { color:var(--accent); }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 24px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); gap:16px; flex-wrap:wrap; }
+  .nav-links { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .nav-links a { color:#d1d5db; text-decoration:none; font-size:14px; font-weight:600; }
+  .logo { font-weight:800; font-size:20px; letter-spacing:-0.02em; text-decoration:none; color:var(--text); }
+  .logo span { color:var(--accent); }
+  .hero { padding:64px 0 48px; text-align:center; }
+  .eyebrow { display:inline-block; background:#082f49; color:#7dd3fc; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; margin-bottom:18px; }
+  h1 { font-size:clamp(30px,5vw,44px); line-height:1.12; margin:0 auto 18px; max-width:840px; letter-spacing:-0.03em; }
+  h2 { font-size:clamp(22px,3.4vw,28px); letter-spacing:-0.01em; }
+  .lead { font-size:18px; color:var(--muted); max-width:700px; margin:0 auto 32px; }
+  .cta-row { display:flex; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:8px; font-weight:700; text-decoration:none; font-size:15px; text-align:center; }
+  .btn-primary { background:var(--accent); color:#0b1120; }
+  .btn-ghost { border:1px solid #374151; color:var(--text); }
+  .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; margin:32px 0 48px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:22px; display:flex; flex-direction:column; }
+  .card h3 { margin:0 0 8px; font-size:17px; }
+  .card p { margin:0 0 14px; color:var(--muted); font-size:14px; }
+  .card .btn { margin-top:auto; }
+  .preview { background:#0f172a; border:1px solid #1e293b; border-radius:12px; padding:24px; margin:24px 0 48px; }
+  .preview-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:14px; font-size:13px; }
+  .preview-box { background:#111827; border:1px solid var(--border); border-radius:8px; padding:14px; }
+  .preview-box strong { display:block; color:var(--accent); font-size:11px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px; }
+  .table-scroll { overflow-x:auto; }
+  .compare { width:100%; border-collapse:collapse; margin:20px 0 48px; font-size:14px; min-width:560px; }
+  .compare th, .compare td { padding:12px 14px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top; }
+  .compare th { color:var(--muted); }
+  .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; margin:24px 0 20px; }
+  .price-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; flex-direction:column; }
+  .price-card.featured { border-color:var(--accent); }
+  .price-card h3 { margin:0; font-size:17px; }
+  .edition { color:var(--muted); font-size:13px; margin:2px 0 0; }
+  .price { font-size:34px; font-weight:800; margin:10px 0 6px; }
+  .price span { font-size:14px; color:var(--muted); font-weight:400; }
+  ul.feats { list-style:none; padding:0; margin:8px 0 20px; }
+  ul.feats li { margin:6px 0; font-size:14px; color:#d1d5db; }
+  ul.feats li::before { content:"✓ "; color:var(--ok); font-weight:700; }
+  .price-card .btn { margin-top:auto; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#052e16; color:#86efac; margin-bottom:8px; align-self:flex-start; }
+  .note { color:var(--muted); font-size:13px; }
+  .faq { margin:48px 0 56px; }
+  .faq-item { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 22px; margin-bottom:12px; }
+  .faq-item h3 { margin:0 0 6px; font-size:15px; }
+  .faq-item p { margin:0; font-size:14px; color:var(--muted); }
+  section { scroll-margin-top:16px; }
+  footer { border-top:1px solid var(--border); padding:28px 0; text-align:center; color:var(--muted); font-size:13px; }
+  footer a { color:var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./">Trust<span>Sheet</span></a>
+    <div class="nav-links">
+      <a href="workbench.html">Free Workbench</a>
+      <a href="#trustsheet">TrustSheet Pricing</a>
+      <a href="#suite">Full Suite</a>
+      <a href="conveyor-alternative.html">Conveyor Alternative</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow">100% Local-First &bull; Zero Cloud Uploads &bull; One-Time Licenses</div>
+    <h1>Answer Enterprise Security Questionnaires Locally, With a Citation on Every Answer</h1>
+    <p class="lead">TrustSheet drafts SIG Lite, CAIQ, VSAQ, SOC 2 / ISO 27001 vendor questionnaires and custom security reviews on your own machine, citing the control, source policy and framework mapping behind every suggestion. Try the free 10-control open-core edition right in your browser.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="workbench.html">Try the Free 10-Control Workbench</a>
+      <a class="btn btn-ghost" href="https://github.com/mightypi0301-netizen/trustsheet">Get the Open-Core CLI on GitHub</a>
+      <a class="btn btn-ghost" href="#suite">See All 8 Products</a>
+    </div>
+  </section>
+
+  <section class="grid3">
+    <div class="card">
+      <h3>1. Provenance on Every Answer</h3>
+      <p>Each suggested answer cites its control ID, source policy file, framework mappings (SOC 2, ISO 27001, SIG Lite, CAIQ, GDPR, EU AI Act Art. 50) and last-verified date.</p>
+    </div>
+    <div class="card">
+      <h3>2. No Guessing</h3>
+      <p>High-liability claims are flagged <code>NEEDS_REVIEW</code>. Questions with no good match are left <code>UNMATCHED_MANUAL_REQUIRED</code> for a human instead of being invented.</p>
+    </div>
+    <div class="card">
+      <h3>3. Runs 100% Offline</h3>
+      <p>A zero-dependency Node.js 18+ CLI plus a single-file browser workbench. Confidential buyer questionnaires never leave your laptop. No API keys, no LLM calls.</p>
+    </div>
+  </section>
+
+  <section id="preview" class="preview">
+    <h2 style="margin:0 0 6px;">What a Filled Row Looks Like</h2>
+    <p style="margin:0;color:var(--muted);font-size:14px;">Example from the free open-core sample library (<code>kb/controls.json</code>).</p>
+    <div class="preview-grid">
+      <div class="preview-box">
+        <strong>Buyer Question (SIG Lite)</strong>
+        "Do you enforce Multi-Factor Authentication (MFA / 2FA) for all workforce access to production systems?"
+      </div>
+      <div class="preview-box">
+        <strong>Drafted Response</strong>
+        "[Company] enforces phishing-resistant Multi-Factor Authentication (MFA/2FA via WebAuthn/FIDO2 or TOTP) for 100% of workforce access to production infrastructure, cloud consoles, source code repositories, and corporate identity providers."
+      </div>
+      <div class="preview-box">
+        <strong>Provenance</strong>
+        Control <code>TS-AC-01</code> &bull; Multi-Factor Authentication (MFA) &bull; SOC 2 CC6.1 / ISO 27001 A.8.5 / SIG Lite A.1 &bull; Source: <code>policies/access-control-policy.md#mfa</code> &bull; Last verified 2026-12-01
+      </div>
+    </div>
+  </section>
+
+  <section id="comparison">
+    <h2>Open Core vs. Paid Editions</h2>
+    <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th></th><th>Open Core (free)</th><th>Solo Pro ($79)</th><th>Team &amp; Agency ($249)</th></tr></thead>
+      <tbody>
+        <tr><td>Node.js CLI + offline browser workbench</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Provenance citations + review guardrails</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>CSV + HTML audit report export</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><td>Control library</td><td>10-control sample (access control, data protection)</td><td>Full 60-control library across 10 security domains</td><td>Full 60-control library across 10 security domains</td></tr>
+        <tr><td>License</td><td>Evaluation sample license</td><td>Commercial, single company</td><td>Team / agency, multiple seats and clients</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:-32px;margin-bottom:48px;">Comparing against enterprise trust portals? Read the <a href="conveyor-alternative.html">Conveyor alternative breakdown</a>.</p>
+  </section>
+
+  <section id="trustsheet">
+    <h2 style="text-align:center;">TrustSheet Pricing</h2>
+    <div class="pricing">
+      <div class="price-card">
+        <span class="tag">FREE</span>
+        <h3>Open Core</h3>
+        <p class="edition">CLI, workbench, 10-control sample</p>
+        <div class="price">$0</div>
+        <ul class="feats"><li>Full CLI and workbench source</li><li>10-control sample library</li><li>Runs offline, zero dependencies</li></ul>
+        <a class="btn btn-ghost" href="workbench.html">Open Free Workbench</a>
+      </div>
+      <div class="price-card featured">
+        <h3>Solo Pro</h3>
+        <p class="edition">For founders, CTOs and small B2B SaaS teams</p>
+        <div class="price">$79 <span>one-time</span></div>
+        <ul class="feats"><li>Full 60-control provenance library</li><li>CLI + offline browser workbench</li><li>Commercial license for 1 company</li></ul>
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/trustsheet-solo-pro">Buy Solo Pro — $79</a>
+      </div>
+      <div class="price-card">
+        <h3>Team &amp; Agency</h3>
+        <p class="edition">For vCISOs, dev agencies and multi-product teams</p>
+        <div class="price">$249 <span>one-time</span></div>
+        <ul class="feats"><li>Everything in Solo Pro</li><li>Multiple seats and client questionnaires</li><li>Team / agency license</li></ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/trustsheet-team-agency">Buy Team &amp; Agency — $249</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="suite" style="margin-top:48px;">
+    <h2 style="text-align:center;">Complete Compliance &amp; Cyber Readiness Suite</h2>
+    <p class="lead" style="text-align:center;">TrustSheet plus two companion toolkits, available individually or as discounted bundles. All one-time purchases, delivered by Gumroad.</p>
+    <div class="pricing">
+      <div class="price-card">
+        <h3>Cyber Insurance Readiness &amp; Application Kit</h3>
+        <p class="edition">Solo &amp; Startup edition</p>
+        <div class="price">$99 <span>one-time</span></div>
+        <p class="note">Templates and checklists to prepare for cyber insurance applications. Not an insurance policy or broker service.</p>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/cyber-insurance-readiness-solo">Buy Solo Kit — $99</a>
+      </div>
+      <div class="price-card">
+        <h3>Cyber Insurance Readiness &amp; Application Kit</h3>
+        <p class="edition">Team, vCISO &amp; Agency edition</p>
+        <div class="price">$249 <span>one-time</span></div>
+        <p class="note">The Team edition for advisors preparing applications for multiple clients.</p>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/cyber-insurance-readiness-team">Buy Team Kit — $249</a>
+      </div>
+      <div class="price-card">
+        <h3>EU AI Act Compliance Starter Kit</h3>
+        <p class="edition">Solo &amp; Startup edition</p>
+        <div class="price">$99 <span>one-time</span></div>
+        <p class="note">Starter templates for EU AI Act readiness, including transparency obligations. Not legal advice.</p>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/eu-ai-act-starter-solo">Buy Solo Kit — $99</a>
+      </div>
+      <div class="price-card">
+        <h3>EU AI Act Compliance Starter Kit</h3>
+        <p class="edition">Team &amp; Consultancy edition</p>
+        <div class="price">$249 <span>one-time</span></div>
+        <p class="note">The Team edition for consultancies working across multiple clients.</p>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/eu-ai-act-starter-team">Buy Team Kit — $249</a>
+      </div>
+    </div>
+
+    <div class="pricing">
+      <div class="price-card featured">
+        <span class="tag">BUNDLE &amp; SAVE</span>
+        <h3>Complete Suite — Solo Bundle</h3>
+        <p class="edition">TrustSheet Solo Pro + Cyber Insurance Solo Kit + EU AI Act Solo Kit</p>
+        <div class="price">$199 <span>one-time (vs $277 separately)</span></div>
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/compliance-suite-solo">Buy Solo Bundle — $199</a>
+      </div>
+      <div class="price-card featured">
+        <span class="tag">BUNDLE &amp; SAVE</span>
+        <h3>Complete Suite — Team &amp; Agency Bundle</h3>
+        <p class="edition">TrustSheet Team &amp; Agency + Cyber Insurance Team Kit + EU AI Act Team Kit</p>
+        <div class="price">$499 <span>one-time (vs $747 separately)</span></div>
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/compliance-suite-team">Buy Team Bundle — $499</a>
+      </div>
+    </div>
+    <p class="note" style="text-align:center;">Full storefront and catalog: <a href="https://mightybyte.gumroad.com">mightybyte.gumroad.com</a></p>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2 style="margin-bottom:18px;">Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>Does TrustSheet upload my buyer's questionnaire to the cloud or an LLM?</h3>
+      <p>No. Both the Node.js CLI and the standalone browser workbench run 100% locally on your laptop, with zero network requests and no API keys.</p>
+    </div>
+    <div class="faq-item">
+      <h3>What is included in the free open-core edition?</h3>
+      <p>The full CLI, the offline browser workbench, and a 10-control sample library covering access control and data protection. Paid editions add the full 60-control provenance library.</p>
+    </div>
+    <div class="faq-item">
+      <h3>How do I handle Excel (.xlsx) questionnaires?</h3>
+      <p>Save the questionnaire tab as CSV, run TrustSheet locally (CLI or drag-and-drop in the browser workbench), review any <code>NEEDS_REVIEW</code> rows, and export the filled CSV plus an HTML provenance audit report.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Is the Cyber Insurance Readiness Kit an insurance policy?</h3>
+      <p>No. It is a readiness and application-preparation toolkit. It is not insurance, a broker service, or legal advice.</p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 TrustSheet. Local-first security questionnaire automation.
+    <br />TrustSheet drafts answers; a human must review them before submission. Not a certification, audit, or legal advice.
+    <br /><a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a> &bull; <a href="workbench.html">Free Workbench</a> &bull; <a href="https://mightybyte.gumroad.com">Gumroad Store</a>
+  </footer>
+</div>
+</body>
+</html>
