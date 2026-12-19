@@ -4,6 +4,45 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>TrustSheet Workbench — 100% Local Security Questionnaire Auto-Filler</title>
+<meta name="description" content="Free local security questionnaire workbench: load a CSV or the SIG Lite demo, auto-fill from a 10-control sample library, and export. Nothing is uploaded." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://mightypi0301-netizen.github.io/trustsheet/workbench.html" />
+<meta property="og:title" content="TrustSheet Workbench — 100% Local Security Questionnaire Auto-Filler" />
+<meta property="og:description" content="Free local security questionnaire workbench: load a CSV or the SIG Lite demo, auto-fill from a 10-control sample library, and export. Nothing is uploaded." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mightypi0301-netizen.github.io/trustsheet/workbench.html" />
+<meta property="og:site_name" content="TrustSheet" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="TrustSheet Workbench — 100% Local Security Questionnaire Auto-Filler" />
+<meta name="twitter:description" content="Free local security questionnaire workbench: load a CSV or the SIG Lite demo, auto-fill from a 10-control sample library, and export. Nothing is uploaded." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "TrustSheet Workbench",
+  "url": "https://mightypi0301-netizen.github.io/trustsheet/workbench.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Any Modern Browser",
+  "description": "Free local security questionnaire workbench: load a CSV or the SIG Lite demo, auto-fill from a 10-control sample library, and export. Nothing is uploaded.",
+  "isAccessibleForFree": true,
+  "offers": [
+    {"@type": "Offer", "name": "Open Core (10-control sample)", "price": "0", "priceCurrency": "USD", "url": "https://mightypi0301-netizen.github.io/trustsheet/workbench.html"},
+    {"@type": "Offer", "name": "Solo Pro", "price": "79.00", "priceCurrency": "USD", "url": "https://mightybyte.gumroad.com/l/trustsheet-solo-pro"},
+    {"@type": "Offer", "name": "Team & Agency", "price": "249.00", "priceCurrency": "USD", "url": "https://mightybyte.gumroad.com/l/trustsheet-team-agency"}
+  ],
+  "publisher": {"@type": "Organization", "name": "TrustSheet", "url": "https://mightypi0301-netizen.github.io/trustsheet/"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "TrustSheet", "item": "https://mightypi0301-netizen.github.io/trustsheet/"},
+    {"@type": "ListItem", "position": 2, "name": "Free Workbench", "item": "https://mightypi0301-netizen.github.io/trustsheet/workbench.html"}
+  ]
+}
+</script>
 <style>
   :root { --bg:#0f172a; --card:#1e293b; --muted:#94a3b8; --text:#f8fafc; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; --border:#334155; }
   * { box-sizing: border-box; }
@@ -33,6 +72,27 @@
   .AUTO_FILLED { background:#14532d; color:#86efac; }
   .NEEDS_REVIEW { background:#78350f; color:#fde68a; }
   .UNMATCHED_MANUAL_REQUIRED { background:#7f1d1d; color:#fca5a5; }
+  a { color:var(--accent); }
+  .site-nav { max-width:1280px; margin:0 auto; padding:14px 24px 0; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .site-nav .logo { font-weight:800; font-size:18px; text-decoration:none; color:var(--text); letter-spacing:-0.02em; }
+  .site-nav .logo span { color:var(--accent); }
+  .site-nav .nav-links { display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .site-nav .nav-links a { color:#cbd5e1; text-decoration:none; font-size:13px; font-weight:600; }
+  .site-nav .nav-links a:hover { color:var(--accent); }
+  header { border-bottom:1px solid var(--border); }
+  .upgrade-bar { max-width:1280px; margin:18px auto 0; padding:12px 18px; background:#0b2540; border:1px solid #0c4a6e; border-radius:10px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; font-size:13.5px; }
+  .upgrade-bar p { margin:0; color:#e0f2fe; flex:1 1 320px; }
+  .upgrade-bar .cta-row, .upgrade-card .cta-row { display:flex; gap:8px; flex-wrap:wrap; }
+  .cta-btn { display:inline-block; padding:8px 14px; border-radius:6px; font-weight:700; font-size:13px; text-decoration:none; white-space:nowrap; }
+  .cta-btn.primary { background:var(--accent); color:#0f172a; }
+  .cta-btn.ghost { border:1px solid #475569; color:var(--text); background:transparent; }
+  .upgrade-card { margin:20px 0 0; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 22px; }
+  .upgrade-card h2 { margin:0 0 8px; font-size:17px; }
+  .upgrade-card p { margin:0 0 14px; color:var(--muted); font-size:13.5px; }
+  .site-footer { max-width:1280px; margin:32px auto 0; padding:22px 24px 32px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:12.5px; }
+  .site-footer a { color:var(--muted); }
+  @media (max-width: 900px) { .controls { grid-template-columns:1fr 1fr; } }
+  @media (max-width: 600px) { .controls { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(2,1fr); } main { padding:16px; } .upgrade-bar { margin:14px 16px 0; } }
 </style>
 <!-- PostHog analytics + TrustSheet funnel tracking (public project token) -->
 <script>
@@ -65,19 +125,20 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
       track('workbench_opened', { href: u.pathname, label: label, page: location.pathname });
     }
   }, true);
-  function bindDemo() {
-    var demoBtn = document.getElementById('demoBtn');
-    if (demoBtn) demoBtn.addEventListener('click', function () {
-      // Only the built-in sample run is tracked; uploaded/pasted questionnaire content and the company field are never sent.
-      track('workbench_autofill_run', { source: 'sample_demo', page: location.pathname });
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bindDemo); else bindDemo();
 })();
 </script>
 <!-- End PostHog -->
 </head>
 <body>
+<nav class="site-nav" aria-label="TrustSheet site">
+  <a class="logo" href="index.html">Trust<span>Sheet</span></a>
+  <div class="nav-links">
+    <a href="index.html">&larr; Home</a>
+    <a href="cyber-insurance-score-calculator.html">Score Calculator</a>
+    <a href="vanta-drata-security-questionnaire-alternative.html">Vanta &amp; Drata Alternative</a>
+    <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a>
+  </div>
+</nav>
 <header>
   <div>
     <h1>TrustSheet Local Workbench <span style="color:#94a3b8;font-weight:400;font-size:14px;">v1.0.0</span></h1>
@@ -85,15 +146,22 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
   </div>
   <span class="pill">100% Offline &bull; Zero Cloud Upload</span>
 </header>
+<aside class="upgrade-bar" aria-label="Upgrade to the full TrustSheet library">
+  <p><strong>Using the free 10-control sample.</strong> Unlock the full 60-control provenance library with TrustSheet &mdash; one-time purchase, still 100% local.</p>
+  <div class="cta-row">
+    <a class="cta-btn primary" href="https://mightybyte.gumroad.com/l/trustsheet-solo-pro">Solo Pro &mdash; $79</a>
+    <a class="cta-btn ghost" href="https://mightybyte.gumroad.com/l/trustsheet-team-agency">Team &amp; Agency &mdash; $249</a>
+  </div>
+</aside>
 <main>
-  <div class="controls">
+  <div class="controls ph-no-capture">
     <div>
       <label for="company">Your Company Name</label>
-      <input id="company" type="text" value="Acme Cloud Inc." placeholder="e.g. Acme Cloud Inc." />
+      <input id="company" class="ph-no-capture" type="text" value="Acme Cloud Inc." placeholder="e.g. Acme Cloud Inc." />
     </div>
     <div>
       <label for="csvFile">Upload Buyer Questionnaire (.csv)</label>
-      <input id="csvFile" type="file" accept=".csv,text/csv" />
+      <input id="csvFile" class="ph-no-capture" type="file" accept=".csv,text/csv" />
     </div>
     <button id="demoBtn" class="btn-secondary">Load 20-Q SIG Lite Demo</button>
     <div style="display:flex;gap:8px;">
@@ -102,7 +170,7 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
     </div>
   </div>
 
-  <div class="kpis" id="kpis" style="display:none;">
+  <div class="kpis ph-no-capture" id="kpis" style="display:none;">
     <div class="kpi"><div class="v" id="kTotal">0</div><div class="l">Total Questions</div></div>
     <div class="kpi"><div class="v" id="kCov">0%</div><div class="l">KB Coverage</div></div>
     <div class="kpi"><div class="v" id="kAuto">0</div><div class="l">Auto-Filled</div></div>
@@ -110,8 +178,8 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
     <div class="kpi"><div class="v" id="kUnm">0</div><div class="l">Unmatched (Manual)</div></div>
   </div>
 
-  <div class="table-wrap" id="resultsWrap" style="display:none;">
-    <table>
+  <div class="table-wrap ph-no-capture" id="resultsWrap" style="display:none;">
+    <table class="ph-no-capture">
       <thead>
         <tr>
           <th style="width:10%">ID / Domain</th>
@@ -124,7 +192,22 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
       <tbody id="tbody"></tbody>
     </table>
   </div>
+
+  <section class="upgrade-card" aria-labelledby="upgradeTitle">
+    <h2 id="upgradeTitle">Need more coverage than the 10-control sample?</h2>
+    <p>This free workbench matches questions against the open-core sample (access control and data protection). Questions outside those areas are flagged <code style="color:#fca5a5">UNMATCHED_MANUAL_REQUIRED</code> for manual answers. Paid TrustSheet editions add the full 60-control provenance library across 10 security domains, and every edition stays 100% local.</p>
+    <div class="cta-row">
+      <a class="cta-btn primary" href="https://mightybyte.gumroad.com/l/trustsheet-solo-pro">Get TrustSheet Solo Pro &mdash; $79 One-Time</a>
+      <a class="cta-btn ghost" href="https://mightybyte.gumroad.com/l/trustsheet-team-agency">Team &amp; Agency &mdash; $249 One-Time</a>
+      <a class="cta-btn ghost" href="https://mightybyte.gumroad.com/l/compliance-suite-solo">Complete Compliance Suite, Solo &mdash; $199</a>
+    </div>
+  </section>
 </main>
+<footer class="site-footer">
+  &copy; 2026 TrustSheet. Local-first security questionnaire automation.
+  <br />TrustSheet drafts answers; a human must review them before submission. Not a certification, audit, or legal advice.
+  <br /><a href="index.html">Home</a> &bull; <a href="cyber-insurance-score-calculator.html">Score Calculator</a> &bull; <a href="conveyor-alternative.html">Conveyor Alternative</a> &bull; <a href="sig-lite-questionnaire-template.html">SIG Lite Template</a> &bull; <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a> &bull; <a href="https://mightybyte.gumroad.com">Gumroad Store</a>
+</footer>
 <script>
 const EMBEDDED_KB = {
   "name": "TrustSheet Open-Core Sample Control Library",
@@ -849,11 +932,21 @@ Q-08,Custom,"Do you manufacture titanium aerospace rivets certified to AS9100D?"
 
 let currentResult = null;
 
-function runFill(csvText) {
+// Privacy-safe funnel event: sends ONLY the run mode and page path. Never filenames, answers, questions or company names.
+function trackAutofillRun(mode) {
+  try {
+    if (window.posthog && typeof window.posthog.capture === "function") {
+      window.posthog.capture("workbench_autofill_run", { mode: mode === "demo" ? "demo" : "upload", page: window.location.pathname });
+    }
+  } catch (e) {}
+}
+
+function runFill(csvText, mode) {
   const companyName = document.getElementById("company").value.trim() || "[COMPANY_NAME]";
   const rows = parseCsv(csvText);
   currentResult = processQuestionnaire(rows, EMBEDDED_KB.controls, { companyName });
   renderTable();
+  if (mode) trackAutofillRun(mode);
 }
 
 function renderTable() {
@@ -911,10 +1004,10 @@ document.getElementById("csvFile").addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
   const reader = new FileReader();
-  reader.onload = () => runFill(reader.result);
+  reader.onload = () => runFill(reader.result, "upload");
   reader.readAsText(file);
 });
-document.getElementById("demoBtn").addEventListener("click", () => runFill(DEMO_CSV));
+document.getElementById("demoBtn").addEventListener("click", () => runFill(DEMO_CSV, "demo"));
 document.getElementById("exportCsvBtn").addEventListener("click", () => {
   if (!currentResult) return;
   downloadFile("trustsheet-filled.csv", serializeCsv(currentResult.outRows), "text/csv;charset=utf-8");
