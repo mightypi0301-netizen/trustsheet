@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ISO 27001:2022 Readiness Score Calculator (Free, ISMS &amp; Annex A) — TrustSheet</title>
+<meta name="description" content="Free ISO/IEC 27001:2022 readiness score calculator: 15 weighted ISMS Clauses 4-10 and Annex A questions, instant 0-100 score, per-theme breakdown and prioritized gaps." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://mightypi0301-netizen.github.io/trustsheet/iso-27001-readiness-score-calculator.html" />
+<meta property="og:title" content="ISO 27001:2022 Readiness Score Calculator (Free, ISMS &amp; Annex A)" />
+<meta property="og:description" content="Free ISO/IEC 27001:2022 readiness score calculator covering ISMS Clauses 4-10 and all 4 Annex A themes (Organizational, People, Physical, Technological)." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mightypi0301-netizen.github.io/trustsheet/iso-27001-readiness-score-calculator.html" />
+<meta property="og:site_name" content="TrustSheet" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="ISO 27001:2022 Readiness Score Calculator (Free, ISMS &amp; Annex A)" />
+<meta name="twitter:description" content="15 weighted ISO 27001:2022 ISMS &amp; Annex A questions, instant 0-100 readiness score, per-theme breakdown and prioritized gaps. Runs 100% in your browser." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "ISO 27001:2022 Readiness Score Calculator",
+  "url": "https://mightypi0301-netizen.github.io/trustsheet/iso-27001-readiness-score-calculator.html",
+  "description": "Free ISO/IEC 27001:2022 readiness score calculator: 15 weighted questions across ISMS Clauses 4-10 and Annex A themes (Organizational, People, Physical, Technological).",
+  "applicationCategory": "BusinessApplication",
+  "browserRequirements": "Requires JavaScript",
+  "operatingSystem": "Any modern browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TrustSheet",
+    "url": "https://mightypi0301-netizen.github.io/trustsheet/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the ISO 27001:2022 readiness score calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each of the 15 questions carries a weight totaling 100 points across ISMS Clauses 4-10 (36 points) and the four Annex A themes: Organizational A.5 (20), People A.6 (12), Physical A.7 (8), and Technological A.8 (24). Yes earns full weight, Partial earns half, and No or unanswered earns zero."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator cover the ISO/IEC 27001:2022 4-theme Annex A structure?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Questions and theme breakdowns map directly to ISO/IEC 27001:2022 ISMS Clauses 4 through 10 and the four 2022 Annex A themes: Organizational (A.5), People (A.6), Physical (A.7), and Technological (A.8)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does TrustSheet help with ISO 27001 vendor security questionnaires?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TrustSheet Solo Pro ($79, one-time) includes a 60-control provenance library mapped to ISO 27001, SOC 2, SIG Lite and CAIQ v4 so you can draft enterprise vendor questionnaire responses offline with citations. The Complete Compliance Suite ($199, one-time) bundles TrustSheet Solo Pro with Cyber Insurance and EU AI Act readiness kits."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this calculator an accredited ISO 27001 certification audit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This is an operational readiness self-assessment template. It is not an accredited ISO/IEC 27001 Stage 1 or Stage 2 certification audit, registrar determination, or legal advice."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TrustSheet",
+      "item": "https://mightypi0301-netizen.github.io/trustsheet/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "ISO 27001:2022 Readiness Score Calculator",
+      "item": "https://mightypi0301-netizen.github.io/trustsheet/iso-27001-readiness-score-calculator.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f9fafb; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  a { color:var(--accent); }
+  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); gap:16px; flex-wrap:wrap; }
+  .nav-links { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .nav-links a { color:#d1d5db; text-decoration:none; font-size:14px; font-weight:600; }
+  .logo { font-weight:800; font-size:20px; letter-spacing:-0.02em; text-decoration:none; color:var(--text); }
+  .logo span { color:var(--accent); }
+  .crumbs { font-size:13px; color:var(--muted); margin:22px 0 0; }
+  .crumbs a { color:var(--muted); }
+  .hero { padding:28px 0 24px; }
+  .eyebrow { display:inline-block; background:#082f49; color:#7dd3fc; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; margin-bottom:18px; }
+  h1 { font-size:clamp(28px,4.6vw,40px); line-height:1.15; margin:0 0 18px; letter-spacing:-0.03em; }
+  h2 { font-size:clamp(22px,3.4vw,28px); letter-spacing:-0.01em; margin:44px 0 14px; }
+  h3 { font-size:17px; }
+  .lead { font-size:18px; color:var(--muted); margin:0 0 28px; }
+  p, li { color:#e5e7eb; }
+  .muted { color:var(--muted); }
+  .cta-row { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:8px; font-weight:700; text-decoration:none; font-size:15px; text-align:center; border:0; cursor:pointer; font-family:inherit; }
+  .btn-primary { background:var(--accent); color:#0b1120; }
+  .btn-ghost { border:1px solid #374151; color:var(--text); background:transparent; }
+  .btn-small { padding:7px 12px; font-size:13px; border-radius:6px; }
+  .disclaimer { background:#1c1407; border:1px solid #78350f; border-radius:12px; padding:18px 22px; margin:24px 0; color:#fde68a; font-size:15px; }
+  .disclaimer strong { color:#fcd34d; }
+  .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin:24px 0 20px; }
+  .price-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; flex-direction:column; }
+  .price-card.featured { border-color:var(--accent); }
+  .price-card h3 { margin:0; font-size:17px; }
+  .edition { color:var(--muted); font-size:13px; margin:2px 0 0; }
+  .price { font-size:34px; font-weight:800; margin:10px 0 6px; }
+  .price span { font-size:14px; color:var(--muted); font-weight:400; }
+  ul.feats { list-style:none; padding:0; margin:8px 0 20px; }
+  ul.feats li { margin:6px 0; font-size:14px; color:#d1d5db; }
+  ul.feats li::before { content:"\2713 "; color:var(--ok); font-weight:700; }
+  .price-card .btn { margin-top:auto; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#052e16; color:#86efac; margin-bottom:8px; align-self:flex-start; }
+  .note { color:var(--muted); font-size:13px; }
+  .related { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:16px 0 40px; }
+  .related a { display:block; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; text-decoration:none; color:var(--text); font-weight:600; font-size:14px; }
+  .related a span { display:block; color:var(--muted); font-weight:400; font-size:12px; margin-top:4px; }
+  .faq-item { border-bottom:1px solid var(--border); padding:16px 0; }
+  .faq-item h3 { margin:0 0 6px; }
+  .faq-item p { margin:0; color:var(--muted); font-size:15px; }
+  footer { padding:36px 0 48px; text-align:center; color:var(--muted); font-size:13px; border-top:1px solid var(--border); margin-top:40px; }
+  .copy-status { color:var(--ok); font-size:12px; margin-left:8px; }
+
+  .calc { margin:24px 0; }
+  .q { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:0 0 14px; border-left:4px solid var(--border); }
+  .q.answered { border-left-color:var(--accent); }
+  .q .meta { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px; }
+  .q .num { color:var(--accent); font-weight:800; font-size:13px; }
+  .q .area { font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#082f49; color:#7dd3fc; }
+  .q .wt { font-size:12px; color:var(--muted); }
+  .q legend, .q .qt { font-weight:600; margin:0 0 4px; }
+  .q .qh { color:var(--muted); font-size:13px; margin:0 0 10px; }
+  .opts { display:flex; gap:10px; flex-wrap:wrap; }
+  .opts label { display:inline-flex; align-items:center; gap:7px; border:1px solid #374151; border-radius:8px; padding:7px 14px; cursor:pointer; font-size:14px; font-weight:600; }
+  .opts input { accent-color:var(--accent); width:16px; height:16px; margin:0; }
+  .opts label:has(input:checked) { border-color:var(--accent); background:#082f49; }
+  fieldset.q { min-width:0; }
+  .result { background:var(--card); border:1px solid var(--accent); border-radius:14px; padding:26px; margin:28px 0; }
+  .result[hidden] { display:none; }
+  .scorebox { display:flex; gap:26px; align-items:center; flex-wrap:wrap; }
+  .bignum { font-size:64px; font-weight:800; line-height:1; letter-spacing:-0.03em; }
+  .bignum small { font-size:22px; color:var(--muted); font-weight:600; }
+  .tier { display:inline-block; font-size:14px; font-weight:800; padding:6px 14px; border-radius:999px; }
+  .tier-ok { background:#052e16; color:#86efac; }
+  .tier-warn { background:#3b2a05; color:#fcd34d; }
+  .tier-bad { background:#3f0d0d; color:#fca5a5; }
+  .bar { height:12px; background:#1f2937; border-radius:999px; overflow:hidden; margin:18px 0 6px; }
+  .bar > div { height:100%; width:0; background:var(--accent); transition:width .3s; }
+  .domains { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:18px 0 8px; }
+  .dom { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:12px 14px; }
+  .dom .dl { display:block; color:var(--muted); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
+  .dom .dv { font-size:22px; font-weight:800; margin:2px 0 6px; }
+  .dom .dv small { font-size:13px; color:var(--muted); font-weight:600; }
+  .dom .dbar { height:6px; background:#1f2937; border-radius:999px; overflow:hidden; }
+  .dom .dbar > div { height:100%; background:var(--accent); }
+  .gap { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:14px 18px; margin:12px 0; }
+  .gap h4 { margin:0 0 6px; font-size:15px; }
+  .gap p { margin:0; font-size:14px; color:#d1d5db; }
+  .gap .tn { display:block; margin-top:6px; font-size:13px; color:#7dd3fc; }
+  .prio { display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px; margin-right:8px; }
+  .prio-h { background:#3f0d0d; color:#fca5a5; }
+  .prio-m { background:#3b2a05; color:#fcd34d; }
+  .prio-l { background:#082f49; color:#7dd3fc; }
+  textarea.summary { width:100%; min-height:260px; background:#0f172a; color:#e5e7eb; border:1px solid #1e293b; border-radius:8px; padding:14px; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .warnbox { color:#fcd34d; font-size:14px; }
+  .early-cta { background:var(--card); border:1px solid var(--accent); border-radius:12px; padding:18px 22px; margin:24px 0; }
+  .early-cta p { margin:0 0 12px; }
+
+  /* Sticky result-triggered CTA bar */
+  .sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:999; background:#0b2540; border-top:2px solid #38bdf8; box-shadow:0 -8px 28px rgba(0,0,0,0.45); padding:12px 20px; }
+  .sticky-cta[hidden] { display:none; }
+  .sticky-cta-inner { max-width:980px; margin:0 auto; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .sticky-cta-text { margin:0; flex:1 1 280px; font-size:14px; color:#e0f2fe; font-weight:600; line-height:1.4; }
+  .sticky-cta-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .sticky-btn { display:inline-block; padding:9px 14px; border-radius:6px; font-weight:700; font-size:13px; text-decoration:none; white-space:nowrap; }
+  .sticky-btn.primary { background:#38bdf8; color:#0b1120; }
+  .sticky-btn.ghost { border:1px solid #64748b; color:#f9fafb; background:transparent; }
+  .sticky-dismiss { flex:none; background:transparent; border:1px solid #334155; border-radius:6px; color:#e0f2fe; font-size:22px; line-height:1; cursor:pointer; padding:4px 10px; }
+  .sticky-dismiss:hover { border-color:#94a3b8; }
+  body.has-sticky-cta { padding-bottom:96px; }
+  @media (max-width: 720px) {
+    .sticky-cta { position:fixed; padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+    .sticky-cta-inner { position:relative; flex-wrap:wrap; gap:8px; }
+    .sticky-dismiss { position:absolute; top:0; right:0; }
+    .sticky-cta-text { padding-right:46px; flex:1 1 calc(100% - 52px); font-size:13px; }
+    .sticky-cta-actions { flex:1 1 100%; }
+    .sticky-btn { flex:1 1 auto; text-align:center; padding:9px 10px; font-size:12.5px; white-space:normal; }
+    body.has-sticky-cta { padding-bottom:150px; }
+  }
+  @media print {
+    nav, .cta-row, .related, .pricing, .faq, .early-cta, #calc-actions, .sticky-cta { display:none !important; }
+    body { background:#fff !important; color:#000 !important; }
+    body.has-sticky-cta { padding-bottom:0; }
+    .result, .dom, .gap { border-color:#999; background:#fff; color:#000; }
+    p, li, .gap p { color:#000; }
+    textarea.summary { color:#000; background:#fff; }
+  }
+</style>
+<!-- PostHog analytics + TrustSheet funnel tracking (public project token) -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
+    api_host: 'https://us.i.posthog.com',
+    defaults: '2026-08-30',
+    person_profiles: 'identified_only',
+    capture_pageview: true,
+    capture_pageleave: true
+});
+</script>
+<script>
+/* TrustSheet funnel events. Privacy-first: only link href, product SKU, button label and page path are sent. */
+(function () {
+  function track(name, props, opts) { try { if (window.posthog && window.posthog.capture) { if (opts) window.posthog.capture(name, props, opts); else window.posthog.capture(name, props); } } catch (e) {} }
+  function onLinkActivate(ev) {
+    if (ev.type === 'auxclick' && ev.button !== 1) return;
+    var el = ev.target;
+    if (el && el.nodeType !== 1) el = el.parentElement;
+    var a = el && el.closest ? el.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.href || a.getAttribute('href') || '';
+    var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return; }
+    if (u.hostname === 'mightybyte.gumroad.com') {
+      var m = u.pathname.match(/^\/l\/([^\/?#]+)/);
+      track('gumroad_cta_clicked', { href: u.href, sku: m ? m[1] : 'storefront', label: label, page: location.pathname }, { transport: 'sendBeacon' });
+    } else if (u.origin === location.origin && /(^|\/)workbench\.html$/.test(u.pathname)) {
+      track('workbench_opened', { href: u.pathname, label: label, page: location.pathname });
+    }
+  };
+  // Normal, ctrl/cmd/shift-click and keyboard activation fire 'click'; middle-click (open in new tab) fires 'auxclick'.
+  document.addEventListener('click', onLinkActivate, true);
+  document.addEventListener('auxclick', onLinkActivate, true);
+})();
+</script>
+<!-- End PostHog -->
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./">Trust<span>Sheet</span></a>
+    <div class="nav-links">
+      <a href="workbench.html">Free Workbench</a>
+      <a href="iso-27001-vendor-security-questionnaire-answers.html">ISO 27001 Guide</a>
+      <a href="./#guides">Free Guides</a>
+      <a href="./#trustsheet">Pricing</a>
+      <a href="./#suite">Full Suite</a>
+      <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a>
+    </div>
+  </nav>
+  <p class="crumbs"><a href="./">TrustSheet</a> &rsaquo; <a href="./#guides">Free Guides &amp; Checklists</a> &rsaquo; ISO 27001:2022 Readiness Score Calculator</p>
+
+  <section class="hero">
+    <div class="eyebrow">Free Browser Tool &bull; ISO/IEC 27001:2022 &bull; 15 ISMS &amp; Annex A Questions</div>
+    <h1>ISO 27001:2022 Readiness Score Calculator</h1>
+    <p class="lead">Answer 15 weighted questions across ISMS Clauses 4&ndash;10 and all four ISO/IEC 27001:2022 Annex A themes (Organizational, People, Physical, and Technological). Get an instant 0&ndash;100 score, readiness tier, per-theme breakdown, and a prioritized gap list you can copy or print. Runs 100% in your browser.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#calculator">Start the calculator</a>
+      <a class="btn btn-ghost" href="iso-27001-vendor-security-questionnaire-answers.html">Read the ISO 27001 questionnaire guide</a>
+      <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/trustsheet-solo-pro">TrustSheet Solo Pro &mdash; $79</a>
+    </div>
+  </section>
+
+  <div class="disclaimer"><strong>Important:</strong> This calculator is an operational readiness self-assessment template. It is not an accredited ISO/IEC 27001 certification audit, a Stage 1 or Stage 2 registrar determination, or legal advice. Certification is granted solely by accredited certification bodies following formal conformity assessment.</div>
+
+  <section id="calculator" class="calc">
+    <h2 style="margin-top:8px;">Answer the 15 questions</h2>
+    <p class="muted">Choose <strong>Yes</strong> only if the ISMS clause or Annex A control is implemented, documented, and evidenced today. Your answers stay in this browser.</p>
+    <form id="calc-form" class="ph-no-capture" novalidate>
+      <div id="questions" class="ph-no-capture"></div>
+      <div id="calc-actions" class="cta-row" style="margin-top:20px;">
+        <button type="submit" class="btn btn-primary" id="calc-btn">Calculate ISO 27001 Readiness Score</button>
+        <button type="button" class="btn btn-ghost" id="reset-btn">Reset answers</button>
+      </div>
+      <p id="answered-count" class="muted ph-no-capture" style="margin-top:10px;font-size:13px;" aria-live="polite"></p>
+    </form>
+
+    <div id="result" class="result ph-no-capture" hidden aria-live="polite">
+      <div class="scorebox">
+        <div class="bignum" id="score-num">0<small>/100</small></div>
+        <div>
+          <span class="tier" id="tier-badge">High Exposure</span>
+          <p id="tier-desc" style="margin:8px 0 0;font-size:15px;"></p>
+          <p id="unanswered-warn" class="warnbox" style="margin:6px 0 0;" hidden></p>
+        </div>
+      </div>
+      <div class="bar"><div id="score-bar"></div></div>
+
+      <h3 style="margin-top:22px;">Per-Theme Breakdown</h3>
+      <div id="domain-grid" class="domains ph-no-capture"></div>
+
+      <h3 style="margin-top:24px;">Prioritized ISO 27001:2022 Gaps</h3>
+      <p class="muted" style="margin-top:0;font-size:14px;">Sorted by highest point impact first. Close High-priority ISMS and Annex A gaps before booking your Stage 1 readiness review.</p>
+      <div id="gaps-list" class="ph-no-capture"></div>
+
+      <h3 style="margin-top:24px;">Printable / Copyable Summary</h3>
+      <textarea id="summary-text" class="summary ph-no-capture" readonly aria-label="ISO 27001 readiness summary"></textarea>
+      <div class="cta-row" style="margin-top:12px;align-items:center;">
+        <button type="button" class="btn btn-primary btn-small" id="copy-summary">Copy summary</button>
+        <button type="button" class="btn btn-ghost btn-small" id="print-btn">Print / Save PDF</button>
+        <span id="copy-summary-status" class="copy-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="early-cta">
+    <p><strong>Need to answer ISO 27001, SIG Lite and CAIQ vendor questionnaires while you close these gaps?</strong> TrustSheet Solo Pro includes a 60-control provenance library mapped to ISO 27001 and SOC 2, running 100% locally with zero subscriptions.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-small" href="https://mightybyte.gumroad.com/l/trustsheet-solo-pro">TrustSheet Solo Pro &mdash; $79</a>
+      <a class="btn btn-ghost btn-small" href="https://mightybyte.gumroad.com/l/compliance-suite-solo">Complete Compliance Suite &mdash; $199</a>
+    </div>
+  </div>
+
+  <section id="kit">
+    <h2>Answer ISO 27001 Questionnaires Faster (One-Time License)</h2>
+    <p class="muted">Local-first operational toolkits. One-time purchase on Gumroad, zero SaaS lock-in.</p>
+    <div class="pricing">
+      <div class="price-card featured">
+        <span class="tag">POPULAR</span>
+        <h3>TrustSheet Solo Pro</h3>
+        <p class="edition">For founders, CTOs &amp; B2B SaaS teams</p>
+        <div class="price">$79 <span>one-time</span></div>
+        <ul class="feats">
+          <li>Full 60-control provenance library</li>
+          <li>Mapped to ISO 27001, SOC 2, SIG Lite &amp; CAIQ</li>
+          <li>Offline browser workbench + Node.js CLI</li>
+          <li>Commercial license for 1 company</li>
+        </ul>
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/trustsheet-solo-pro">Buy Solo Pro &mdash; $79</a>
+      </div>
+      <div class="price-card featured">
+        <span class="tag">BUNDLE &amp; SAVE</span>
+        <h3>Complete Compliance Suite</h3>
+        <p class="edition">Solo Bundle (TrustSheet + Cyber + EU AI Act)</p>
+        <div class="price">$199 <span>one-time</span></div>
+        <ul class="feats">
+          <li>TrustSheet Solo Pro ($79 value)</li>
+          <li>Cyber Insurance Readiness Solo Kit ($99 value)</li>
+          <li>EU AI Act Compliance Starter Solo Kit ($99 value)</li>
+          <li>Save $78 vs buying separately</li>
+        </ul>
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/compliance-suite-solo">Buy Solo Bundle &mdash; $199</a>
+      </div>
+      <div class="price-card">
+        <h3>Complete Compliance Suite</h3>
+        <p class="edition">Team &amp; Agency Bundle</p>
+        <div class="price">$499 <span>one-time</span></div>
+        <ul class="feats">
+          <li>TrustSheet Team &amp; Agency ($249 value)</li>
+          <li>Cyber Insurance Team Kit ($249 value)</li>
+          <li>EU AI Act Team Kit ($249 value)</li>
+          <li>Multi-client &amp; vCISO commercial license</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/compliance-suite-team">Buy Team Bundle &mdash; $499</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>How is the ISO 27001:2022 readiness score calculated?</h3>
+      <p>The 15 questions total 100 points across ISMS Clauses 4&ndash;10 (36), Organizational A.5 (20), People A.6 (12), Physical A.7 (8), and Technological A.8 (24). Yes earns full weight, Partial earns half, and No or unanswered earns zero.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Why do ISMS Clauses 4&ndash;10 carry 36 points?</h3>
+      <p>In an ISO 27001 Stage 1 audit, registrars verify the management system clauses first — scope, risk assessment methodology, Statement of Applicability (SoA), internal audit, and management review. Missing mandatory clauses will block certification even if technical controls are strong.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does this calculator replace an accredited ISO 27001 auditor?</h3>
+      <p>No. This is an operational self-assessment template to surface gaps early. Formal certification requires Stage 1 and Stage 2 audits by an accredited certification body.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Related Free Tools &amp; Guides</h2>
+    <div class="related">
+      <a href="iso-27001-vendor-security-questionnaire-answers.html">ISO 27001 Questionnaire Guide<span>Map buyer questions to ISO 27001:2022 controls</span></a>
+      <a href="soc2-readiness-score-calculator.html">SOC 2 Readiness Score Calculator<span>15 TSC questions with Type I &amp; Type II readouts</span></a>
+      <a href="hipaa-readiness-score-calculator.html">HIPAA Readiness Score Calculator<span>15 HIPAA Security Rule &amp; BAA questions</span></a>
+      <a href="workbench.html">Free 10-Control Workbench<span>Autofill SIG Lite &amp; CAIQ CSVs 100% locally</span></a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 TrustSheet. Local-first security questionnaire automation &amp; compliance readiness tools.
+    <br />Operational self-assessment template only. Not an accredited ISO 27001 certification audit or legal advice.
+    <br /><a href="./">Home</a> &bull; <a href="workbench.html">Free Workbench</a> &bull; <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a> &bull; <a href="https://mightybyte.gumroad.com">Gumroad Store</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "trustsheet_iso27001_calc_v1";
+  var DOMAINS = [
+    { id: "isms", name: "ISMS Clauses 4-10", max: 36 },
+    { id: "org", name: "Annex A.5 Organizational", max: 20 },
+    { id: "people", name: "Annex A.6 People", max: 12 },
+    { id: "physical", name: "Annex A.7 Physical", max: 8 },
+    { id: "tech", name: "Annex A.8 Technological", max: 24 }
+  ];
+  var QUESTIONS = [
+    { id: "q1", domain: "isms", area: "ISMS Scope & Context", weight: 8, ref: "Clauses 4.1-4.3",
+      text: "Have you documented your ISMS scope, organizational context, and legal/contractual requirements of interested parties?",
+      hint: "Defines exact products, environments, locations, and boundaries covered by the ISMS.",
+      fix: "Publish a concise ISMS Scope & Context document listing in-scope systems, teams, locations, and regulatory/customer obligations." },
+    { id: "q2", domain: "isms", area: "Risk Assessment & Treatment", weight: 8, ref: "Clauses 6.1.2-6.1.3",
+      text: "Do you operate a repeatable information security risk assessment methodology with an active, owner-assigned Risk Treatment Plan?",
+      hint: "Consistent likelihood/impact scoring, risk acceptance criteria, and documented treatment actions.",
+      fix: "Establish a repeatable risk register with defined acceptance criteria, risk owners, and scheduled treatment reviews." },
+    { id: "q3", domain: "isms", area: "Statement of Applicability (SoA)", weight: 8, ref: "Clause 6.1.3(d)",
+      text: "Do you maintain a current Statement of Applicability (SoA) covering all 93 ISO/IEC 27001:2022 Annex A controls with inclusion/exclusion justifications?",
+      hint: "Mandatory Stage 1 audit artifact linking risk treatment decisions to every Annex A control.",
+      fix: "Complete an ISO 27001:2022 Statement of Applicability (SoA) documenting applicability, implementation status, and rationale for all 93 Annex A controls." },
+    { id: "q4", domain: "isms", area: "Internal Audit & Corrective Action", weight: 6, ref: "Clauses 9.2, 10.2",
+      text: "Have you completed an independent internal ISMS audit and tracked nonconformities through root-cause corrective actions?",
+      hint: "Auditors cannot audit their own work; findings and closures must be documented.",
+      fix: "Schedule an objective internal ISMS audit (using an independent internal reviewer or external advisor) and log all findings and corrective actions." },
+    { id: "q5", domain: "isms", area: "Management Review & Objectives", weight: 6, ref: "Clauses 5.1, 6.2, 9.3",
+      text: "Has leadership approved measurable information security objectives and conducted a minuted ISMS Management Review covering all Clause 9.3 inputs?",
+      hint: "Covers audit results, risk status, KPIs, interested party feedback, and resource decisions.",
+      fix: "Hold a formal Management Review with executive leadership covering every Clause 9.3 agenda item and retain signed meeting minutes." },
+    { id: "q6", domain: "org", area: "A.5 Policies & Ownership", weight: 7, ref: "Annex A.5.1-A.5.2",
+      text: "Are your information security policies leadership-approved, reviewed annually, and mapped to named control owners?",
+      hint: "Version history, review dates, and clear RACI ownership across the ISMS.",
+      fix: "Review and approve your core information security policy set annually with version control and assigned control owners." },
+    { id: "q7", domain: "org", area: "A.5 Supplier & Cloud Governance", weight: 7, ref: "Annex A.5.7, A.5.19-A.5.23",
+      text: "Do you maintain a critical supplier/cloud inventory, review vendor security posture annually, and monitor relevant threat intelligence?",
+      hint: "Includes cloud service security responsibilities (A.5.23) and supplier security clauses.",
+      fix: "Create a tiered supplier register, collect annual SOC 2/ISO reports from critical cloud vendors, and document a threat-intelligence review process." },
+    { id: "q8", domain: "org", area: "A.5 Incident & ICT Continuity", weight: 6, ref: "Annex A.5.24-A.5.30",
+      text: "Do you maintain tested incident response procedures and ICT readiness for business continuity (RTO/RPO targets)?",
+      hint: "Incident triage/post-mortems plus continuity exercises verifying recovery objectives.",
+      fix: "Document your incident response and ICT business continuity plans with defined RTO/RPO targets and run an annual tabletop or recovery test." },
+    { id: "q9", domain: "people", area: "A.6 Screening & Offboarding", weight: 6, ref: "Annex A.6.1-A.6.2, A.6.5",
+      text: "Do you perform pre-employment background screening, collect signed NDAs/acceptable-use agreements, and revoke access promptly on offboarding?",
+      hint: "Consistent HR-to-IT onboarding and termination checklists with timestamped tickets.",
+      fix: "Standardize HR onboarding/offboarding checklists covering background checks, signed security terms, and same-day access revocation." },
+    { id: "q10", domain: "people", area: "A.6 Awareness & Remote Work", weight: 6, ref: "Annex A.6.3, A.6.7",
+      text: "Do all personnel complete annual security awareness training and follow a documented remote-working security policy?",
+      hint: "Tracked completion records plus endpoint, Wi-Fi, and workspace security rules for remote staff.",
+      fix: "Roll out annual tracked security awareness training and publish remote-work security requirements for distributed personnel." },
+    { id: "q11", domain: "physical", area: "A.7 Facility & Data Center Controls", weight: 4, ref: "Annex A.7.1-A.7.4",
+      text: "Are offices and cloud data centers covered by physical perimeter controls, visitor logs, or current provider ISO 27001/SOC 2 reports?",
+      hint: "For remote-first SaaS teams, cloud provider attestations plus office access procedures suffice.",
+      fix: "Archive current physical security attestations from cloud providers and document physical entry/visitor rules for any company offices." },
+    { id: "q12", domain: "physical", area: "A.7 Endpoints & Media Disposal", weight: 4, ref: "Annex A.7.7-A.7.10, A.7.14",
+      text: "Do you enforce clear desk/screen policies, full-disk encryption on laptops, and documented secure wipe/disposal for retired devices?",
+      hint: "MDM-enforced screen lock and disk encryption plus wipe certificates on device retirement.",
+      fix: "Enforce MDM disk encryption and screen locks on all corporate endpoints and record secure erasure when decommissioning hardware." },
+    { id: "q13", domain: "tech", area: "A.8 Access Control & MFA", weight: 8, ref: "Annex A.8.2-A.8.5",
+      text: "Are MFA, least-privilege RBAC, and periodic user/privileged access reviews enforced across production, cloud, and corporate IdP systems?",
+      hint: "Quarterly or semi-annual access review evidence plus MFA on all workforce and admin accounts.",
+      fix: "Enforce MFA everywhere, restrict privileged production access, and run documented quarterly or semi-annual access reviews." },
+    { id: "q14", domain: "tech", area: "A.8 Vulnerability & Change Mgmt", weight: 8, ref: "Annex A.8.8, A.8.25-A.8.32",
+      text: "Do you run regular vulnerability scanning/penetration testing with remediation SLAs and enforce peer-reviewed change management in CI/CD?",
+      hint: "Protected branches, PR approvals, automated dependency/container scanning, and annual pentest.",
+      fix: "Enforce peer-reviewed PRs on protected branches, run automated vulnerability scans with SLA tracking, and schedule an annual penetration test." },
+    { id: "q15", domain: "tech", area: "A.8 Crypto, Logging & Backups", weight: 8, ref: "Annex A.8.13, A.8.15-A.8.16, A.8.24",
+      text: "Are encryption at rest/in transit, centralized security logging/alerting, and tested automated backups operating across in-scope systems?",
+      hint: "TLS 1.2+, AES-256, centralized SIEM/log retention, and documented backup restore verification.",
+      fix: "Verify encryption at rest and in transit, centralize security logs with alerting, and document periodic backup restore tests." }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  var qWrap = $("questions");
+  var form = $("calc-form");
+  var result = $("result");
+  var lastSummary = "";
+
+  QUESTIONS.forEach(function (q, idx) {
+    var fs = document.createElement("fieldset");
+    fs.className = "q ph-no-capture";
+    fs.dataset.qid = q.id;
+    fs.innerHTML =
+      '<div class="meta"><span class="num">Q' + (idx + 1) + '</span><span class="area">' + q.area + '</span><span class="wt">' + q.weight + ' pts &bull; ' + q.ref + '</span></div>' +
+      '<legend class="qt">' + q.text + '</legend>' +
+      '<p class="qh">' + q.hint + '</p>' +
+      '<div class="opts">' +
+        '<label><input type="radio" name="' + q.id + '" value="yes" /> Yes</label>' +
+        '<label><input type="radio" name="' + q.id + '" value="partial" /> Partial</label>' +
+        '<label><input type="radio" name="' + q.id + '" value="no" /> No</label>' +
+      '</div>';
+    qWrap.appendChild(fs);
+  });
+
+  function readAnswers() {
+    var ans = {};
+    QUESTIONS.forEach(function (q) {
+      var el = form.querySelector('input[name="' + q.id + '"]:checked');
+      ans[q.id] = el ? el.value : "";
+    });
+    return ans;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(readAnswers())); } catch (e) {}
+  }
+  function restore() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var ans = JSON.parse(raw);
+      Object.keys(ans).forEach(function (k) {
+        if (!ans[k]) return;
+        var el = form.querySelector('input[name="' + k + '"][value="' + ans[k] + '"]');
+        if (el) el.checked = true;
+      });
+    } catch (e) {}
+  }
+  function markAnswered() {
+    var ans = readAnswers();
+    var count = 0;
+    QUESTIONS.forEach(function (q) {
+      var fs = qWrap.querySelector('[data-qid="' + q.id + '"]');
+      var ok = !!ans[q.id];
+      if (ok) count++;
+      if (fs) fs.classList.toggle("answered", ok);
+    });
+    $("answered-count").textContent = count + " of " + QUESTIONS.length + " questions answered.";
+  }
+
+  function compute() {
+    var ans = readAnswers();
+    var total = 0;
+    var unanswered = 0;
+    var gaps = [];
+    var domMap = {};
+    DOMAINS.forEach(function (d) { domMap[d.id] = { id: d.id, name: d.name, max: d.max, earned: 0 }; });
+
+    QUESTIONS.forEach(function (q) {
+      var v = ans[q.id];
+      var earned = v === "yes" ? q.weight : v === "partial" ? q.weight * 0.5 : 0;
+      if (!v) unanswered++;
+      total += earned;
+      domMap[q.domain].earned += earned;
+      if (v !== "yes") {
+        var lost = q.weight - earned;
+        var prio = lost >= 7 ? "High" : lost >= 4 ? "Medium" : "Low";
+        gaps.push({ q: q, answer: v || "unanswered", lost: lost, prio: prio });
+      }
+    });
+
+    gaps.sort(function (a, b) { return b.lost - a.lost || b.q.weight - a.q.weight; });
+    var score = Math.round(total);
+    var tier, tierClass, desc;
+    if (score >= 85) {
+      tier = "Audit-Ready"; tierClass = "tier-ok";
+      desc = "Strong ISO/IEC 27001:2022 ISMS and Annex A posture. Verify evidence completeness before scheduling your Stage 1 certification audit.";
+    } else if (score >= 70) {
+      tier = "Near Ready"; tierClass = "tier-ok";
+      desc = "Core ISMS and technical controls are operating well. Close the targeted gaps below before engaging an accredited registrar.";
+    } else if (score >= 45) {
+      tier = "Moderate Risk"; tierClass = "tier-warn";
+      desc = "Key ISMS clauses or Annex A controls are incomplete. Prioritize High-impact governance and technological gaps first.";
+    } else {
+      tier = "High Exposure"; tierClass = "tier-bad";
+      desc = "Substantial ISMS and Annex A gaps remain. Start by establishing scope, risk assessment, Statement of Applicability (SoA), and core technical controls.";
+    }
+    return { score: score, tier: tier, tierClass: tierClass, desc: desc, unanswered: unanswered, gaps: gaps, domains: DOMAINS.map(function (d) { return domMap[d.id]; }) };
+  }
+
+  function stickyText(r) {
+    return "ISO 27001 Score: " + r.score + "/100 (" + r.tier + ") \u2014 Answer buyer questionnaires offline with 60 mapped controls ($79 Solo Pro / $199 Suite)";
+  }
+
+  function render(r) {
+    $("score-num").innerHTML = r.score + "<small>/100</small>";
+    var badge = $("tier-badge");
+    badge.textContent = r.tier;
+    badge.className = "tier " + r.tierClass;
+    $("tier-desc").textContent = r.desc;
+    $("score-bar").style.width = r.score + "%";
+
+    var warn = $("unanswered-warn");
+    if (r.unanswered > 0) {
+      warn.hidden = false;
+      warn.textContent = r.unanswered + " question" + (r.unanswered === 1 ? "" : "s") + " left unanswered (scored as 0). Answer all 15 for a complete score.";
+    } else {
+      warn.hidden = true;
+    }
+
+    var dg = $("domain-grid");
+    dg.innerHTML = "";
+    r.domains.forEach(function (d) {
+      var pct = Math.round((d.earned / d.max) * 100);
+      var el = document.createElement("div");
+      el.className = "dom";
+      el.innerHTML = '<span class="dl">' + d.name + '</span><div class="dv">' + Math.round(d.earned) + '<small>/' + d.max + ' (' + pct + '%)</small></div><div class="dbar"><div style="width:' + pct + '%"></div></div>';
+      dg.appendChild(el);
+    });
+
+    var gl = $("gaps-list");
+    gl.innerHTML = "";
+    if (r.gaps.length === 0) {
+      gl.innerHTML = '<div class="gap"><h4>No open gaps flagged</h4><p>All 15 ISO/IEC 27001:2022 ISMS and Annex A controls were answered Yes. Confirm your Statement of Applicability, internal audit, and management review records are signed and dated.</p></div>';
+    } else {
+      r.gaps.forEach(function (g) {
+        var pc = g.prio === "High" ? "prio-h" : g.prio === "Medium" ? "prio-m" : "prio-l";
+        var el = document.createElement("div");
+        el.className = "gap";
+        el.innerHTML = '<h4><span class="prio ' + pc + '">' + g.prio + ' (-' + g.lost + ' pts)</span>' + g.q.area + ' &mdash; ' + g.answer.toUpperCase() + '</h4><p>' + g.q.fix + '</p><span class="tn">Reference: ' + g.q.ref + '</span>';
+        gl.appendChild(el);
+      });
+    }
+
+    var lines = [
+      "ISO/IEC 27001:2022 Readiness Score Summary (Operational Self-Assessment)",
+      "Score: " + r.score + "/100 (" + r.tier + ")",
+      "Open Gaps: " + r.gaps.length + " of " + QUESTIONS.length,
+      "",
+      "Theme Breakdown:"
+    ];
+    r.domains.forEach(function (d) {
+      lines.push("- " + d.name + ": " + Math.round(d.earned) + "/" + d.max + " (" + Math.round((d.earned / d.max) * 100) + "%)");
+    });
+    if (r.gaps.length) {
+      lines.push("", "Prioritized Gaps:");
+      r.gaps.forEach(function (g, i) {
+        lines.push((i + 1) + ". [" + g.prio + ", -" + g.lost + " pts] " + g.q.area + " (" + g.q.ref + ") — " + g.answer.toUpperCase());
+        lines.push("   Action: " + g.q.fix);
+      });
+    }
+    lines.push("", "Disclaimer: Operational self-assessment template only. Not an accredited ISO 27001 certification audit or legal advice.", "Generated with TrustSheet: https://mightypi0301-netizen.github.io/trustsheet/iso-27001-readiness-score-calculator.html");
+    lastSummary = lines.join("\n");
+    $("summary-text").value = lastSummary;
+  }
+
+  function trackCompleted(r) {
+    try {
+      if (window.posthog && window.posthog.capture) {
+        window.posthog.capture("calculator_completed", {
+          calculator: "iso-27001-readiness",
+          score: r.score,
+          tier: r.tier,
+          gaps: r.gaps.length,
+          gap_count: r.gaps.length,
+          page: location.pathname
+        });
+      }
+    } catch (e) {}
+  }
+
+  function calculate(track) {
+    var r = compute();
+    render(r);
+    result.hidden = false;
+    if (window.tsStickyCta) window.tsStickyCta.show(stickyText(r), true);
+    if (track) trackCompleted(r);
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  form.addEventListener("change", function () {
+    save();
+    markAnswered();
+    if (!result.hidden) {
+      var r = compute();
+      render(r);
+      if (window.tsStickyCta) window.tsStickyCta.show(stickyText(r), false);
+    }
+  });
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); calculate(true); });
+  $("reset-btn").addEventListener("click", function () {
+    form.reset();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    result.hidden = true;
+    markAnswered();
+    if (window.tsStickyCta) window.tsStickyCta.hide(false);
+  });
+  $("copy-summary").addEventListener("click", function () {
+    function done() { $("copy-summary-status").textContent = "Copied"; setTimeout(function () { $("copy-summary-status").textContent = ""; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastSummary).then(done, function () { $("summary-text").select(); document.execCommand("copy"); done(); });
+    } else {
+      $("summary-text").select(); document.execCommand("copy"); done();
+    }
+  });
+  $("print-btn").addEventListener("click", function () { window.print(); });
+  restore();
+  markAnswered();
+})();
+</script>
+
+<!-- Sticky result CTA -->
+<div class="sticky-cta ph-no-capture" id="sticky-cta" hidden role="region" aria-label="TrustSheet and Compliance Suite offer">
+  <div class="sticky-cta-inner">
+    <p class="sticky-cta-text ph-no-capture" id="sticky-cta-text" aria-live="polite"></p>
+    <div class="sticky-cta-actions">
+      <a class="sticky-btn primary" href="https://mightybyte.gumroad.com/l/trustsheet-solo-pro">TrustSheet Solo Pro &mdash; $79</a>
+      <a class="sticky-btn ghost" href="https://mightybyte.gumroad.com/l/compliance-suite-solo">Compliance Suite &mdash; $199</a>
+    </div>
+    <button type="button" class="sticky-dismiss" id="sticky-cta-dismiss" aria-label="Dismiss offer">&times;</button>
+  </div>
+</div>
+
+<script>
+/* Sticky result CTA: reveals when a result is calculated, stays closed while editing if dismissed, reappears on recalculate, hides on reset. */
+(function () {
+  var bar = document.getElementById("sticky-cta");
+  var txt = document.getElementById("sticky-cta-text");
+  var btn = document.getElementById("sticky-cta-dismiss");
+  if (!bar || !txt || !btn) return;
+  window.tsStickyCta = {
+    dismissed: false,
+    show: function (text, force) {
+      txt.textContent = text;
+      if (force) this.dismissed = false;
+      if (this.dismissed) return;
+      if (bar.hidden) { bar.hidden = false; document.body.classList.add("has-sticky-cta"); }
+    },
+    hide: function (byUser) {
+      if (byUser) this.dismissed = true;
+      bar.hidden = true; document.body.classList.remove("has-sticky-cta");
+    }
+  };
+  btn.addEventListener("click", function () { window.tsStickyCta.hide(true); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !bar.hidden) window.tsStickyCta.hide(true); });
+})();
+</script>
+</body>
+</html>

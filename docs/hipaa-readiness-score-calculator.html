@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HIPAA Readiness Score Calculator (Free, Security Rule &amp; BAA) — TrustSheet</title>
+<meta name="description" content="Free HIPAA Security Rule &amp; BAA readiness score calculator: 15 weighted safeguard questions, instant 0-100 score, per-domain breakdown and prioritized compliance gaps." />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://mightypi0301-netizen.github.io/trustsheet/hipaa-readiness-score-calculator.html" />
+<meta property="og:title" content="HIPAA Readiness Score Calculator (Free, Security Rule &amp; BAA)" />
+<meta property="og:description" content="Free HIPAA Security Rule &amp; BAA readiness score calculator: 15 weighted questions covering Administrative, Physical, Technical safeguards, BAAs and Breach Notification." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mightypi0301-netizen.github.io/trustsheet/hipaa-readiness-score-calculator.html" />
+<meta property="og:site_name" content="TrustSheet" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="HIPAA Readiness Score Calculator (Free, Security Rule &amp; BAA)" />
+<meta name="twitter:description" content="15 weighted HIPAA Security Rule &amp; BAA questions, instant 0-100 readiness score, per-domain breakdown and prioritized gaps. Runs 100% in your browser." />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HIPAA Readiness Score Calculator",
+  "url": "https://mightypi0301-netizen.github.io/trustsheet/hipaa-readiness-score-calculator.html",
+  "description": "Free HIPAA Security Rule and BAA readiness score calculator: 15 weighted questions across Administrative, Physical, Technical safeguards, BAA vendor management and breach notification readiness.",
+  "applicationCategory": "BusinessApplication",
+  "browserRequirements": "Requires JavaScript",
+  "operatingSystem": "Any modern browser",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TrustSheet",
+    "url": "https://mightypi0301-netizen.github.io/trustsheet/"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is the HIPAA readiness score calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each of the 15 questions carries a weight mapped to HIPAA Security Rule safeguards, BAA vendor management and breach notification readiness, totaling 100 points. Yes earns full weight, Partial earns half, and No or unanswered earns zero. The calculator totals your points for an instant 0-100 score and breaks down performance across all five HIPAA domains."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this calculator upload my answers or ePHI to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Scoring, domain breakdowns and summary generation run 100% locally in your browser. Answers are stored only in your browser's localStorage so you can resume, and are never sent to a server. Never enter actual PHI or patient data into any self-assessment form."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is included in the HIPAA & BAA Startup Readiness Kit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Solo & Startup edition ($129, one-time) provides editable HIPAA Security Rule policy templates, a Risk Analysis workbook, BAA flow-down checklist, breach notification runbook and vendor security questionnaire answers. The Team, Healthtech & Agency edition ($299, one-time) adds multi-client licensing and agency delivery templates."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this calculator legal advice or a formal HIPAA compliance audit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. This calculator is an operational readiness self-assessment template. It is not legal advice, HIPAA counsel, HHS OCR guidance, or a formal HIPAA compliance audit or certification."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "TrustSheet",
+      "item": "https://mightypi0301-netizen.github.io/trustsheet/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "HIPAA Readiness Score Calculator",
+      "item": "https://mightypi0301-netizen.github.io/trustsheet/hipaa-readiness-score-calculator.html"
+    }
+  ]
+}
+</script>
+<style>
+  :root { --bg:#0b1120; --card:#111827; --border:#1f2937; --text:#f9fafb; --muted:#9ca3af; --accent:#38bdf8; --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  a { color:var(--accent); }
+  .wrap { max-width:980px; margin:0 auto; padding:0 24px; }
+  nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; border-bottom:1px solid var(--border); gap:16px; flex-wrap:wrap; }
+  .nav-links { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  .nav-links a { color:#d1d5db; text-decoration:none; font-size:14px; font-weight:600; }
+  .logo { font-weight:800; font-size:20px; letter-spacing:-0.02em; text-decoration:none; color:var(--text); }
+  .logo span { color:var(--accent); }
+  .crumbs { font-size:13px; color:var(--muted); margin:22px 0 0; }
+  .crumbs a { color:var(--muted); }
+  .hero { padding:28px 0 24px; }
+  .eyebrow { display:inline-block; background:#082f49; color:#7dd3fc; font-size:12px; font-weight:700; padding:5px 12px; border-radius:999px; margin-bottom:18px; }
+  h1 { font-size:clamp(28px,4.6vw,40px); line-height:1.15; margin:0 0 18px; letter-spacing:-0.03em; }
+  h2 { font-size:clamp(22px,3.4vw,28px); letter-spacing:-0.01em; margin:44px 0 14px; }
+  h3 { font-size:17px; }
+  .lead { font-size:18px; color:var(--muted); margin:0 0 28px; }
+  p, li { color:#e5e7eb; }
+  .muted { color:var(--muted); }
+  .cta-row { display:flex; gap:14px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:13px 22px; border-radius:8px; font-weight:700; text-decoration:none; font-size:15px; text-align:center; border:0; cursor:pointer; font-family:inherit; }
+  .btn-primary { background:var(--accent); color:#0b1120; }
+  .btn-ghost { border:1px solid #374151; color:var(--text); background:transparent; }
+  .btn-small { padding:7px 12px; font-size:13px; border-radius:6px; }
+  .disclaimer { background:#1c1407; border:1px solid #78350f; border-radius:12px; padding:18px 22px; margin:24px 0; color:#fde68a; font-size:15px; }
+  .disclaimer strong { color:#fcd34d; }
+  .pricing { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin:24px 0 20px; }
+  .price-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; flex-direction:column; }
+  .price-card.featured { border-color:var(--accent); }
+  .price-card h3 { margin:0; font-size:17px; }
+  .edition { color:var(--muted); font-size:13px; margin:2px 0 0; }
+  .price { font-size:34px; font-weight:800; margin:10px 0 6px; }
+  .price span { font-size:14px; color:var(--muted); font-weight:400; }
+  ul.feats { list-style:none; padding:0; margin:8px 0 20px; }
+  ul.feats li { margin:6px 0; font-size:14px; color:#d1d5db; }
+  ul.feats li::before { content:"\2713 "; color:var(--ok); font-weight:700; }
+  .price-card .btn { margin-top:auto; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#052e16; color:#86efac; margin-bottom:8px; align-self:flex-start; }
+  .note { color:var(--muted); font-size:13px; }
+  .related { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin:16px 0 40px; }
+  .related a { display:block; background:var(--card); border:1px solid var(--border); border-radius:10px; padding:14px 16px; text-decoration:none; color:var(--text); font-weight:600; font-size:14px; }
+  .related a span { display:block; color:var(--muted); font-weight:400; font-size:12px; margin-top:4px; }
+  .faq-item { border-bottom:1px solid var(--border); padding:16px 0; }
+  .faq-item h3 { margin:0 0 6px; }
+  .faq-item p { margin:0; color:var(--muted); font-size:15px; }
+  footer { padding:36px 0 48px; text-align:center; color:var(--muted); font-size:13px; border-top:1px solid var(--border); margin-top:40px; }
+  .copy-status { color:var(--ok); font-size:12px; margin-left:8px; }
+
+  .calc { margin:24px 0; }
+  .q { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin:0 0 14px; border-left:4px solid var(--border); }
+  .q.answered { border-left-color:var(--accent); }
+  .q .meta { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:6px; }
+  .q .num { color:var(--accent); font-weight:800; font-size:13px; }
+  .q .area { font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; background:#082f49; color:#7dd3fc; }
+  .q .wt { font-size:12px; color:var(--muted); }
+  .q legend, .q .qt { font-weight:600; margin:0 0 4px; }
+  .q .qh { color:var(--muted); font-size:13px; margin:0 0 10px; }
+  .opts { display:flex; gap:10px; flex-wrap:wrap; }
+  .opts label { display:inline-flex; align-items:center; gap:7px; border:1px solid #374151; border-radius:8px; padding:7px 14px; cursor:pointer; font-size:14px; font-weight:600; }
+  .opts input { accent-color:var(--accent); width:16px; height:16px; margin:0; }
+  .opts label:has(input:checked) { border-color:var(--accent); background:#082f49; }
+  fieldset.q { min-width:0; }
+  .result { background:var(--card); border:1px solid var(--accent); border-radius:14px; padding:26px; margin:28px 0; }
+  .result[hidden] { display:none; }
+  .scorebox { display:flex; gap:26px; align-items:center; flex-wrap:wrap; }
+  .bignum { font-size:64px; font-weight:800; line-height:1; letter-spacing:-0.03em; }
+  .bignum small { font-size:22px; color:var(--muted); font-weight:600; }
+  .tier { display:inline-block; font-size:14px; font-weight:800; padding:6px 14px; border-radius:999px; }
+  .tier-ok { background:#052e16; color:#86efac; }
+  .tier-warn { background:#3b2a05; color:#fcd34d; }
+  .tier-bad { background:#3f0d0d; color:#fca5a5; }
+  .bar { height:12px; background:#1f2937; border-radius:999px; overflow:hidden; margin:18px 0 6px; }
+  .bar > div { height:100%; width:0; background:var(--accent); transition:width .3s; }
+  .domains { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin:18px 0 8px; }
+  .dom { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:12px 14px; }
+  .dom .dl { display:block; color:var(--muted); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; }
+  .dom .dv { font-size:22px; font-weight:800; margin:2px 0 6px; }
+  .dom .dv small { font-size:13px; color:var(--muted); font-weight:600; }
+  .dom .dbar { height:6px; background:#1f2937; border-radius:999px; overflow:hidden; }
+  .dom .dbar > div { height:100%; background:var(--accent); }
+  .gap { background:#0f172a; border:1px solid #1e293b; border-radius:10px; padding:14px 18px; margin:12px 0; }
+  .gap h4 { margin:0 0 6px; font-size:15px; }
+  .gap p { margin:0; font-size:14px; color:#d1d5db; }
+  .gap .tn { display:block; margin-top:6px; font-size:13px; color:#7dd3fc; }
+  .prio { display:inline-block; font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px; margin-right:8px; }
+  .prio-h { background:#3f0d0d; color:#fca5a5; }
+  .prio-m { background:#3b2a05; color:#fcd34d; }
+  .prio-l { background:#082f49; color:#7dd3fc; }
+  textarea.summary { width:100%; min-height:260px; background:#0f172a; color:#e5e7eb; border:1px solid #1e293b; border-radius:8px; padding:14px; font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; }
+  .warnbox { color:#fcd34d; font-size:14px; }
+  .early-cta { background:var(--card); border:1px solid var(--accent); border-radius:12px; padding:18px 22px; margin:24px 0; }
+  .early-cta p { margin:0 0 12px; }
+
+  /* Sticky result-triggered CTA bar */
+  .sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:999; background:#0b2540; border-top:2px solid #38bdf8; box-shadow:0 -8px 28px rgba(0,0,0,0.45); padding:12px 20px; }
+  .sticky-cta[hidden] { display:none; }
+  .sticky-cta-inner { max-width:980px; margin:0 auto; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .sticky-cta-text { margin:0; flex:1 1 280px; font-size:14px; color:#e0f2fe; font-weight:600; line-height:1.4; }
+  .sticky-cta-actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .sticky-btn { display:inline-block; padding:9px 14px; border-radius:6px; font-weight:700; font-size:13px; text-decoration:none; white-space:nowrap; }
+  .sticky-btn.primary { background:#38bdf8; color:#0b1120; }
+  .sticky-btn.ghost { border:1px solid #64748b; color:#f9fafb; background:transparent; }
+  .sticky-dismiss { flex:none; background:transparent; border:1px solid #334155; border-radius:6px; color:#e0f2fe; font-size:22px; line-height:1; cursor:pointer; padding:4px 10px; }
+  .sticky-dismiss:hover { border-color:#94a3b8; }
+  body.has-sticky-cta { padding-bottom:96px; }
+  @media (max-width: 720px) {
+    .sticky-cta { position:fixed; padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+    .sticky-cta-inner { position:relative; flex-wrap:wrap; gap:8px; }
+    .sticky-dismiss { position:absolute; top:0; right:0; }
+    .sticky-cta-text { padding-right:46px; flex:1 1 calc(100% - 52px); font-size:13px; }
+    .sticky-cta-actions { flex:1 1 100%; }
+    .sticky-btn { flex:1 1 auto; text-align:center; padding:9px 10px; font-size:12.5px; white-space:normal; }
+    body.has-sticky-cta { padding-bottom:150px; }
+  }
+  @media print {
+    nav, .cta-row, .related, .pricing, .faq, .early-cta, #calc-actions, .sticky-cta { display:none !important; }
+    body { background:#fff !important; color:#000 !important; }
+    body.has-sticky-cta { padding-bottom:0; }
+    .result, .dom, .gap { border-color:#999; background:#fff; color:#000; }
+    p, li, .gap p { color:#000; }
+    textarea.summary { color:#000; background:#fff; }
+  }
+</style>
+<!-- PostHog analytics + TrustSheet funnel tracking (public project token) -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
+    api_host: 'https://us.i.posthog.com',
+    defaults: '2026-08-30',
+    person_profiles: 'identified_only',
+    capture_pageview: true,
+    capture_pageleave: true
+});
+</script>
+<script>
+/* TrustSheet funnel events. Privacy-first: only link href, product SKU, button label and page path are sent. */
+(function () {
+  function track(name, props, opts) { try { if (window.posthog && window.posthog.capture) { if (opts) window.posthog.capture(name, props, opts); else window.posthog.capture(name, props); } } catch (e) {} }
+  function onLinkActivate(ev) {
+    if (ev.type === 'auxclick' && ev.button !== 1) return;
+    var el = ev.target;
+    if (el && el.nodeType !== 1) el = el.parentElement;
+    var a = el && el.closest ? el.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.href || a.getAttribute('href') || '';
+    var label = (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+    var u;
+    try { u = new URL(href, location.href); } catch (e) { return; }
+    if (u.hostname === 'mightybyte.gumroad.com') {
+      var m = u.pathname.match(/^\/l\/([^\/?#]+)/);
+      track('gumroad_cta_clicked', { href: u.href, sku: m ? m[1] : 'storefront', label: label, page: location.pathname }, { transport: 'sendBeacon' });
+    } else if (u.origin === location.origin && /(^|\/)workbench\.html$/.test(u.pathname)) {
+      track('workbench_opened', { href: u.pathname, label: label, page: location.pathname });
+    }
+  };
+  // Normal, ctrl/cmd/shift-click and keyboard activation fire 'click'; middle-click (open in new tab) fires 'auxclick'.
+  document.addEventListener('click', onLinkActivate, true);
+  document.addEventListener('auxclick', onLinkActivate, true);
+})();
+</script>
+<!-- End PostHog -->
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./">Trust<span>Sheet</span></a>
+    <div class="nav-links">
+      <a href="workbench.html">Free Workbench</a>
+      <a href="hipaa-vendor-security-questionnaire-checklist.html">HIPAA Checklist</a>
+      <a href="./#guides">Free Guides</a>
+      <a href="./#trustsheet">Pricing</a>
+      <a href="./#suite">Full Suite</a>
+      <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a>
+    </div>
+  </nav>
+  <p class="crumbs"><a href="./">TrustSheet</a> &rsaquo; <a href="./#guides">Free Guides &amp; Checklists</a> &rsaquo; HIPAA Readiness Score Calculator</p>
+
+  <section class="hero">
+    <div class="eyebrow">Free Browser Tool &bull; HIPAA Security Rule &amp; BAA &bull; 15 Weighted Questions</div>
+    <h1>HIPAA Readiness Score Calculator</h1>
+    <p class="lead">Answer 15 weighted questions across Administrative, Physical, and Technical Safeguards, BAA vendor management, and Breach Notification readiness. Get an instant 0&ndash;100 score, readiness tier, per-domain breakdown, and a prioritized gap list you can copy or print. Runs 100% in your browser.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#calculator">Start the calculator</a>
+      <a class="btn btn-ghost" href="hipaa-vendor-security-questionnaire-checklist.html">Open the HIPAA vendor checklist</a>
+      <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/hipaa-baa-readiness-solo">HIPAA &amp; BAA Kit, Solo &mdash; $129</a>
+    </div>
+  </section>
+
+  <div class="disclaimer"><strong>Important:</strong> This calculator is an operational readiness self-assessment template. It is not legal advice, HIPAA counsel, HHS OCR guidance, or a formal HIPAA compliance audit or certification. Readiness tiers are illustrative labels; consult qualified healthcare counsel and security assessors to evaluate your obligations as a Covered Entity or Business Associate.</div>
+
+  <section id="calculator" class="calc">
+    <h2 style="margin-top:8px;">Answer the 15 questions</h2>
+    <p class="muted">Choose <strong>Yes</strong> only if the safeguard is implemented, documented, and verifiable today. Your answers stay in this browser and are never transmitted.</p>
+    <form id="calc-form" class="ph-no-capture" novalidate>
+      <div id="questions" class="ph-no-capture"></div>
+      <div id="calc-actions" class="cta-row" style="margin-top:20px;">
+        <button type="submit" class="btn btn-primary" id="calc-btn">Calculate HIPAA Readiness Score</button>
+        <button type="button" class="btn btn-ghost" id="reset-btn">Reset answers</button>
+      </div>
+      <p id="answered-count" class="muted ph-no-capture" style="margin-top:10px;font-size:13px;" aria-live="polite"></p>
+    </form>
+
+    <div id="result" class="result ph-no-capture" hidden aria-live="polite">
+      <div class="scorebox">
+        <div class="bignum" id="score-num">0<small>/100</small></div>
+        <div>
+          <span class="tier" id="tier-badge">High Exposure</span>
+          <p id="tier-desc" style="margin:8px 0 0;font-size:15px;"></p>
+          <p id="unanswered-warn" class="warnbox" style="margin:6px 0 0;" hidden></p>
+        </div>
+      </div>
+      <div class="bar"><div id="score-bar"></div></div>
+
+      <h3 style="margin-top:22px;">Per-Domain Breakdown</h3>
+      <div id="domain-grid" class="domains ph-no-capture"></div>
+
+      <h3 style="margin-top:24px;">Prioritized HIPAA Gaps</h3>
+      <p class="muted" style="margin-top:0;font-size:14px;">Sorted by highest point impact first. Address High-priority gaps before signing enterprise healthcare BAAs.</p>
+      <div id="gaps-list" class="ph-no-capture"></div>
+
+      <h3 style="margin-top:24px;">Printable / Copyable Summary</h3>
+      <textarea id="summary-text" class="summary ph-no-capture" readonly aria-label="HIPAA readiness summary"></textarea>
+      <div class="cta-row" style="margin-top:12px;align-items:center;">
+        <button type="button" class="btn btn-primary btn-small" id="copy-summary">Copy summary</button>
+        <button type="button" class="btn btn-ghost btn-small" id="print-btn">Print / Save PDF</button>
+        <span id="copy-summary-status" class="copy-status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+
+  <div class="early-cta">
+    <p><strong>Need the policies, Risk Analysis workbook, BAA tracker and breach runbook to close these gaps?</strong> The HIPAA &amp; BAA Startup Readiness Kit gives startups and healthtech teams editable operational templates ready for hospital and payer vendor reviews.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary btn-small" href="https://mightybyte.gumroad.com/l/hipaa-baa-readiness-solo">HIPAA &amp; BAA Kit, Solo &mdash; $129</a>
+      <a class="btn btn-ghost btn-small" href="https://mightybyte.gumroad.com/l/hipaa-baa-readiness-team">HIPAA &amp; BAA Kit, Team &mdash; $299</a>
+    </div>
+  </div>
+
+  <section id="kit">
+    <h2>HIPAA &amp; BAA Readiness Kits (One-Time License)</h2>
+    <p class="muted">Operational templates to prepare for healthcare buyer questionnaires and BAA negotiations. Not legal advice or a HIPAA audit.</p>
+    <div class="pricing">
+      <div class="price-card featured">
+        <span class="tag">POPULAR &bull; STARTUPS</span>
+        <h3>HIPAA &amp; BAA Readiness Kit</h3>
+        <p class="edition">Solo &amp; Startup edition</p>
+        <div class="price">$129 <span>one-time</span></div>
+        <ul class="feats">
+          <li>HIPAA Security Rule policy templates</li>
+          <li>Risk Analysis (SRA) &amp; gap workbook</li>
+          <li>BAA flow-down &amp; subcontractor checklist</li>
+          <li>60-day breach notification runbook</li>
+        </ul>
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/hipaa-baa-readiness-solo">Buy Solo &amp; Startup &mdash; $129</a>
+      </div>
+      <div class="price-card">
+        <span class="tag">MULTI-CLIENT</span>
+        <h3>HIPAA &amp; BAA Readiness Kit</h3>
+        <p class="edition">Team, Healthtech &amp; Agency edition</p>
+        <div class="price">$299 <span>one-time</span></div>
+        <ul class="feats">
+          <li>Everything in Solo &amp; Startup</li>
+          <li>Multi-client &amp; team commercial license</li>
+          <li>Client readiness intake &amp; delivery templates</li>
+          <li>One-time purchase, zero recurring fees</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/hipaa-baa-readiness-team">Buy Team &amp; Agency &mdash; $299</a>
+      </div>
+      <div class="price-card">
+        <h3>TrustSheet Solo Pro</h3>
+        <p class="edition">60-control questionnaire automation</p>
+        <div class="price">$79 <span>one-time</span></div>
+        <ul class="feats">
+          <li>Full 60-control provenance library</li>
+          <li>Offline browser workbench + Node.js CLI</li>
+          <li>Answer hospital SIG Lite &amp; CAIQ faster</li>
+          <li>Commercial license for 1 company</li>
+        </ul>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/trustsheet-solo-pro">Buy TrustSheet Solo Pro &mdash; $79</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <h3>How is the HIPAA readiness score calculated?</h3>
+      <p>Each of the 15 questions carries a weight totaling 100 points across Administrative Safeguards (28), Physical Safeguards (12), Technical Safeguards (32), BAA &amp; Vendor Management (16), and Breach Notification Readiness (12). Yes earns full weight, Partial earns half, and No or unanswered earns zero.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does this calculator send my answers or ePHI anywhere?</h3>
+      <p>No. Everything runs locally in your browser. Answers are saved only to localStorage on your device. Never enter actual PHI or patient records into any readiness self-assessment.</p>
+    </div>
+    <div class="faq-item">
+      <h3>Does a high score mean we are legally HIPAA compliant?</h3>
+      <p>No. HIPAA has no official government certification, and compliance depends on your legal classification (Covered Entity vs. Business Associate), actual technical implementation, and ongoing operational evidence. Treat this score as an internal gap-finding tool.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Related Free Tools &amp; Guides</h2>
+    <div class="related">
+      <a href="hipaa-vendor-security-questionnaire-checklist.html">HIPAA Vendor Questionnaire Checklist<span>Security Rule safeguards, BAA flow-down &amp; buyer questions</span></a>
+      <a href="soc2-readiness-score-calculator.html">SOC 2 Readiness Score Calculator<span>15 TSC questions with Type I &amp; Type II readouts</span></a>
+      <a href="iso-27001-readiness-score-calculator.html">ISO 27001:2022 Readiness Calculator<span>15 ISMS Clauses 4&ndash;10 &amp; Annex A questions</span></a>
+      <a href="workbench.html">Free 10-Control Workbench<span>Autofill SIG Lite &amp; CAIQ CSVs 100% locally</span></a>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 TrustSheet. Local-first security questionnaire automation &amp; compliance readiness tools.
+    <br />Operational self-assessment template only. Not legal advice, HIPAA counsel, or a compliance audit.
+    <br /><a href="./">Home</a> &bull; <a href="workbench.html">Free Workbench</a> &bull; <a href="https://github.com/mightypi0301-netizen/trustsheet">GitHub</a> &bull; <a href="https://mightybyte.gumroad.com">Gumroad Store</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var KEY = "trustsheet_hipaa_calc_v1";
+  var DOMAINS = [
+    { id: "admin", name: "Administrative Safeguards", max: 28 },
+    { id: "physical", name: "Physical Safeguards", max: 12 },
+    { id: "technical", name: "Technical Safeguards", max: 32 },
+    { id: "baa", name: "BAA & Vendor Management", max: 16 },
+    { id: "breach", name: "Breach & Incident Readiness", max: 12 }
+  ];
+  var QUESTIONS = [
+    { id: "q1", domain: "admin", area: "Administrative (SRA)", weight: 9, ref: "45 CFR §164.308(a)(1)",
+      text: "Have you completed a documented HIPAA Security Risk Analysis (SRA) and active Risk Management Plan within the past 12 months?",
+      hint: "Covers all systems storing, processing, or transmitting ePHI, with prioritized remediation owners and dates.",
+      fix: "Run a formal Security Risk Analysis covering every ePHI asset and track open risks in a dated Risk Management Plan — this is the #1 item requested in HHS OCR reviews and enterprise BAAs." },
+    { id: "q2", domain: "admin", area: "Administrative (Training)", weight: 6, ref: "45 CFR §164.308(a)(5)",
+      text: "Do all workforce members complete HIPAA security & privacy training at onboarding and annually, with signed completion logs?",
+      hint: "Includes employees, contractors, and engineers who can access ePHI environments.",
+      fix: "Deliver mandatory onboarding and annual HIPAA training and retain timestamped completion records for every workforce member." },
+    { id: "q3", domain: "admin", area: "Administrative (Governance)", weight: 5, ref: "45 CFR §164.308(a)(1)(ii)(C), §164.308(a)(2)",
+      text: "Have you appointed a Security Officer (and Privacy Officer, if applicable) and enforced a written workforce sanction policy?",
+      hint: "Named executive/operational owner plus HR-backed disciplinary consequences for policy violations.",
+      fix: "Formally designate a HIPAA Security Officer in writing and adopt a documented workforce sanction policy." },
+    { id: "q4", domain: "admin", area: "Administrative (Contingency)", weight: 8, ref: "45 CFR §164.308(a)(7)",
+      text: "Do you maintain encrypted ePHI backups, a documented disaster recovery plan, and tested restore evidence from the last 12 months?",
+      hint: "Data backup plan, emergency mode operations, and periodic restore drill logs.",
+      fix: "Implement automated encrypted backups for all ePHI datastores and execute a documented restore drill at least annually." },
+    { id: "q5", domain: "physical", area: "Physical (Facility)", weight: 6, ref: "45 CFR §164.310(a)",
+      text: "Are facilities and cloud infrastructure hosting ePHI protected by documented physical access controls (or current SOC 2/ISO 27001 cloud attestations)?",
+      hint: "Badge/visitor logs for offices storing ePHI plus cloud provider physical security reports.",
+      fix: "Collect current physical security attestations from your cloud providers (AWS/GCP/Azure) and document office visitor/access controls where ePHI is accessed." },
+    { id: "q6", domain: "physical", area: "Physical (Workstations & Media)", weight: 6, ref: "45 CFR §164.310(b)-(d)",
+      text: "Are all workforce laptops/endpoints full-disk encrypted with MDM auto-lock, and do you follow a documented media sanitization/disposal procedure?",
+      hint: "FileVault/BitLocker, screen lock <= 5-15 min, and NIST SP 800-88 wipe/destruction logs.",
+      fix: "Enforce MDM-verified full-disk encryption and idle screen-lock across all endpoints, and log device wiping/disposal on offboarding." },
+    { id: "q7", domain: "technical", area: "Technical (Access & MFA)", weight: 9, ref: "45 CFR §164.312(a), (d)",
+      text: "Do you enforce unique user IDs, role-based least-privilege access, and MFA on 100% of systems accessing ePHI?",
+      hint: "No shared admin logins; phishing-resistant or TOTP MFA on IdP, cloud, production DBs, and admin panels.",
+      fix: "Eliminate shared accounts, enforce least-privilege RBAC, and require MFA on every identity provider, cloud console, and ePHI application." },
+    { id: "q8", domain: "technical", area: "Technical (Audit Logs)", weight: 8, ref: "45 CFR §164.312(b)",
+      text: "Are ePHI access, authentication, and admin actions logged centrally in tamper-evident logs reviewed on a defined schedule?",
+      hint: "Tracks who viewed, modified, or exported ePHI with retention and alerting for anomalous access.",
+      fix: "Enable centralized, immutable audit logging on all ePHI applications and databases, and document a regular log-review cadence." },
+    { id: "q9", domain: "technical", area: "Technical (Encryption at Rest)", weight: 8, ref: "45 CFR §164.312(a)(2)(iv)",
+      text: "Is all ePHI encrypted at rest (e.g., AES-256) across databases, object storage, and backups with managed key access controls?",
+      hint: "Includes production databases, S3/blob buckets, logs/analytics if any ePHI lands there, and snapshots.",
+      fix: "Enable AES-256 encryption at rest across every database, bucket, and backup holding ePHI and restrict KMS key access to authorized roles." },
+    { id: "q10", domain: "technical", area: "Technical (Transmission & Integrity)", weight: 7, ref: "45 CFR §164.312(c), (e)",
+      text: "Is all ePHI protected in transit with TLS 1.2+/1.3 (including APIs and internal hops) alongside integrity controls preventing unauthorized alteration?",
+      hint: "HSTS, modern ciphers, encrypted webhooks/SFTP, and checksums/versioning or immutability.",
+      fix: "Enforce TLS 1.2+ across all external and internal ePHI endpoints, disable legacy protocols, and apply integrity verification on ePHI storage." },
+    { id: "q11", domain: "baa", area: "BAA (Subcontractors)", weight: 9, ref: "45 CFR §164.308(b), §164.314(a)",
+      text: "Do you have signed Business Associate Agreements (BAAs) in place with 100% of downstream vendors and cloud providers that touch ePHI?",
+      hint: "Cloud host, database, email/SMS, logging, analytics, support, and AI vendors that may process ePHI.",
+      fix: "Audit every vendor touching ePHI and execute a signed BAA with each subcontractor before onboarding healthcare customers — or architect ePHI out of non-BAA tools." },
+    { id: "q12", domain: "baa", area: "BAA (Vendor Scoping)", weight: 7, ref: "45 CFR §164.502(b), §164.308(b)",
+      text: "Do you maintain a current BAA vendor inventory, enforce Minimum Necessary data scoping, and review subcontractor security annually?",
+      hint: "Prevents accidental ePHI leakage into non-BAA analytics, error trackers, or support tickets.",
+      fix: "Maintain a living BAA vendor register, scrub PHI from logs/analytics/support tools, and collect annual SOC 2/security reviews from BAA vendors." },
+    { id: "q13", domain: "breach", area: "Breach (Incident Response)", weight: 5, ref: "45 CFR §164.308(a)(6)",
+      text: "Do you have a documented Security Incident Response Plan covering ePHI incidents and at least one tabletop exercise in the last 12 months?",
+      hint: "Clear severity triage, containment steps, escalation contacts, and evidence preservation.",
+      fix: "Document an ePHI-aware Incident Response Plan and run a recorded tabletop exercise with engineering and leadership." },
+    { id: "q14", domain: "breach", area: "Breach (Notification Runbook)", weight: 4, ref: "45 CFR Part 164 Subpart D",
+      text: "Do you maintain a Breach Risk Assessment workflow and notification runbook aligned with HIPAA 60-day and customer BAA timelines?",
+      hint: "Four-factor breach assessment plus tighter BAA notice windows (often 24-72 hours to Covered Entities).",
+      fix: "Build a four-factor Breach Risk Assessment template and a notification checklist covering both the 60-day HIPAA rule and shorter contractual BAA SLAs." },
+    { id: "q15", domain: "breach", area: "Breach (6-Year Retention)", weight: 3, ref: "45 CFR §164.316(b)(2)",
+      text: "Are your HIPAA policies, risk analyses, BAAs, and compliance records retained for at least 6 years from creation or last effective date?",
+      hint: "Version-controlled archive of policies, training logs, SRA reports, and signed BAAs.",
+      fix: "Configure a 6-year retention archive for all HIPAA policies, risk analyses, training logs, incident records, and executed BAAs." }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  var qWrap = $("questions");
+  var form = $("calc-form");
+  var result = $("result");
+  var lastSummary = "";
+
+  QUESTIONS.forEach(function (q, idx) {
+    var fs = document.createElement("fieldset");
+    fs.className = "q ph-no-capture";
+    fs.dataset.qid = q.id;
+    fs.innerHTML =
+      '<div class="meta"><span class="num">Q' + (idx + 1) + '</span><span class="area">' + q.area + '</span><span class="wt">' + q.weight + ' pts &bull; ' + q.ref + '</span></div>' +
+      '<legend class="qt">' + q.text + '</legend>' +
+      '<p class="qh">' + q.hint + '</p>' +
+      '<div class="opts">' +
+        '<label><input type="radio" name="' + q.id + '" value="yes" /> Yes</label>' +
+        '<label><input type="radio" name="' + q.id + '" value="partial" /> Partial</label>' +
+        '<label><input type="radio" name="' + q.id + '" value="no" /> No</label>' +
+      '</div>';
+    qWrap.appendChild(fs);
+  });
+
+  function readAnswers() {
+    var ans = {};
+    QUESTIONS.forEach(function (q) {
+      var el = form.querySelector('input[name="' + q.id + '"]:checked');
+      ans[q.id] = el ? el.value : "";
+    });
+    return ans;
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(readAnswers())); } catch (e) {}
+  }
+  function restore() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return;
+      var ans = JSON.parse(raw);
+      Object.keys(ans).forEach(function (k) {
+        if (!ans[k]) return;
+        var el = form.querySelector('input[name="' + k + '"][value="' + ans[k] + '"]');
+        if (el) el.checked = true;
+      });
+    } catch (e) {}
+  }
+  function markAnswered() {
+    var ans = readAnswers();
+    var count = 0;
+    QUESTIONS.forEach(function (q) {
+      var fs = qWrap.querySelector('[data-qid="' + q.id + '"]');
+      var ok = !!ans[q.id];
+      if (ok) count++;
+      if (fs) fs.classList.toggle("answered", ok);
+    });
+    $("answered-count").textContent = count + " of " + QUESTIONS.length + " questions answered.";
+  }
+
+  function compute() {
+    var ans = readAnswers();
+    var total = 0;
+    var unanswered = 0;
+    var gaps = [];
+    var domMap = {};
+    DOMAINS.forEach(function (d) { domMap[d.id] = { id: d.id, name: d.name, max: d.max, earned: 0 }; });
+
+    QUESTIONS.forEach(function (q) {
+      var v = ans[q.id];
+      var earned = v === "yes" ? q.weight : v === "partial" ? q.weight * 0.5 : 0;
+      if (!v) unanswered++;
+      total += earned;
+      domMap[q.domain].earned += earned;
+      if (v !== "yes") {
+        var lost = q.weight - earned;
+        var prio = lost >= 7 ? "High" : lost >= 4 ? "Medium" : "Low";
+        gaps.push({ q: q, answer: v || "unanswered", lost: lost, prio: prio });
+      }
+    });
+
+    gaps.sort(function (a, b) { return b.lost - a.lost || b.q.weight - a.q.weight; });
+    var score = Math.round(total);
+    var tier, tierClass, desc;
+    if (score >= 85) {
+      tier = "Audit-Ready"; tierClass = "tier-ok";
+      desc = "Strong HIPAA Security Rule and BAA foundation. Focus on keeping evidence current and closing any remaining minor gaps.";
+    } else if (score >= 70) {
+      tier = "Near Ready"; tierClass = "tier-ok";
+      desc = "Solid core safeguards in place, with a few targeted gaps to close before enterprise healthcare BAA reviews.";
+    } else if (score >= 45) {
+      tier = "Moderate Risk"; tierClass = "tier-warn";
+      desc = "Meaningful gaps remain across key safeguards or BAA coverage. Prioritize High-impact items below before handling production ePHI.";
+    } else {
+      tier = "High Exposure"; tierClass = "tier-bad";
+      desc = "Substantial HIPAA Security Rule and BAA gaps detected. Establish foundational controls (SRA, MFA, encryption, signed BAAs) before signing healthcare contracts.";
+    }
+    return { score: score, tier: tier, tierClass: tierClass, desc: desc, unanswered: unanswered, gaps: gaps, domains: DOMAINS.map(function (d) { return domMap[d.id]; }) };
+  }
+
+  function stickyText(r) {
+    return "HIPAA Score: " + r.score + "/100 (" + r.tier + ") \u2014 Close " + r.gaps.length + " gap" + (r.gaps.length === 1 ? "" : "s") + " with the HIPAA & BAA Readiness Kit ($129 Solo / $299 Team)";
+  }
+
+  function render(r) {
+    $("score-num").innerHTML = r.score + "<small>/100</small>";
+    var badge = $("tier-badge");
+    badge.textContent = r.tier;
+    badge.className = "tier " + r.tierClass;
+    $("tier-desc").textContent = r.desc;
+    $("score-bar").style.width = r.score + "%";
+
+    var warn = $("unanswered-warn");
+    if (r.unanswered > 0) {
+      warn.hidden = false;
+      warn.textContent = r.unanswered + " question" + (r.unanswered === 1 ? "" : "s") + " left unanswered (scored as 0). Answer all 15 for a complete score.";
+    } else {
+      warn.hidden = true;
+    }
+
+    var dg = $("domain-grid");
+    dg.innerHTML = "";
+    r.domains.forEach(function (d) {
+      var pct = Math.round((d.earned / d.max) * 100);
+      var el = document.createElement("div");
+      el.className = "dom";
+      el.innerHTML = '<span class="dl">' + d.name + '</span><div class="dv">' + Math.round(d.earned) + '<small>/' + d.max + ' (' + pct + '%)</small></div><div class="dbar"><div style="width:' + pct + '%"></div></div>';
+      dg.appendChild(el);
+    });
+
+    var gl = $("gaps-list");
+    gl.innerHTML = "";
+    if (r.gaps.length === 0) {
+      gl.innerHTML = '<div class="gap"><h4>No open gaps flagged</h4><p>All 15 HIPAA Security Rule &amp; BAA controls were answered Yes. Keep your Risk Analysis, training logs, and BAA register refreshed annually.</p></div>';
+    } else {
+      r.gaps.forEach(function (g) {
+        var pc = g.prio === "High" ? "prio-h" : g.prio === "Medium" ? "prio-m" : "prio-l";
+        var el = document.createElement("div");
+        el.className = "gap";
+        el.innerHTML = '<h4><span class="prio ' + pc + '">' + g.prio + ' (-' + g.lost + ' pts)</span>' + g.q.area + ' &mdash; ' + g.answer.toUpperCase() + '</h4><p>' + g.q.fix + '</p><span class="tn">Reference: ' + g.q.ref + '</span>';
+        gl.appendChild(el);
+      });
+    }
+
+    var lines = [
+      "HIPAA Readiness Score Summary (Operational Self-Assessment)",
+      "Score: " + r.score + "/100 (" + r.tier + ")",
+      "Open Gaps: " + r.gaps.length + " of " + QUESTIONS.length,
+      "",
+      "Domain Breakdown:"
+    ];
+    r.domains.forEach(function (d) {
+      lines.push("- " + d.name + ": " + Math.round(d.earned) + "/" + d.max + " (" + Math.round((d.earned / d.max) * 100) + "%)");
+    });
+    if (r.gaps.length) {
+      lines.push("", "Prioritized Gaps:");
+      r.gaps.forEach(function (g, i) {
+        lines.push((i + 1) + ". [" + g.prio + ", -" + g.lost + " pts] " + g.q.area + " (" + g.q.ref + ") — " + g.answer.toUpperCase());
+        lines.push("   Action: " + g.q.fix);
+      });
+    }
+    lines.push("", "Disclaimer: Operational self-assessment template only. Not legal advice, HIPAA counsel, or a formal compliance audit.", "Generated with TrustSheet: https://mightypi0301-netizen.github.io/trustsheet/hipaa-readiness-score-calculator.html");
+    lastSummary = lines.join("\n");
+    $("summary-text").value = lastSummary;
+  }
+
+  function trackCompleted(r) {
+    try {
+      if (window.posthog && window.posthog.capture) {
+        window.posthog.capture("calculator_completed", {
+          calculator: "hipaa-readiness",
+          score: r.score,
+          tier: r.tier,
+          gaps: r.gaps.length,
+          gap_count: r.gaps.length,
+          page: location.pathname
+        });
+      }
+    } catch (e) {}
+  }
+
+  function calculate(track) {
+    var r = compute();
+    render(r);
+    result.hidden = false;
+    if (window.tsStickyCta) window.tsStickyCta.show(stickyText(r), true);
+    if (track) trackCompleted(r);
+    result.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  form.addEventListener("change", function () {
+    save();
+    markAnswered();
+    if (!result.hidden) {
+      var r = compute();
+      render(r);
+      if (window.tsStickyCta) window.tsStickyCta.show(stickyText(r), false);
+    }
+  });
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); calculate(true); });
+  $("reset-btn").addEventListener("click", function () {
+    form.reset();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    result.hidden = true;
+    markAnswered();
+    if (window.tsStickyCta) window.tsStickyCta.hide(false);
+  });
+  $("copy-summary").addEventListener("click", function () {
+    function done() { $("copy-summary-status").textContent = "Copied"; setTimeout(function () { $("copy-summary-status").textContent = ""; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastSummary).then(done, function () { $("summary-text").select(); document.execCommand("copy"); done(); });
+    } else {
+      $("summary-text").select(); document.execCommand("copy"); done();
+    }
+  });
+  $("print-btn").addEventListener("click", function () { window.print(); });
+  restore();
+  markAnswered();
+})();
+</script>
+
+<!-- Sticky result CTA -->
+<div class="sticky-cta ph-no-capture" id="sticky-cta" hidden role="region" aria-label="HIPAA and BAA Readiness Kit offer">
+  <div class="sticky-cta-inner">
+    <p class="sticky-cta-text ph-no-capture" id="sticky-cta-text" aria-live="polite"></p>
+    <div class="sticky-cta-actions">
+      <a class="sticky-btn primary" href="https://mightybyte.gumroad.com/l/hipaa-baa-readiness-solo">HIPAA Solo Kit &mdash; $129</a>
+      <a class="sticky-btn ghost" href="https://mightybyte.gumroad.com/l/hipaa-baa-readiness-team">HIPAA Team Kit &mdash; $299</a>
+    </div>
+    <button type="button" class="sticky-dismiss" id="sticky-cta-dismiss" aria-label="Dismiss offer">&times;</button>
+  </div>
+</div>
+
+<script>
+/* Sticky result CTA: reveals when a result is calculated, stays closed while editing if dismissed, reappears on recalculate, hides on reset. */
+(function () {
+  var bar = document.getElementById("sticky-cta");
+  var txt = document.getElementById("sticky-cta-text");
+  var btn = document.getElementById("sticky-cta-dismiss");
+  if (!bar || !txt || !btn) return;
+  window.tsStickyCta = {
+    dismissed: false,
+    show: function (text, force) {
+      txt.textContent = text;
+      if (force) this.dismissed = false;
+      if (this.dismissed) return;
+      if (bar.hidden) { bar.hidden = false; document.body.classList.add("has-sticky-cta"); }
+    },
+    hide: function (byUser) {
+      if (byUser) this.dismissed = true;
+      bar.hidden = true; document.body.classList.remove("has-sticky-cta");
+    }
+  };
+  btn.addEventListener("click", function () { window.tsStickyCta.hide(true); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !bar.hidden) window.tsStickyCta.hide(true); });
+})();
+</script>
+</body>
+</html>
