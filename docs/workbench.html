@@ -92,6 +92,17 @@
   .site-footer { max-width:1280px; margin:32px auto 0; padding:22px 24px 32px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:12.5px; }
   .site-footer a { color:var(--muted); }
   @media (max-width: 900px) { .controls { grid-template-columns:1fr 1fr; } }
+  .post-fill-upgrade { margin:20px 0 0; padding:18px 20px; background:linear-gradient(135deg,#082f49,#0b2540 60%,#1e1b4b); border:2px solid var(--accent); border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; box-shadow:0 0 0 4px rgba(56,189,248,.12); }
+  .post-fill-upgrade[hidden], .export-nudge[hidden] { display:none !important; }
+  .post-fill-upgrade .pf-text { flex:1 1 340px; min-width:0; }
+  .post-fill-upgrade .pf-kicker { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#7dd3fc; margin-bottom:4px; }
+  .post-fill-upgrade p { margin:0; font-size:15.5px; line-height:1.45; color:#f0f9ff; font-weight:600; }
+  .post-fill-upgrade .pf-sub { margin-top:6px; font-size:12.5px; color:#bae6fd; font-weight:400; }
+  .post-fill-upgrade .cta-row { display:flex; gap:8px; flex-wrap:wrap; }
+  .post-fill-upgrade .cta-btn.primary { padding:11px 18px; font-size:14px; }
+  .export-group { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .export-nudge { flex:1 1 100%; font-size:12px; color:#cbd5e1; line-height:1.4; }
+  .export-nudge a { font-weight:700; }
   @media (max-width: 600px) { .controls { grid-template-columns:1fr; } .kpis { grid-template-columns:repeat(2,1fr); } main { padding:16px; } .upgrade-bar { margin:14px 16px 0; } }
 </style>
 <!-- PostHog analytics + TrustSheet funnel tracking (public project token) -->
@@ -108,8 +119,9 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
 <script>
 /* TrustSheet funnel events. Privacy-first: only link href, product SKU, button label and page path are sent. */
 (function () {
-  function track(name, props) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props); } catch (e) {} }
-  document.addEventListener('click', function (ev) {
+  function track(name, props, opts) { try { if (window.posthog && window.posthog.capture) { if (opts) window.posthog.capture(name, props, opts); else window.posthog.capture(name, props); } } catch (e) {} }
+  function onLinkActivate(ev) {
+    if (ev.type === 'auxclick' && ev.button !== 1) return;
     var el = ev.target;
     if (el && el.nodeType !== 1) el = el.parentElement;
     var a = el && el.closest ? el.closest('a[href]') : null;
@@ -120,11 +132,14 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
     try { u = new URL(href, location.href); } catch (e) { return; }
     if (u.hostname === 'mightybyte.gumroad.com') {
       var m = u.pathname.match(/^\/l\/([^\/?#]+)/);
-      track('gumroad_cta_clicked', { href: u.href, sku: m ? m[1] : 'storefront', label: label, page: location.pathname });
+      track('gumroad_cta_clicked', { href: u.href, sku: m ? m[1] : 'storefront', label: label, page: location.pathname }, { transport: 'sendBeacon' });
     } else if (u.origin === location.origin && /(^|\/)workbench\.html$/.test(u.pathname)) {
       track('workbench_opened', { href: u.pathname, label: label, page: location.pathname });
     }
-  }, true);
+  };
+  // Normal, ctrl/cmd/shift-click and keyboard activation fire 'click'; middle-click (open in new tab) fires 'auxclick'.
+  document.addEventListener('click', onLinkActivate, true);
+  document.addEventListener('auxclick', onLinkActivate, true);
 })();
 </script>
 <!-- End PostHog -->
@@ -164,9 +179,10 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
       <input id="csvFile" class="ph-no-capture" type="file" accept=".csv,text/csv" />
     </div>
     <button id="demoBtn" class="btn-secondary">Load 20-Q SIG Lite Demo</button>
-    <div style="display:flex;gap:8px;">
+    <div class="export-group">
       <button id="exportCsvBtn" class="btn-primary" disabled>Export Filled CSV</button>
       <button id="exportHtmlBtn" class="btn-secondary" disabled>Export Audit HTML</button>
+      <span class="export-nudge ph-no-capture" id="exportNudge" hidden>Exporting sample results? The free workbench uses 10 sample controls. <a href="https://mightybyte.gumroad.com/l/trustsheet-solo-pro">Upgrade to all 60 controls for $79 one-time &rarr;</a></span>
     </div>
   </div>
 
@@ -192,6 +208,18 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
       <tbody id="tbody"></tbody>
     </table>
   </div>
+
+  <aside class="post-fill-upgrade ph-no-capture" id="postFillUpgrade" hidden aria-live="polite" aria-label="Upgrade after auto-fill">
+    <div class="pf-text">
+      <span class="pf-kicker">Auto-fill complete &bull; open-core sample</span>
+      <p id="postFillUpgradeText">10 free sample controls covered &mdash; unlock all 60 production controls for $79 one-time</p>
+      <div class="pf-sub">Paid TrustSheet editions add the full 60-control provenance library across 10 security domains, still 100% local.</div>
+    </div>
+    <div class="cta-row">
+      <a class="cta-btn primary" href="https://mightybyte.gumroad.com/l/trustsheet-solo-pro">Unlock Solo Pro, all 60 controls &mdash; $79</a>
+      <a class="cta-btn ghost" href="https://mightybyte.gumroad.com/l/compliance-suite-solo">Complete Compliance Suite, Solo &mdash; $199</a>
+    </div>
+  </aside>
 
   <section class="upgrade-card" aria-labelledby="upgradeTitle">
     <h2 id="upgradeTitle">Need more coverage than the 10-control sample?</h2>
@@ -961,6 +989,17 @@ function renderTable() {
   document.getElementById("kAuto").textContent = r.stats.autoFilled;
   document.getElementById("kRev").textContent = r.stats.needsReview;
   document.getElementById("kUnm").textContent = r.stats.unmatched;
+
+  // Post-autofill upgrade bar: shows the exact coverage gap from the 10-control sample (counts only, nothing leaves the browser).
+  const pfBar = document.getElementById("postFillUpgrade");
+  const pfText = document.getElementById("postFillUpgradeText");
+  if (pfBar && pfText) {
+    const matched = (r.stats.autoFilled || 0) + (r.stats.needsReview || 0);
+    pfText.textContent = "10 free sample controls covered " + r.stats.coveragePct + "% (" + matched + "/" + r.stats.total + ") — unlock all 60 production controls for $79 one-time";
+    pfBar.hidden = false;
+  }
+  const exportNudge = document.getElementById("exportNudge");
+  if (exportNudge) exportNudge.hidden = false;
 
   const tbody = document.getElementById("tbody");
   tbody.innerHTML = "";

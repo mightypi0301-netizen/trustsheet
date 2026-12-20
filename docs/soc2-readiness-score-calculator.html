@@ -260,8 +260,9 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
 <script>
 /* TrustSheet funnel events. Privacy-first: only link href, product SKU, button label and page path are sent. */
 (function () {
-  function track(name, props) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props); } catch (e) {} }
-  document.addEventListener('click', function (ev) {
+  function track(name, props, opts) { try { if (window.posthog && window.posthog.capture) { if (opts) window.posthog.capture(name, props, opts); else window.posthog.capture(name, props); } } catch (e) {} }
+  function onLinkActivate(ev) {
+    if (ev.type === 'auxclick' && ev.button !== 1) return;
     var el = ev.target;
     if (el && el.nodeType !== 1) el = el.parentElement;
     var a = el && el.closest ? el.closest('a[href]') : null;
@@ -272,14 +273,45 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
     try { u = new URL(href, location.href); } catch (e) { return; }
     if (u.hostname === 'mightybyte.gumroad.com') {
       var m = u.pathname.match(/^\/l\/([^\/?#]+)/);
-      track('gumroad_cta_clicked', { href: u.href, sku: m ? m[1] : 'storefront', label: label, page: location.pathname });
+      track('gumroad_cta_clicked', { href: u.href, sku: m ? m[1] : 'storefront', label: label, page: location.pathname }, { transport: 'sendBeacon' });
     } else if (u.origin === location.origin && /(^|\/)workbench\.html$/.test(u.pathname)) {
       track('workbench_opened', { href: u.pathname, label: label, page: location.pathname });
     }
-  }, true);
+  };
+  // Normal, ctrl/cmd/shift-click and keyboard activation fire 'click'; middle-click (open in new tab) fires 'auxclick'.
+  document.addEventListener('click', onLinkActivate, true);
+  document.addEventListener('auxclick', onLinkActivate, true);
 })();
 </script>
 <!-- End PostHog -->
+
+<style>
+/* SFT6 sticky result CTA (result-triggered, dismissible) */
+.sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:60; background:#0b2540; border-top:2px solid #38bdf8; box-shadow:0 -10px 28px rgba(0,0,0,.45); padding:12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); }
+.sticky-cta[hidden] { display:none !important; }
+.sticky-cta-inner { max-width:1280px; margin:0 auto; display:flex; align-items:center; gap:14px; }
+.sticky-cta-text { margin:0; flex:1 1 auto; min-width:0; font-size:14.5px; line-height:1.4; font-weight:600; color:#f0f9ff; }
+.sticky-cta-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; flex:none; }
+.sticky-btn { display:inline-block; padding:9px 14px; border-radius:6px; font-weight:700; font-size:13px; text-decoration:none; white-space:nowrap; }
+.sticky-btn.primary { background:#38bdf8; color:#0b1120; }
+.sticky-btn.ghost { border:1px solid #64748b; color:#f9fafb; background:transparent; }
+.sticky-dismiss { flex:none; background:transparent; border:1px solid #334155; border-radius:6px; color:#e0f2fe; font-size:22px; line-height:1; cursor:pointer; padding:4px 10px; }
+.sticky-dismiss:hover { border-color:#94a3b8; }
+body.has-sticky-cta { padding-bottom:96px; }
+@media (max-width: 720px) {
+  .sticky-cta { position:fixed; }
+  .sticky-cta-inner { position:relative; }
+  .sticky-dismiss { position:absolute; top:0; right:0; }
+  .sticky-cta-text { padding-right:46px; }
+  .sticky-cta { padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .sticky-cta-inner { flex-wrap:wrap; gap:8px; }
+  .sticky-cta-text { flex:1 1 calc(100% - 52px); font-size:13px; }
+  .sticky-cta-actions { flex:1 1 100%; }
+  .sticky-btn { flex:1 1 auto; text-align:center; padding:9px 10px; font-size:12.5px; white-space:normal; }
+  body.has-sticky-cta { padding-bottom:150px; }
+}
+@media print { .sticky-cta { display:none !important; } body.has-sticky-cta { padding-bottom:0; } }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -708,6 +740,7 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
     return s.join(" ");
   }
   function render(r) {
+    if (!result.hidden && window.tsStickyCta) window.tsStickyCta.show("SOC 2 Score: " + r.score + "/100 (" + r.tier + ") \u2014 Get 62 Audit Policies & 51 Controls ($149 Solo / $349 Team)");
     $("score-num").textContent = r.score;
     var t = $("tier"); t.textContent = r.tier; t.className = "tier " + r.cls;
     $("target-label").textContent = "Target: " + TARGETS[r.target];
@@ -760,6 +793,7 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
     var r = compute();
     render(r);
     result.hidden = false;
+    if (window.tsStickyCta) window.tsStickyCta.show("SOC 2 Score: " + r.score + "/100 (" + r.tier + ") \u2014 Get 62 Audit Policies & 51 Controls ($149 Solo / $349 Team)", true);
     if (track) trackCompleted(r);
     result.scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -769,6 +803,7 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
     form.reset();
     try { localStorage.removeItem(KEY); } catch (e) {}
     result.hidden = true; markAnswered();
+    if (window.tsStickyCta) window.tsStickyCta.hide();
   });
   $("copy-summary").addEventListener("click", function () {
     var text = lastSummary;
@@ -778,6 +813,43 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
   });
   $("print-btn").addEventListener("click", function () { window.print(); });
   restore(); markAnswered();
+})();
+</script>
+
+<!-- SFT6 sticky result CTA -->
+<div class="sticky-cta ph-no-capture" id="sticky-cta" hidden role="region" aria-label="SOC 2 Fast-Track Pack offer">
+  <div class="sticky-cta-inner">
+    <p class="sticky-cta-text ph-no-capture" id="sticky-cta-text" aria-live="polite"></p>
+    <div class="sticky-cta-actions">
+      <a class="sticky-btn primary" href="https://mightybyte.gumroad.com/l/soc2-fast-track-solo">Solo &amp; Startup &mdash; $149</a>
+      <a class="sticky-btn ghost" href="https://mightybyte.gumroad.com/l/soc2-fast-track-team">Team, vCISO &amp; Agency &mdash; $349</a>
+    </div>
+    <button type="button" class="sticky-dismiss" id="sticky-cta-dismiss" aria-label="Dismiss offer">&times;</button>
+  </div>
+</div>
+
+<script>
+/* SFT6 sticky result CTA: reveals when a result is calculated, updates with the result, dismissible. Text stays in the browser (ph-no-capture). */
+(function () {
+  var bar = document.getElementById("sticky-cta");
+  var txt = document.getElementById("sticky-cta-text");
+  var btn = document.getElementById("sticky-cta-dismiss");
+  if (!bar || !txt || !btn) return;
+  window.tsStickyCta = {
+    dismissed: false,
+    show: function (text, force) {
+      txt.textContent = text;
+      if (force) this.dismissed = false;
+      if (this.dismissed) return;
+      if (bar.hidden) { bar.hidden = false; document.body.classList.add("has-sticky-cta"); }
+    },
+    hide: function (byUser) {
+      if (byUser) this.dismissed = true;
+      bar.hidden = true; document.body.classList.remove("has-sticky-cta");
+    }
+  };
+  btn.addEventListener("click", function () { window.tsStickyCta.hide(true); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !bar.hidden) window.tsStickyCta.hide(true); });
 })();
 </script>
 </body>

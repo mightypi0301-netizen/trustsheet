@@ -243,8 +243,9 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
 <script>
 /* TrustSheet funnel events. Privacy-first: only link href, product SKU, button label and page path are sent. */
 (function () {
-  function track(name, props) { try { if (window.posthog && window.posthog.capture) window.posthog.capture(name, props); } catch (e) {} }
-  document.addEventListener('click', function (ev) {
+  function track(name, props, opts) { try { if (window.posthog && window.posthog.capture) { if (opts) window.posthog.capture(name, props, opts); else window.posthog.capture(name, props); } } catch (e) {} }
+  function onLinkActivate(ev) {
+    if (ev.type === 'auxclick' && ev.button !== 1) return;
     var el = ev.target;
     if (el && el.nodeType !== 1) el = el.parentElement;
     var a = el && el.closest ? el.closest('a[href]') : null;
@@ -255,11 +256,14 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
     try { u = new URL(href, location.href); } catch (e) { return; }
     if (u.hostname === 'mightybyte.gumroad.com') {
       var m = u.pathname.match(/^\/l\/([^\/?#]+)/);
-      track('gumroad_cta_clicked', { href: u.href, sku: m ? m[1] : 'storefront', label: label, page: location.pathname });
+      track('gumroad_cta_clicked', { href: u.href, sku: m ? m[1] : 'storefront', label: label, page: location.pathname }, { transport: 'sendBeacon' });
     } else if (u.origin === location.origin && /(^|\/)workbench\.html$/.test(u.pathname)) {
       track('workbench_opened', { href: u.pathname, label: label, page: location.pathname });
     }
-  }, true);
+  };
+  // Normal, ctrl/cmd/shift-click and keyboard activation fire 'click'; middle-click (open in new tab) fires 'auxclick'.
+  document.addEventListener('click', onLinkActivate, true);
+  document.addEventListener('auxclick', onLinkActivate, true);
 })();
 </script>
 <!-- End PostHog -->
