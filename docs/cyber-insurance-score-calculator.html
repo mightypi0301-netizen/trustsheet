@@ -227,6 +227,34 @@
   .warnbox { color:#fcd34d; font-size:14px; }
   @media print { .calc, .cta-row, .related, .pricing, .faq, #calc-actions, .opts { } body { background:#fff !important; color:#000 !important; } .result { border-color:#999; } textarea.summary { color:#000; background:#fff; } }
 </style>
+
+<style>
+/* SFT6 sticky result CTA (result-triggered, dismissible) */
+.sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:60; background:#0b2540; border-top:2px solid #38bdf8; box-shadow:0 -10px 28px rgba(0,0,0,.45); padding:12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); }
+.sticky-cta[hidden] { display:none !important; }
+.sticky-cta-inner { max-width:1280px; margin:0 auto; display:flex; align-items:center; gap:14px; }
+.sticky-cta-text { margin:0; flex:1 1 auto; min-width:0; font-size:14.5px; line-height:1.4; font-weight:600; color:#f0f9ff; }
+.sticky-cta-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; flex:none; }
+.sticky-btn { display:inline-block; padding:9px 14px; border-radius:6px; font-weight:700; font-size:13px; text-decoration:none; white-space:nowrap; }
+.sticky-btn.primary { background:#38bdf8; color:#0b1120; }
+.sticky-btn.ghost { border:1px solid #64748b; color:#f9fafb; background:transparent; }
+.sticky-dismiss { flex:none; background:transparent; border:1px solid #334155; border-radius:6px; color:#e0f2fe; font-size:22px; line-height:1; cursor:pointer; padding:4px 10px; }
+.sticky-dismiss:hover { border-color:#94a3b8; }
+body.has-sticky-cta { padding-bottom:96px; }
+@media (max-width: 720px) {
+  .sticky-cta { position:fixed; }
+  .sticky-cta-inner { position:relative; }
+  .sticky-dismiss { position:absolute; top:0; right:0; }
+  .sticky-cta-text { padding-right:46px; }
+  .sticky-cta { padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .sticky-cta-inner { flex-wrap:wrap; gap:8px; }
+  .sticky-cta-text { flex:1 1 calc(100% - 52px); font-size:13px; }
+  .sticky-cta-actions { flex:1 1 100%; }
+  .sticky-btn { flex:1 1 auto; text-align:center; padding:9px 10px; font-size:12.5px; white-space:normal; }
+  body.has-sticky-cta { padding-bottom:150px; }
+}
+@media print { .sticky-cta { display:none !important; } body.has-sticky-cta { padding-bottom:0; } }
+</style>
 <!-- PostHog analytics + TrustSheet funnel tracking (public project token) -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -265,34 +293,6 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
 })();
 </script>
 <!-- End PostHog -->
-
-<style>
-/* SFT6 sticky result CTA (result-triggered, dismissible) */
-.sticky-cta { position:fixed; left:0; right:0; bottom:0; z-index:60; background:#0b2540; border-top:2px solid #38bdf8; box-shadow:0 -10px 28px rgba(0,0,0,.45); padding:12px 20px calc(12px + env(safe-area-inset-bottom, 0px)); }
-.sticky-cta[hidden] { display:none !important; }
-.sticky-cta-inner { max-width:1280px; margin:0 auto; display:flex; align-items:center; gap:14px; }
-.sticky-cta-text { margin:0; flex:1 1 auto; min-width:0; font-size:14.5px; line-height:1.4; font-weight:600; color:#f0f9ff; }
-.sticky-cta-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; flex:none; }
-.sticky-btn { display:inline-block; padding:9px 14px; border-radius:6px; font-weight:700; font-size:13px; text-decoration:none; white-space:nowrap; }
-.sticky-btn.primary { background:#38bdf8; color:#0b1120; }
-.sticky-btn.ghost { border:1px solid #64748b; color:#f9fafb; background:transparent; }
-.sticky-dismiss { flex:none; background:transparent; border:1px solid #334155; border-radius:6px; color:#e0f2fe; font-size:22px; line-height:1; cursor:pointer; padding:4px 10px; }
-.sticky-dismiss:hover { border-color:#94a3b8; }
-body.has-sticky-cta { padding-bottom:96px; }
-@media (max-width: 720px) {
-  .sticky-cta { position:fixed; }
-  .sticky-cta-inner { position:relative; }
-  .sticky-dismiss { position:absolute; top:0; right:0; }
-  .sticky-cta-text { padding-right:46px; }
-  .sticky-cta { padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
-  .sticky-cta-inner { flex-wrap:wrap; gap:8px; }
-  .sticky-cta-text { flex:1 1 calc(100% - 52px); font-size:13px; }
-  .sticky-cta-actions { flex:1 1 100%; }
-  .sticky-btn { flex:1 1 auto; text-align:center; padding:9px 10px; font-size:12.5px; white-space:normal; }
-  body.has-sticky-cta { padding-bottom:150px; }
-}
-@media print { .sticky-cta { display:none !important; } body.has-sticky-cta { padding-bottom:0; } }
-</style>
 </head>
 <body>
 <div class="wrap">
@@ -499,6 +499,8 @@ body.has-sticky-cta { padding-bottom:96px; }
       <button class="btn btn-ghost" type="button" id="copy-summary">Copy summary</button><span class="copy-status" id="copy-summary-status" aria-live="polite"></span>
       <button class="btn btn-ghost" type="button" id="print-btn">Print / save as PDF</button>
     </div>
+    <!-- SFT9 lead-magnet / high-ticket strip -->
+    <p class="note sft9-strip ph-no-capture" style="margin-top:12px;">Not ready to buy? Start with the <a href="https://mightybyte.gumroad.com/l/trustsheet-free-starter">TrustSheet Free Starter Pack &mdash; $0+</a>. vCISO or agency covering several frameworks? The <a href="https://mightybyte.gumroad.com/l/mightybyte-agency-all-access">MightyByte All-Access vCISO &amp; Agency Master Bundle &mdash; $799</a> includes all 5 Team &amp; Agency kits.</p>
     <p class="note" style="margin-top:14px;">Next step: gather evidence for each Yes and assign an owner and target date to each gap. The <a href="cyber-insurance-readiness-checklist.html">Cyber Insurance Readiness Checklist</a> lists the evidence to collect.</p>
   </section>
 
