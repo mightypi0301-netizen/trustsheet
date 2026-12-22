@@ -274,6 +274,19 @@ body.has-sticky-cta { padding-bottom:96px; }
 }
 @media print { .sticky-cta { display:none !important; } body.has-sticky-cta { padding-bottom:0; } }
 </style>
+<style>
+/* SFT12 inline result upgrade panel */
+.sft12-inline-cta { margin:18px 0 6px; padding:18px 20px; background:linear-gradient(135deg,#082f49,#111827 65%,#1e1b4b); border:2px solid var(--accent,#38bdf8); border-radius:12px; box-shadow:0 0 0 4px rgba(56,189,248,.12); }
+.sft12-inline-cta .sft12-kicker { display:inline-block; font-size:11px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#7dd3fc; margin-bottom:4px; }
+.sft12-inline-cta .sft12-msg { margin:0 0 12px; font-size:16px; line-height:1.45; font-weight:600; color:#f0f9ff; }
+.sft12-inline-cta .cta-row { display:flex; gap:10px; flex-wrap:wrap; }
+.sft12-inline-cta .btn { padding:11px 16px; font-size:14px; }
+.sft12-inline-cta .sft12-alt { margin:12px 0 0; font-size:13px; color:#cbd5e1; }
+.sft12-inline-cta .sft12-alt a { font-weight:700; }
+.sft12-inline-cta .btn-contact { border:1px dashed #7dd3fc; color:#e0f2fe; background:transparent; }
+@media (max-width: 600px) { .sft12-inline-cta { padding:14px; } .sft12-inline-cta .btn { width:100%; } }
+@media print { .sft12-inline-cta { display:none !important; } }
+</style>
 <!-- PostHog analytics + TrustSheet funnel tracking (public project token) -->
 <script>
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -524,6 +537,18 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
     </div>
     <p class="warnbox" id="result-notes"></p>
     <p id="type-notes"></p>
+    <!-- SFT12 inline contextual upgrade panel (inside results, above the gap breakdown) -->
+    <aside class="sft12-inline-cta ph-no-capture" id="sft12-inline-cta" data-kind="soc2" aria-label="Next step for this result">
+      <span class="sft12-kicker">Your result &bull; next step</span>
+      <p class="sft12-msg ph-no-capture" id="sft12-inline-msg">Close these gaps with ready-made SOC 2 policies, registers and evidence templates.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/soc2-fast-track-solo">SOC 2 Fast-Track Solo &amp; Startup &mdash; $149</a>
+        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/soc2-fast-track-team">SOC 2 Fast-Track Team, vCISO &amp; Agency &mdash; $349</a>
+      </div>
+      <p class="sft12-alt" style="margin-top:10px;"><strong>Close these gaps with ready-made policies, registers and evidence templates.</strong> The SOC 2 Fast-Track Evidence &amp; Policy Pack is a one-time, offline toolkit with 62 editable operational templates, a master gap assessment workbook and an offline readiness workbench.</p>
+      <p class="sft12-alt">Not ready to buy? Start with the <a href="https://mightybyte.gumroad.com/l/trustsheet-free-starter">TrustSheet Free Starter Pack &mdash; $0+</a>. Enterprise or B2B buyer? Email <a class="sft12-mail" href="mailto:mighty@mightybytehq.com?subject=TrustSheet%20Enterprise%20%2F%20Questionnaire%20Help">mighty@mightybytehq.com</a>. Operational templates only; not a CPA audit opinion or legal advice.</p>
+          <p class="sft12-alt">vCISO or agency covering several frameworks? The <a href="https://mightybyte.gumroad.com/l/mightybyte-agency-all-access">MightyByte All-Access vCISO &amp; Agency Master Bundle &mdash; $799</a> includes all 5 Team &amp; Agency kits.</p>
+    </aside>
     <h3>Prioritized gaps and remediation notes</h3>
     <div id="gap-list"></div>
     <h3>Copyable / printable summary</h3>
@@ -531,15 +556,6 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
     <div class="cta-row" style="margin-top:12px;">
       <button class="btn btn-ghost" type="button" id="copy-summary">Copy summary</button><span class="copy-status" id="copy-summary-status" aria-live="polite"></span>
       <button class="btn btn-ghost" type="button" id="print-btn">Print / save as PDF</button>
-    </div>
-    <div class="early-cta">
-      <p><strong>Close these gaps with ready-made policies, registers and evidence templates.</strong> The SOC 2 Fast-Track Evidence &amp; Policy Pack is a one-time, offline toolkit with 62 editable operational templates, a master gap assessment workbook and an offline readiness workbench.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://mightybyte.gumroad.com/l/soc2-fast-track-solo">Get the Solo &amp; Startup Pack &mdash; $149</a>
-        <a class="btn btn-ghost" href="https://mightybyte.gumroad.com/l/soc2-fast-track-team">Get the Team, vCISO &amp; Agency Pack &mdash; $349</a>
-      </div>
-    <!-- SFT9 lead-magnet / high-ticket strip -->
-    <p class="note sft9-strip ph-no-capture" style="margin-top:12px;">Not ready to buy? Start with the <a href="https://mightybyte.gumroad.com/l/trustsheet-free-starter">TrustSheet Free Starter Pack &mdash; $0+</a>. vCISO or agency covering several frameworks? The <a href="https://mightybyte.gumroad.com/l/mightybyte-agency-all-access">MightyByte All-Access vCISO &amp; Agency Master Bundle &mdash; $799</a> includes all 5 Team &amp; Agency kits.</p>
     </div>
     <p class="note">Next step: use the <a href="soc2-type-1-type-2-evidence-checklist.html">SOC 2 Type I &amp; Type II Evidence Checklist</a> to list the evidence artifacts to collect for each gap.</p>
   </section>
@@ -852,6 +868,43 @@ posthog.init('phc_BEooNbVos4TwMtkhMMLNM4dpsjvE9JKYoDC4dLPa7rwk', {
   };
   btn.addEventListener("click", function () { window.tsStickyCta.hide(true); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && !bar.hidden) window.tsStickyCta.hide(true); });
+})();
+</script>
+<script>
+/* SFT12: contextual copy for the inline result upgrade panel. Reads only the rendered score/tier/gap list; sends nothing and adds no analytics events. */
+(function () {
+  var panel = document.getElementById("sft12-inline-cta");
+  var result = document.getElementById("result");
+  var msg = document.getElementById("sft12-inline-msg");
+  if (!panel || !result || !msg) return;
+  var kind = panel.getAttribute("data-kind");
+  function txt(id) { var e = document.getElementById(id); return e ? (e.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+  function gaps(id) { var e = document.getElementById(id); if (!e) return null; var n = e.querySelectorAll(".gap").length; if (n === 1 && /no (open )?gaps/i.test(e.textContent || "")) n = 0; return n; }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function update() {
+    if (result.hidden) return;
+    var s, tier, n, out = "";
+    if (kind === "cyber") {
+      s = txt("score-num").replace(/[^0-9]/g, ""); tier = txt("tier"); n = gaps("gap-list");
+      out = "Your score: " + s + "/100 (" + tier + ")" + (n !== null ? " with " + plural(n, "prioritized gap") : "") + ". Turn each gap into an application-ready answer with the Cyber Insurance Readiness Kit.";
+    } else if (kind === "soc2") {
+      s = txt("score-num").replace(/[^0-9]/g, ""); tier = txt("tier"); n = gaps("gap-list");
+      out = "Your SOC 2 readiness score: " + s + "/100 (" + tier + ")" + (n !== null ? " with " + plural(n, "prioritized gap") : "") + ". Close them with ready-made SOC 2 policies, registers and evidence templates.";
+    } else if (kind === "eu") {
+      tier = txt("tier");
+      out = "Indicative tier: " + tier + ". Turn this result into a documented EU AI Act readiness file with the EU AI Act Compliance Starter Kit.";
+    } else if (kind === "hipaa") {
+      s = txt("score-num").replace(/[^0-9]/g, ""); tier = txt("tier-badge"); n = gaps("gaps-list");
+      out = "Your HIPAA readiness score: " + s + "/100 (" + tier + ")" + (n !== null ? " with " + plural(n, "prioritized gap") : "") + ". Get the policies, Risk Analysis workbook, BAA tracker and breach runbook to close them.";
+    } else if (kind === "iso") {
+      s = txt("score-num").replace(/[^0-9]/g, ""); tier = txt("tier-badge"); n = gaps("gaps-list");
+      out = "Your ISO 27001:2022 readiness score: " + s + "/100 (" + tier + ")" + (n !== null ? " with " + plural(n, "prioritized gap") : "") + ". Close them with the offline SoA workbench, risk workbook and ISMS templates.";
+    }
+    if (out && msg.textContent !== out) msg.textContent = out;
+  }
+  var pending = false;
+  new MutationObserver(function () { if (pending) return; pending = true; setTimeout(function () { pending = false; update(); }, 0); }).observe(result, { attributes: true, childList: true, subtree: true, characterData: true });
+  update();
 })();
 </script>
 </body>
